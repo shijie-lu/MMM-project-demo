@@ -1,5 +1,8 @@
 """Run against the local app on port 8512. Captures synthetic-only review evidence."""
 
+import csv
+import io
+import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
@@ -9,7 +12,7 @@ with sync_playwright() as pw:
     browser = pw.chromium.launch(channel="chrome", headless=True)
     page = browser.new_page(viewport={"width":1440, "height":1000}, device_scale_factor=1)
     page.set_default_timeout(15000)
-    page.goto("http://127.0.0.1:8512")
+    page.goto(os.getenv("MMM_APP_URL", "http://127.0.0.1:8512"))
     def button(text):
         return page.get_by_role("button", name=text, exact=True)
     def shot(name):
@@ -24,11 +27,27 @@ with sync_playwright() as pw:
     )
     shot("02-synthetic-overview")
     button("View Channel Analysis").click()
-    expect(page.get_by_text("Channel contribution", exact=True)).to_be_visible()
+    def fit(label):
+        expect(button("Run analysis")).to_be_visible()
+        expect(page.get_by_text("Analysis completed in", exact=False)).to_have_count(0)
+        button("Run analysis").click()
+        completed = page.get_by_text("Analysis completed in", exact=False)
+        expect(completed).to_be_visible(timeout=180000)
+        expect(page.get_by_role("heading", name="Channel contribution")).to_be_visible()
+        print(label, completed.inner_text(), page.locator('[data-testid="stMetricValue"]').all_text_contents(), flush=True)
+        return completed.inner_text()
+
+    sample_status = fit("Synthetic example")
     shot("05-channel-analysis")
+    page.get_by_role("heading", name="Model quality").evaluate("(el) => el.scrollIntoView({block:'center'})")
+    shot("07-model-quality")
     button("Budget Planning").click()
     expect(page.get_by_text("Compare budget scenarios", exact=True)).to_be_visible()
     shot("06-budget-planning")
+    button("Channel Analysis").click()
+    expect(page.get_by_text(sample_status, exact=True)).to_be_visible()
+    expect(button("Run analysis")).to_have_count(0)
+    button("Budget Planning").click()
     button("Return to Data").click()
     expect(page.get_by_role("heading",name="Weekly data")).to_be_visible()
     button("Change data source").click()
@@ -46,12 +65,39 @@ with sync_playwright() as pw:
         "(el) => el.scrollIntoView({block: 'center'})"
     )
     shot("03-upload-readiness")
+    button("Channel Analysis").click()
+    fit("60-week uploaded CSV with promo")
+    button("Data").click()
+    # Upload a different 60-week history without a promotion column.
+    rows = list(csv.DictReader(io.StringIO(subset.decode())))
+    out = io.StringIO()
+    writer = csv.DictWriter(out, fieldnames=["date", "revenue", "search_spend", "social_spend"], extrasaction="ignore")
+    writer.writeheader()
+    for row in rows:
+        row["revenue"] = round(float(row["revenue"]) * 1.15, 2)
+        writer.writerow(row)
+    page.locator('input[type=file]').set_input_files({"name":"synthetic-no-promo.csv","mimeType":"text/csv","buffer":out.getvalue().encode()})
+    expect(page.get_by_text("Promotion control is missing",exact=False)).to_be_visible()
+    button("Channel Analysis").click()
+    fit("60-week uploaded CSV without promo")
+    caution = page.get_by_text("Model quality needs review.", exact=False)
+    values = page.locator('[data-testid="stMetricValue"]').all_text_contents()
+    divergent, rhat, ess = [float(v.replace(",", "")) for v in values[-3:]]
+    if divergent or rhat > 1.01 or ess < 400:
+        expect(caution).to_be_visible()
+    shot("08-uploaded-analysis")
+    button("Data").click()
     page.locator('input[type=file]').set_input_files({"name":"synthetic-invalid.csv","mimeType":"text/csv","buffer":subset.replace(b"search_spend",b"invalid_header")})
     expect(page.get_by_text("Add the required columns:",exact=False)).to_be_visible()
     expect(page.locator('[data-testid="stMetricValue"]')).to_have_count(0)
     shot("04-blocked-upload")
+    button("Channel Analysis").click()
+    expect(page.get_by_text("Load a dataset that passes", exact=False)).to_be_visible()
+    expect(button("Run analysis")).to_have_count(0)
+    expect(page.get_by_role("heading", name="Channel contribution")).to_have_count(0)
+    button("Return to Data").click()
     button("Change data source").click()
     button("Load synthetic example").click()
     expect(page.get_by_text("Weekly coverage, amounts",exact=False)).to_be_visible()
-    print("PASS: landing, sample, both upcoming pages, retained sample, switch, valid upload, sort, warning, invalid replacement, sample recovery")
+    print("PASS: landing, sample, three real fits and Budget Planning, retained sample, switch, valid upload, sort, warning, invalid replacement, sample recovery")
     browser.close()

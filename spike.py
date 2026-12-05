@@ -3,13 +3,11 @@
 import argparse
 import json
 from pathlib import Path
-from time import perf_counter
 
 import numpy as np
 import pandas as pd
 
-SEED = 812
-CHANNELS = ["search_spend", "social_spend"]
+from model_fit import CHANNELS, SEED, diagnostics, fit_model
 
 
 def synthetic_weeks(seed: int = SEED) -> pd.DataFrame:
@@ -36,28 +34,8 @@ def synthetic_weeks(seed: int = SEED) -> pd.DataFrame:
 
 
 def run_fit(data: pd.DataFrame) -> dict:
-    import arviz_stats
-    from pymc_marketing.mmm import GeometricAdstock, LogisticSaturation, MMM
-
-    model = MMM(
-        date_column="date",
-        target_column="revenue",
-        channel_columns=CHANNELS,
-        control_columns=["promo"],
-        adstock=GeometricAdstock(l_max=4, normalize=True),
-        saturation=LogisticSaturation(),
-    )
-    start = perf_counter()
-    fit = model.fit(
-        X=data,
-        tune=500, draws=500, chains=4, cores=1, target_accept=0.9,
-        random_seed=SEED, progressbar=False,
-    )
-    fit_seconds = perf_counter() - start
-    posterior = fit.posterior.dataset
-    parameters = posterior[[rv.name for rv in model.model.free_RVs]]
-    rhat = arviz_stats.rhat(parameters)
-    ess = arviz_stats.ess(parameters, method="bulk")
+    model, fit_seconds = fit_model(data)
+    posterior = model.idata.posterior.dataset
     decay = posterior["adstock_alpha"]
     return {
         "data": "synthetic weekly revenue (USD)",
@@ -65,9 +43,7 @@ def run_fit(data: pd.DataFrame) -> dict:
         "chains": posterior.sizes["chain"],
         "draws_per_chain": posterior.sizes["draw"],
         "fit_seconds": round(fit_seconds, 2),
-        "divergences": int(fit.sample_stats["diverging"].sum()),
-        "max_parameter_rhat": float(rhat.to_dataarray().max(skipna=False)),
-        "min_parameter_bulk_ess": float(ess.to_dataarray().min(skipna=False)),
+        **diagnostics(model),
         "posterior_mean_weekly_decay": decay.mean(("chain", "draw")).to_series().to_dict(),
     }
 

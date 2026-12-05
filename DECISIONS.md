@@ -66,6 +66,20 @@ Purpose: record why material decisions were made, alternatives, trade-offs, evid
 - Evidence: M1/M2 merged after static review and reported tests; M3 in progress locally, paused by usage limit. No claim of independently rerunning local tests.
 - Revisit if process overhead outweighs value for small reversible tasks.
 
+## D010 — Reconcile historical revenue in original units before reporting
+- Date / status / responsible role: 2026-12-05 · Implemented in Milestone 3 · Codex, following the milestone's reporting requirements.
+- Problem / alternatives: use a posterior predictive band with observation noise, report point estimates, or summarize posterior draws of latent expected revenue and its additive components.
+- Decision / trade-off: use the pinned PyMC-Marketing original-scale APIs. Verify date and channel alignment, original USD and draw-level accounting before publishing results. Aggregate revenue before computing intervals. The band expresses uncertainty about expected historical revenue. Forecast or observation uncertainty needs a separate calculation.
+- Evidence: the real 78-week sample reconciled to within $3.64 × 10⁻¹² across weeks and draws. Targeted tests cover within-draw share and ratio arithmetic, signed controls, unavailable ratios and invalid output. See [STATUS.md](STATUS.md) and [README.md](README.md).
+- Revisit if the model adds nonlinear links, interactions, a new target scale or prediction intervals.
+
+## D011 — Keep explicit fits in the active session
+- Date / status / responsible role: 2026-12-05 · Implemented in Milestone 3 · Codex, following the milestone's session requirements.
+- Problem / alternatives: refit on rerun, share cached fits across sessions, queue jobs in a separate service, or retain the model after an explicit local fit.
+- Decision / trade-off: reuse a completed model and summary within the active session under a fingerprint of validated rows and model settings. Clear them on source changes and publish only after fit and summary succeed. This preserves the fitted state for future scenario work. Closing the session loses results, and an active fit occupies the session's run.
+- Evidence: Chrome verified that navigation reused a fit and an invalid upload cleared it. A Streamlit test with an injected sampler failure verified sanitized errors, manual retry and reset.
+- Revisit if fit latency, cancellation needs or multi-user workloads justify a job service.
+
 ## Entry template
 ### Dxxx — Decision title
 - Date / status / responsible role:
