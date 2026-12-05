@@ -1,7 +1,9 @@
 # Project status
 
 ## Current phase
-MVP accepted and merged. Feature scope frozen; ready for CEO demo rehearsal.
+MVP accepted and merged. Feature scope frozen; interview preparation and CEO demo rehearsal.
+
+Post-MVP product strategy and session handoff: [PRODUCT-STRATEGY.md](PRODUCT-STRATEGY.md). The seven opportunities are exploratory hypotheses, not approved requirements or implementation tasks.
 
 ## Repository synchronization
 - On 2026-12-05, Codex verified SSH fetch, local main tracking origin/main, a non-mutating push dry run, and pushed a STATUS.md-only sync update (fdba96b).
