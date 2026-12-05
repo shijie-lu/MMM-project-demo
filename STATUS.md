@@ -1,7 +1,7 @@
 # Project status
 
 ## Current phase
-Milestones 1 and 2 are merged. Milestone 3 Channel Analysis is implemented and ready for review.
+Milestones 1–3 merged. Milestone 4 ready for implementation.
 
 ## Repository synchronization
 - On 2026-12-05, Codex verified SSH fetch, local main tracking origin/main, a non-mutating push dry run, and pushed a STATUS.md-only sync update (fdba96b).
@@ -60,7 +60,7 @@ The no-promo report displayed a prominent sampling caution. This fixture differs
 
 ## Next action
 
-Review the Milestone 3 PR. Budget Planning remains deferred.
+PR #3 merged at 284d5c1 after static review of calculation, diagnostics, session lifecycle and tests, plus inspection of the sample report screenshot. Reported local tests were not independently rerun. Execute MILESTONE-4.md on a new branch from latest main. Reuse M3 fitted posterior and original-scale contributions; prioritize historical transformation equivalence and paired scenario uncertainty. For poor or missing sampling diagnostics, block budget comparison in v0 (simpler and safer than an exploratory override). Keep historical data warnings visible and explicitly separate scenario assumptions from causal claims. Follow AGENTS.md, update DECISIONS.md and STATUS.md, open a PR. Avoid unnecessary repeat fits; run affected tests and one genuine end-to-end sample fit/scenario flow.
 
 ## Outstanding risks / decisions
 
