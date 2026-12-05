@@ -1,7 +1,7 @@
 # Project status
 
 ## Current phase
-Milestones 1–4 merged. MVP feature scope is frozen. Final acceptance checks passed locally and the final-polish branch is ready for review.
+MVP accepted and merged. Feature scope frozen; ready for CEO demo rehearsal.
 
 ## Repository synchronization
 - On 2026-12-05, Codex verified SSH fetch, local main tracking origin/main, a non-mutating push dry run, and pushed a STATUS.md-only sync update (fdba96b).
@@ -92,7 +92,7 @@ Based on `origin/main` at `96643b8`. On the Apple M2 Mac with Python 3.12.6 and 
 
 ## Next action
 
-Review the final-polish pull request and acceptance evidence.
+PR #5 merged at 344922f after static review and inspection of the refreshed planning screenshot. All 23 tests and one-fit Chrome workflow passed as reported by Codex; ChatGPT did not independently rerun local tests. No additional feature development planned. Owner should sync main, rehearse the live synthetic demo using DEMO-GUIDE.md, and prepare to explain product tradeoffs and limitations. Real merchant validation remains future work.
 
 ## Outstanding risks / decisions
 
