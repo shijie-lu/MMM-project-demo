@@ -1,7 +1,7 @@
 # Project status
 
 ## Current phase
-Milestones 1 and 2 merged. Milestone 3 ready for implementation.
+Milestones 1 and 2 are merged. Milestone 3 Channel Analysis is implemented and ready for review.
 
 ## Repository synchronization
 - On 2026-12-05, Codex verified SSH fetch, local main tracking origin/main, a non-mutating push dry run, and pushed a STATUS.md-only sync update (fdba96b).
@@ -39,9 +39,28 @@ Both runs recovered the synthetic ordering of carryover. The timings are two sin
 - Re-ran the original four-chain spike in the combined environment. The fit took 9.62 s (35.37 s end to end), with zero divergences, maximum parameter R-hat 1.0050 and minimum bulk ESS 1,047.
 - No outstanding Milestone 2 execution blocker on the tested Mac. The 5% low-variation warning threshold is a prototype choice. Browser evidence uses synthetic data. Real merchant usability and statistical reliability remain unverified.
 
+## Milestone 3 results · 2026-12-05
+
+Based on `origin/main` at `485c4d1`. Channel Analysis runs on explicit request, displays original-dollar estimates with 90% credible intervals, and preserves the fitted model in the active session. Constant revenue blocks fitting. See [README.md](README.md) for setup and reproduction and [DECISIONS.md](DECISIONS.md) for engineering decisions.
+
+On the Apple M2 Mac with Python 3.12.6 and the existing pins, Chrome verified three real four-chain fits. Both upload fixtures were synthetic 60-week histories. The second fixture omitted the promotion control and scaled revenue by 1.15.
+
+| Browser workflow | Fit and report time | Divergences | Max R-hat | Min bulk ESS |
+| --- | ---: | ---: | ---: | ---: |
+| Built-in synthetic example, 78 weeks | 7.16 s | 0 | 1.0050 | 1,046.8 |
+| Uploaded CSV with promo | 7.77 s | 0 | 1.0044 | 675.0 |
+| Uploaded CSV without promo | 8.43 s | 1 | 1.0130 | 587.4 |
+
+The no-promo report displayed a prominent sampling caution. This fixture differs in both revenue and control inputs, so the runs do not isolate the cause of the diagnostic differences. The sample's paid media, baseline and promotion components reconciled to expected USD revenue with a maximum observed error of $3.64 × 10⁻¹² across draws and weeks. The historical report supports in-sample interpretation. Predictive accuracy and causal validity require further evidence.
+
+- All 19 unit and Streamlit tests passed in 1.412 s. Tests cover per-draw arithmetic, date and channel alignment, invalid output, zero denominators, constant revenue, diagnostic thresholds and invalidation. The failure and retry test injected a sampler error. Browser navigation, invalid upload and three completed reports used the real app.
+- The standalone spike passed in 9.77 s end to end, including 6.99 s inside `MMM.fit`, with zero divergences, maximum R-hat 1.0050 and minimum bulk ESS 1,046.8. `pip check` passed.
+- Browser captures include the [sample report](docs/screenshots/05-channel-analysis.png), [revenue breakdown and diagnostics](docs/screenshots/07-model-quality.png) and [uploaded report with caution](docs/screenshots/08-uploaded-analysis.png).
+- No Milestone 3 execution blocker on the tested Mac. All fit evidence uses synthetic histories. Sampling behavior with representative merchant data remains unverified.
+
 ## Next action
 
-PR #2 merged at 30b1a15 after static review of code/tests/design and inspection of two committed UI screenshots. Codex's runtime/browser evidence was not independently rerun. Execute MILESTONE-3.md on a fresh branch from latest main. Fix degenerate revenue validation and follow commit provenance rules. Open PR with real-fit evidence, screenshots and tests.
+Review the Milestone 3 PR. Budget Planning remains deferred.
 
 ## Outstanding risks / decisions
 

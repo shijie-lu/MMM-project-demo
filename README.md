@@ -27,12 +27,12 @@ python -m unittest discover -s tests -v
 python -m streamlit run app.py --server.address 127.0.0.1 --server.port 8512
 ```
 
-Open [the local app](http://127.0.0.1:8512). Select **Load synthetic example** for a 78-week report, or expand **CSV format & sample download** for an editable template. **Upload a CSV** checks a single store's aggregate weekly data. Accepted imports show revenue and channel totals, a weekly chart, a data preview and readiness findings. Source changes clear the previous report and any downstream results. Uploaded records are held in session memory. Channel Analysis and Budget Planning are upcoming.
+Open [the local app](http://127.0.0.1:8512). Select **Load synthetic example** for a 78-week report, or expand **CSV format & sample download** for an editable template. **Upload a CSV** checks a single store's aggregate weekly data. Accepted imports show revenue and channel totals, a weekly chart, a data preview and readiness findings. Source changes clear the previous report and any downstream results. Uploaded records are held in session memory. Open **Channel Analysis** and select **Run analysis** to fit the validated dataset. Budget Planning remains upcoming.
 
 | CSV field | Prototype contract |
 | --- | --- |
 | `date` | One Monday per row, formatted YYYY-MM-DD, with no duplicates or gaps |
-| `revenue` | Weekly store revenue in USD, finite and nonnegative |
+| `revenue` | Weekly store revenue in USD, finite, nonnegative and varying across the period |
 | `search_spend`, `social_spend` | Weekly USD spend per channel, finite and nonnegative |
 | `promo` | Optional finite numeric control, e.g. 1 for a promotion week and 0 otherwise |
 
@@ -40,13 +40,25 @@ Use comma-separated UTF-8 (a BOM is accepted), exact column names and plain nume
 
 Readiness warnings cover 52–77 weeks of history, missing promotion data, spend with a population standard deviation below 5% of its mean, and absolute Pearson correlation of at least 0.85 between channels. These are prototype heuristics. Passing them cannot establish causal effects or separate channels with confounded spending patterns.
 
-**Repeat the browser checks.** With the app running on port 8512 and Google Chrome installed, use a separate test environment. The script exercises both data sources and navigation, checks the sample totals, tests a valid and an invalid upload, and refreshes six synthetic-only desktop screenshots in `docs/screenshots/`.
+**Repeat the browser checks.** With the app running on port 8512 and Google Chrome installed, use a separate test environment. The script runs three real fits (the sample and two different 60-week synthetic CSV uploads with and without promotions), checks navigation and invalidation, and refreshes the synthetic-only screenshots in `docs/screenshots/`. Set `MMM_APP_URL` to test a different local server port.
 
 ```sh
 python3.12 -m venv .spike-cache/browser
 .spike-cache/browser/bin/python -m pip install playwright==1.65.3
 .spike-cache/browser/bin/python tools/browser_smoke.py
 ```
+
+## Interpret a Channel Analysis report
+
+The Data page blocks constant revenue, including all-zero revenue. Channel Analysis shows the selected source, dates and input warnings before sampling. Clicking **Run analysis** starts the same four-chain configuration as the standalone spike. A failed run offers **Retry analysis**. Changing the source clears downstream state. Navigation reuses the fitted MMM object and report held only in the active Streamlit session. Their SHA-256 key covers validated rows, headers, transformations, package version and sampler settings.
+
+The shaded weekly band is the 5th–95th percentile of the latent expected revenue in USD at each historical date. Observation noise is excluded. The baseline repeats each week, and each supplied historical promotion value has a signed linear contribution. With no promotion column, the model omits the control. Normalized geometric adstock includes the current week and three previous weeks, with zero prehistory. The spike section below gives priors and sampler settings.
+
+The pinned PyMC-Marketing 1.5.0 API provides original-unit draws through `model.data.get_contributions(original_scale=True)` and `model.data.to_original_scale("mu")`. The report checks that the scaled observed target converts back to input USD. It verifies date and channel alignment and reconciles baseline, media and optional control against expected revenue at every week and draw (absolute tolerance $0.000001 plus relative tolerance 1e-9). Historical residuals remain unexplained.
+
+Each channel’s share uses total modeled paid-media contribution as the denominator within the same draw. Average modeled revenue per dollar divides the channel's period contribution by its observed spend. Each interval summarizes the per-draw period totals or ratios. Undefined ratios display as unavailable. The table describes historical model estimates. Platform attribution, marginal response to new spend and causal incrementality answer different questions.
+
+Model quality flags missing diagnostics, any divergence, maximum R-hat above 1.01 or minimum bulk ESS below 400. Those checks concern sampling. Future predictive accuracy and causal validity require additional evidence.
 
 ## Milestone 1 · Standalone technical spike
 

@@ -7,7 +7,7 @@ from io import StringIO
 import numpy as np
 import pandas as pd
 
-from spike import CHANNELS
+from model_fit import CHANNELS
 
 REQUIRED = ["date", "revenue", *CHANNELS]
 LABELS = {"revenue": "Revenue", "search_spend": "Search spend", "social_spend": "Social spend", "promo": "Promotion control"}
@@ -71,6 +71,8 @@ def validate(frame: pd.DataFrame) -> Readiness:
             result.blockers.append(f"{LABELS[col]} has missing or invalid values. Enter a finite number in every row, without currency symbols.")
         elif col != "promo" and values.lt(0).any():
             result.blockers.append(f"{LABELS[col]} contains negative amounts. Check your export and supply nonnegative weekly USD totals.")
+        elif col == "revenue" and values.nunique() == 1:
+            result.blockers.append("Revenue is constant. Supply weeks with different observed revenue amounts before fitting.")
         elif col in CHANNELS and len(values):
             if values.nunique() == 1:
                 result.blockers.append(f"{LABELS[col]} is constant. Use a period with changing weekly spend so its effect can be estimated.")

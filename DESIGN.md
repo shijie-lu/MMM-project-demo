@@ -15,6 +15,10 @@ The product pages distinguish channel attribution from aggregate marketing mix m
 - Readiness messages include the condition and corrective action. The sample and upcoming pages carry explicit text labels. Data navigation never starts a fit.
 - Keep theme choices in the Streamlit configuration. Component-specific styling is scoped to named containers. Later milestones can reuse the shell, source label, chart colors and status hierarchy.
 
+## Channel Analysis
+
+The report keeps the source and date range above three period totals. A compact channel table pairs each estimate with its 90% credible interval and labels the denominator. The weekly chart uses blue for observed revenue and green for fitted revenue, with a shaded interval around the fitted mean. The breakdown and sampling diagnostics remain visible below it. A caution appears above the estimates whenever a diagnostic fails or is unavailable. Detailed settings and assumptions are collapsed.
+
 ## Fidelity limits
 
 The public material shows attribution reports from a particular release. The private application, official theme tokens and exact MMM navigation placement were unavailable for comparison. Typography, colors, spacing and the three-page arrangement are prototype choices. The shell identifies the independent prototype and uses original controls and charts. It omits account actions, integrations and report selectors outside the demo scope.
