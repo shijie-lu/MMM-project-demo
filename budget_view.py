@@ -3,9 +3,26 @@ import pandas as pd
 import streamlit as st
 
 from analysis_report import quality_caution
-from channel_view import estimate
 from model_fit import CHANNELS, fingerprint
 from planning import LIMIT, allocation, compare, defaults, horizon, outside, verified_response
+
+
+CHANNEL_NAMES = ("Search", "Social")
+
+
+def dollars(value, decimals=0):
+    sign = "−" if value < 0 else ""
+    return f"{sign}${abs(value):,.{decimals}f}"
+
+
+def revenue_interval(values):
+    mean, low, high = map(dollars, values)
+    return f"{mean} ({low} – {high})"
+
+
+def table_currency(text):
+    # Streamlit renders Markdown in table cells, including dollar-delimited math.
+    return text.replace("$", r"\$")
 
 
 def budget_view(report, source, navigate):
@@ -44,30 +61,49 @@ def budget_view(report, source, navigate):
         st.info("Enter a four-week budget within the demo limit.")
         return
     try:
-        a, b = allocation(budget, split), allocation(budget, share)
-        for name, flag in zip(("Search", "Social"), outside(history,b)):
-            if flag:
-                st.warning(f"{name} weekly spend is outside its historical range. This extrapolation has limited support.")
+        baseline_spend = allocation(budget, split)
+        proposed_spend = allocation(budget, share)
+        for label, plan in (("Baseline", baseline_spend), ("Proposed", proposed_spend)):
+            for channel, flag in zip(CHANNEL_NAMES, outside(history, plan), strict=True):
+                if flag:
+                    st.warning(f"{label} plan: {channel} weekly spend is outside its historical range. "
+                               "This extrapolation has limited support.")
         if "response" not in run:
             run["response"] = verified_response(run["model"], data)
         response, error = run["response"]
-        rows = compare(response, history, a, b)
+        rows = compare(response, history, baseline_spend, proposed_spend)
     except Exception:
         st.error("Unable to verify this comparison. Check the budget and fitted model.")
         return
-    names = ["Search","Social","Combined"]
+    names = [*CHANNEL_NAMES, "Combined"]
     st.subheader("Modeled paid-media revenue")
     st.caption("USD · Posterior mean (central 90% credible interval)")
-    st.table([{"Channel":name, "Baseline spend":f"${x:,.2f}", "Proposed spend":f"${y:,.2f}",
-               "Baseline revenue":estimate(first), "Proposed revenue":estimate(second), "Paired change":estimate(delta)}
-              for name,x,y,(first,second,delta) in zip(names,[*a,a.sum()],[*b,b.sum()],rows)])
+    st.table([
+        {
+            "Channel": name,
+            "Baseline spend": table_currency(dollars(baseline, 2)),
+            "Proposed spend": table_currency(dollars(proposed, 2)),
+            "Baseline revenue": table_currency(revenue_interval(first)),
+            "Proposed revenue": table_currency(revenue_interval(second)),
+            "Paired change": table_currency(revenue_interval(delta)),
+        }
+        for name, baseline, proposed, (first, second, delta) in zip(
+            names, [*baseline_spend, baseline_spend.sum()],
+            [*proposed_spend, proposed_spend.sum()], rows, strict=True
+        )
+    ])
     baseline, _, delta = rows[-1]
-    pct = f"{100*delta[0]/baseline[0]:+.2f}% of baseline modeled media revenue" if baseline[0] else "percent change unavailable (zero baseline revenue)"
-    st.text(f"Combined modeled change {estimate(delta)} · {pct}.")
-    if (a == b).all():
+    pct = (f"{100 * delta[0] / baseline[0]:+.2f}% of baseline modeled media revenue"
+           if baseline[0] else "percent change unavailable (zero baseline revenue)")
+    st.text(f"Combined modeled change {revenue_interval(delta)} · {pct}.")
+    if (baseline_spend == proposed_spend).all():
         st.write("Both allocations match. Their modeled difference is zero.")
     elif delta[1] <= 0 <= delta[2]:
         st.write("The interval includes zero, so the direction of change is uncertain.")
+    else:
+        direction = "higher" if delta[1] > 0 else "lower"
+        st.write(f"The interval indicates {direction} modeled paid-media revenue for the proposed plan "
+                 "over four weeks under these assumptions.")
     frame = pd.DataFrame([(n,*r[2]) for n,r in zip(names,rows)], columns=["Channel","Mean","Low","High"])
     base = alt.Chart(frame).encode(y="Channel:N")
     st.altair_chart(base.mark_rule().encode(x=alt.X("Low:Q",title="Paired change in modeled revenue (USD)"), x2="High:Q") + base.mark_point(filled=True).encode(x="Mean:Q"))

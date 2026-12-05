@@ -1,7 +1,7 @@
 # Project status
 
 ## Current phase
-Milestones 1–4 merged. MVP feature scope frozen; final release acceptance pending.
+Milestones 1–4 merged. MVP feature scope is frozen. Final acceptance checks passed locally and the final-polish branch is ready for review.
 
 ## Repository synchronization
 - On 2026-12-05, Codex verified SSH fetch, local main tracking origin/main, a non-mutating push dry run, and pushed a STATUS.md-only sync update (fdba96b).
@@ -81,9 +81,18 @@ All 19 prior tests passed in the suite run. Two of three new calculation tests p
 | AC9 pinned dependencies and privacy | Passed | Existing lock and pip check, session-local model, synthetic captures only |
 | AC10 owner Mac | Passed | Local Apple M2 execution in existing Python 3.12 environment |
 
+## Final acceptance · 2026-12-05
+
+Based on `origin/main` at `96643b8`. On the Apple M2 Mac with Python 3.12.6 and the pinned environment, all **23 tests passed in one suite run** (2.166 s) and `pip check` found no broken requirements. PRD AC1–AC10 retain the passed assessments above. This run reused the earlier clean-install and valid-upload fit evidence.
+
+- One fresh Chrome workflow loaded the synthetic store and ran one real fit. Fit and report took 10.60 s. The second scenario and replay verification were visible at 17.08 s from browser start. The fit had zero divergences, maximum R-hat 1.0050 and minimum bulk ESS 1,046.8. Historical replay's maximum absolute difference was $1.36 × 10⁻¹².
+- Both scenarios used $7,102.85 over four weeks. At 100% search, combined modeled change was −$522 (central 90% interval −$1,050 to +$5), leaving the direction uncertain. At 100% social, the modeled change was −$5,651 (−$6,302 to −$5,018). The interface described the latter as lower modeled paid-media revenue under the scenario assumptions.
+- Chrome verified literal negative currency in the table and summary, labeled warnings for both plans, reset, retained fit on navigation, and cleared planning results after replacement with a synthetic CSV missing required columns.
+- Refreshed the landing, weekly overview, Channel Analysis, model quality and both planning captures in [the screenshot gallery](docs/screenshots/). Prior upload captures remain as milestone evidence. No execution blocker. Merchant performance and causal calibration remain unverified.
+
 ## Next action
 
-PR #4 merged at a28b2ef after static review of response replay, historical carryover, paired posterior deltas, quality gating, and screenshot. Reported local tests were not independently rerun. Core feature scope is frozen. Final acceptance: run all 23 tests together against latest main; check negative currency rendering in the table and summary (prior screenshots predate correction; Streamlit Markdown math may still affect table cells), verify both baseline and proposed range warnings (currently proposed only), add a concise directional interpretation for intervals excluding zero without recommendations, verify navigation/source replacement and capture fresh screenshots from one real sample fit. Keep fixes targeted; no new major features. Reuse prior upload evidence unless affected. Update README, DEMO-GUIDE, STATUS and open a [Codex] final-polish PR. Representative merchant performance and causal calibration remain unverified.
+Review the final-polish pull request and acceptance evidence.
 
 ## Outstanding risks / decisions
 

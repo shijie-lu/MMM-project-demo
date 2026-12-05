@@ -19,8 +19,6 @@ with sync_playwright() as pw:
     def button(text):
         return page.get_by_role("button", name=text, exact=True)
     def shot(name):
-        if "--planning" in sys.argv and not name.startswith(("09-", "10-")):
-            return
         page.wait_for_timeout(650)
         page.screenshot(path=screens / (name+".png"), animations="disabled")
     expect(button("Load synthetic example")).to_be_visible()
@@ -52,16 +50,33 @@ with sync_playwright() as pw:
     input_share = page.get_by_role("spinbutton", name="Proposed search share (%)")
     input_share.fill("100")
     input_share.press("Enter")
-    expect(page.get_by_text("Social weekly spend is outside", exact=False)).to_be_visible()
+    expect(page.get_by_text("Proposed plan: Social weekly spend is outside", exact=False)).to_be_visible()
+    expect(page.get_by_text("direction of change is uncertain", exact=False)).to_be_visible()
     summary = page.get_by_text("Combined modeled change", exact=False)
-    expect(summary).to_be_visible()
-    print("Changed scenario", summary.inner_text(), flush=True)
+    combined_cell = page.get_by_role("row").filter(has_text="Combined").get_by_role("cell").last
+    expect(combined_cell).to_contain_text("−$")
+    expect(summary).to_contain_text("−$")
+    assert combined_cell.inner_text() in summary.inner_text()
+    assert combined_cell.locator(".katex").count() == 0
+    print("All-search scenario", summary.inner_text(), flush=True)
+    page.get_by_role("heading", name="Budget Planning").scroll_into_view_if_needed()
     shot("09-planning")
+    input_share.fill("0")
+    input_share.press("Enter")
+    expect(page.get_by_text("indicates lower modeled paid-media revenue", exact=False)).to_be_visible()
+    print("All-social scenario", summary.inner_text(), flush=True)
     page.get_by_text("Scenario assumptions", exact=True).click()
     replay = page.get_by_text("Historical replay maximum", exact=False)
-    replay.scroll_into_view_if_needed()
+    page.get_by_role("heading", name="Modeled paid-media revenue").evaluate(
+        "(el) => el.scrollIntoView({block: 'start'})"
+    )
     print(replay.inner_text(), "elapsed", round(perf_counter()-start, 2), flush=True)
     shot("10-planning-result")
+    budget = page.get_by_role("spinbutton", name="Four-week budget (USD)")
+    budget.fill("100000")
+    budget.press("Enter")
+    expect(page.get_by_text("Baseline plan: Search weekly spend is outside", exact=False)).to_be_visible()
+    expect(page.get_by_text("Proposed plan: Social weekly spend is outside", exact=False)).to_be_visible()
     button("Reset to baseline").click()
     expect(page.get_by_text("Both allocations match.", exact=False)).to_be_visible()
     button("Channel Analysis").click()
@@ -70,7 +85,14 @@ with sync_playwright() as pw:
     button("Budget Planning").click()
     button("Data").click()
     if "--planning" in sys.argv:
+        expect(page.get_by_role("heading", name="Weekly data")).to_be_visible()
         button("Change data source").click()
+        button("Upload a CSV").click()
+        page.locator('input[type=file]').set_input_files({
+            "name": "synthetic-invalid.csv", "mimeType": "text/csv",
+            "buffer": b"date,revenue\n2025-01-06,100\n",
+        })
+        expect(page.get_by_text("Add the required columns:", exact=False)).to_be_visible()
         button("Budget Planning").click()
         expect(button("Open Channel Analysis")).to_be_visible()
         expect(summary).to_have_count(0)
