@@ -48,12 +48,17 @@ class SessionTests(unittest.TestCase):
         app.session_state["analysis"] = run
         next(b for b in app.button if b.label == "Budget Planning").click().run()
         self.assertIn("Comparison blocked", app.error[0].value)
+        self.assertTrue(any("Model caution" in item.value for item in app.markdown))
+        self.assertTrue(any("resolve the diagnostic issues" in item.value for item in app.markdown))
+        self.assertFalse(app.table)
         run["report"].quality = dict(divergences=0, max_parameter_rhat=1, min_parameter_bulk_ess=500)
         app.session_state["analysis"] = run
         app.run()
         self.assertIn("Unable to verify", app.error[0].value)
+        self.assertTrue(any("Assessment unavailable" in item.value for item in app.markdown))
         self.assertFalse(app.table)
         app.session_state["analysis"] = dict(run, key="different dataset")
         app.run()
         self.assertIn("active dataset", app.info[0].value)
+        self.assertTrue(any("Assessment unavailable" in item.value for item in app.markdown))
         self.assertFalse(app.table)
