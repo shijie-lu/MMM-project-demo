@@ -1,7 +1,7 @@
 # MMM product strategy — post-MVP memo
 
 Date: 2026-12-05  
-Status: exploratory product hypotheses; customer validation pending; implementation not started.  
+Status: exploratory product hypotheses; customer validation pending. Limited demo implementations of #2 (explainability and verification guidance) and #3 (readiness) accepted in MVP v1.1; all other opportunities remain unimplemented.  
 Context: Attribuly AI Product Manager interview assignment. This is the candidate's product exploration, not an approved Attribuly roadmap. The accepted MVP scope remains frozen. See PRD.md, STATUS.md, DECISIONS.md, RESEARCH.md and DEMO-GUIDE.md for the actual project baseline.
 
 ## 1. Executive summary and first principles
@@ -33,7 +33,7 @@ North star: validated incremental contribution profit attributable to product-as
 
 ## 4. Seven product opportunities
 
-All are hypotheses, not accepted features.
+These are strategic hypotheses, not approved production features. Limited demo implementations of #2 and #3 were accepted in v1.1; see the implementation note below.
 
 ### 1. AI Decision & Execution (candidate-originated)
 Compare MMM, attribution and other available Attribuly analyses horizontally through an AI Agent. Reconcile metric definitions, time horizons, evidence quality and disagreements instead of averaging incompatible estimates. Produce an explainable next-period budget plan and one-click deployment after merchant approval. Use deterministic constrained optimization and authorized execution APIs; enforce spend caps, previews, audit logs, rollback where supported and failure handling. Value: shorter analysis-to-action workflow.
@@ -71,7 +71,7 @@ Preliminary priorities (not validated estimates):
 - P2: #5 active learning and #6 business-aware optimization.
 - Strategic: #7 cross-merchant evidence; investigate feasibility early, implement in stages.
 
-Do not reopen the accepted MVP to implement these ideas. First establish customer problem and fit: who owns budget allocation, how often decisions occur, what existing tools or agencies already do, whether sufficient data and budget variation exist, and what incremental value justifies adoption and price. Priorities may change after discovery.
+The accepted v1.1 demo is frozen; do not reopen it to implement additional ideas. First establish customer problem and fit: who owns budget allocation, how often decisions occur, what existing tools or agencies already do, whether sufficient data and budget variation exist, and what incremental value justifies adoption and price. Priorities may change after discovery.
 
 ## 6. Questions for the CEO
 
@@ -93,3 +93,7 @@ Do not reopen the accepted MVP to implement these ideas. First establish custome
 ## 8. Session handoff
 
 Read PRD.md, STATUS.md, DECISIONS.md, RESEARCH.md, DEMO-GUIDE.md and this memo from the repository. Act as Product Lead and interview coach. Continue product walkthrough, MMM first principles and business value, design/decision review, strategy discussion, CEO demo rehearsal and mock interview. Use concise, practical coaching and challenge assumptions. No feature development or modification of the accepted MVP unless explicitly requested.
+
+## 9. Accepted v1.1 demonstration update · 2026-12-05
+
+The candidate authorized two narrowly scoped extensions to the previously accepted v1.0: #3 Data Readiness Assessment (PR #6) and #2 Decision Explainability with verification guidance only (PR #7). Both are merged and the demo is frozen again. See [integration acceptance](docs/mvp-v1.1-acceptance.md) and STATUS.md. Codex reported 32 passing tests and integrated Chrome verification on synthetic data. The broader strategic opportunities, actual experimentation and commercial validation remain hypotheses. No AI agent, automatic deployment or cross-merchant model has been implemented.
