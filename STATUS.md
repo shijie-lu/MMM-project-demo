@@ -1,7 +1,7 @@
 # Project status
 
 ## Current phase
-Milestone 1 reviewed and merged into main (96fe199). Milestone 2 ready for implementation.
+Milestone 1 is merged. Milestone 2 is implemented on its feature branch and ready for review.
 
 ## Repository synchronization
 - On 2026-12-05, Codex verified SSH fetch, local main tracking origin/main, a non-mutating push dry run, and pushed a STATUS.md-only sync update (fdba96b).
@@ -30,9 +30,18 @@ The standalone script fits 78 synthetic weeks of revenue, two paid channels and 
 
 Both runs recovered the synthetic ordering of carryover. The timings are two single-run observations. Posterior summaries varied slightly between runs with the same seed. The deterministic CSV had 78 data rows and SHA-256 `824e3dd13e65f47cc87d14ba3a6da4cf566ba9ec0b9d5a990b6c3fff24509e6c`. Automated tests cover seed reproducibility and variation, regular weekly dates, schema, finite values, nonnegative varying spend, binary promotions and positive revenue. See README.md for setup, tests, CSV export and fit commands.
 
+## Milestone 2 results · 2026-12-05
+
+- Started from `origin/main` at `d14b1c5`. The local Streamlit app provides synthetic onboarding, template download, CSV import, observed weekly totals, validation findings and navigation. See README.md for startup and test commands, and DESIGN.md for reference comparisons.
+- Streamlit 1.68.0 installed on the M2 Mac in a fresh Python 3.12.6 environment with every spike dependency pinned. All resolved additions are in requirements.txt. `pip check` reported no broken requirements.
+- `python -m unittest discover -s tests -v` passed 12 tests in 0.097 s, including all three spike tests. Cases cover calendar continuity, amount/control validity, blocking thresholds, sorting, warnings, file structure and CSV round-trip totals.
+- Chrome exercised the local server on port 8512 at 1440 × 1000. The sample report showed 78 weeks, $758,762.45 revenue, $100,391.85 search spend and $61,478.70 social spend. Both upcoming pages returned to the active report. The downloadable CSV provided the upload fixture. A reversed 60-week subset produced a sorting notice and a short-history warning. Replacing it with a missing-column CSV cleared the metrics and displayed the fix. Reloading the synthetic example restored the valid report. Screenshots are in [the review gallery](docs/screenshots/).
+- Re-ran the original four-chain spike in the combined environment. The fit took 9.62 s (35.37 s end to end), with zero divergences, maximum parameter R-hat 1.0050 and minimum bulk ESS 1,047.
+- No outstanding Milestone 2 execution blocker on the tested Mac. The 5% low-variation warning threshold is a prototype choice. Browser evidence uses synthetic data. Real merchant usability and statistical reliability remain unverified.
+
 ## Next action
 
-Execute MILESTONE-2.md on a new feature branch. Pull latest main, preserve the spike, implement and test merchant-facing data onboarding and Streamlit navigation, update STATUS.md and open a PR. Static review of PR #1 passed; reported benchmarks were not independently rerun.
+Review the Milestone 2 PR. Milestone 3 will connect the validated dataset to an explicit fit action and present uncertainty and diagnostics.
 
 ## Outstanding risks / decisions
 
