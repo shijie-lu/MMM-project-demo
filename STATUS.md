@@ -1,7 +1,7 @@
 # Project status
 
 ## Current phase
-Milestone 1 technical spike complete on the feature branch and ready for review.
+Milestone 1 reviewed and merged into main (96fe199). Milestone 2 ready for implementation.
 
 ## Repository synchronization
 - On 2026-12-05, Codex verified SSH fetch, local main tracking origin/main, a non-mutating push dry run, and pushed a STATUS.md-only sync update (fdba96b).
@@ -32,7 +32,7 @@ Both runs recovered the synthetic ordering of carryover. The timings are two sin
 
 ## Next action
 
-Review the spike PR. Milestone 2 covers sample data, the CSV validator and a Streamlit skeleton.
+Execute MILESTONE-2.md on a new feature branch. Pull latest main, preserve the spike, implement and test merchant-facing data onboarding and Streamlit navigation, update STATUS.md and open a PR. Static review of PR #1 passed; reported benchmarks were not independently rerun.
 
 ## Outstanding risks / decisions
 
