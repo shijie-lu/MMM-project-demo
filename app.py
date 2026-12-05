@@ -5,7 +5,7 @@ import streamlit as st
 
 from budget_view import budget_view
 from channel_view import channel_analysis
-from readiness import LABELS, Readiness, read_csv, validate
+from readiness import Check, LABELS, Readiness, read_csv, validate
 from spike import CHANNELS, synthetic_weeks
 
 st.set_page_config(page_title="Marketing Mix Modeling · Analytics", layout="wide")
@@ -83,12 +83,35 @@ def onboarding():
     schema()
 
 
+def readiness_view(report: Readiness):
+    with st.container(border=True, key="readiness_assessment"):
+        st.subheader("MMM Readiness Assessment")
+        st.markdown("**Overall Readiness Assessment**")
+        status = report.status
+        if status == "Not Ready":
+            st.error(status)
+            st.write("Fix the blocking data issues before running analysis.")
+        elif status == "Ready with Cautions":
+            st.warning(status)
+            st.write("You can run analysis. Review the limitations below before interpreting channel estimates.")
+        else:
+            st.success(status)
+            st.write("The data meets the demo’s technical requirements for modeling.")
+        st.caption("This assessment checks technical modeling readiness. Estimating causal impact requires additional assumptions and evidence, such as controlled experiments.")
+        for check in Check:
+            st.markdown(f"**{check}** · {report.details(check)}")
+        if report.sorted_rows:
+            st.info("Rows were sorted by date for this report. Weekly values were preserved.")
+        st.markdown("**Actionable Recommendations**")
+        if report.recommendations:
+            st.markdown("\n".join(f"- {action}" for action in report.recommendations))
+        else:
+            st.write("Proceed to Channel Analysis and review model quality after fitting.")
+
+
 def report_view(report: Readiness):
     if report.blockers:
-        st.subheader("Resolve data issues")
-        for message in report.blockers:
-            st.error(message)
-        st.caption("Correct the export and choose the updated CSV above.")
+        readiness_view(report)
         return
     data = report.data
     start, end = data.date.iloc[0], data.date.iloc[-1]
@@ -97,6 +120,7 @@ def report_view(report: Readiness):
     metrics[0].metric("Weeks of history", len(data), border=True)
     for box, col in zip(metrics[1:], ["revenue", *CHANNELS], strict=True):
         box.metric("Total revenue" if col == "revenue" else LABELS[col], f"${data[col].sum():,.2f}", border=True)
+    readiness_view(report)
     with st.container(border=True):
         st.subheader("Weekly performance")
         series = data.rename(columns=LABELS).melt("date", value_vars=["Revenue", "Search spend", "Social spend"],
@@ -109,15 +133,6 @@ def report_view(report: Readiness):
             tooltip=[alt.Tooltip("date:T", title="Week of", format="%b %d, %Y"), "Series:N", alt.Tooltip("USD:Q", format="$,.2f")],
         ).properties(height=215)
         st.altair_chart(chart, width="stretch")
-    st.subheader("Data readiness")
-    if report.sorted_rows:
-        st.info("Rows were sorted by date for this report. Weekly values were preserved.")
-    if report.warnings:
-        for warning in report.warnings:
-            st.warning(warning)
-    else:
-        st.success("Weekly coverage, amounts and channel variation passed the prototype checks.")
-    st.caption("These checks flag common input problems. Estimating causal impact requires additional assumptions and evidence.")
     with st.expander("Preview weekly data"):
         st.dataframe(data, hide_index=True, width="stretch", column_config={"date": st.column_config.DateColumn("date")})
     st.button("View Channel Analysis", on_click=navigate, args=("Channel Analysis",))
