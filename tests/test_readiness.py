@@ -3,7 +3,7 @@ import unittest
 import numpy as np
 import pandas as pd
 
-from readiness import read_csv, validate
+from readiness import Check, read_csv, validate
 from spike import synthetic_weeks
 
 
@@ -76,3 +76,52 @@ class ReadinessTests(unittest.TestCase):
                 result = read_csv(raw)
                 self.assertTrue(result.blockers)
                 self.assertIsNone(result.data)
+
+    def test_ready_assessment_reports_available_evidence(self):
+        result = validate(self.data)
+        self.assertEqual(result.status, "Ready")
+        self.assertIn("78 consecutive", result.details(Check.HISTORY))
+        self.assertIn("passed validation", result.details(Check.COMPLETENESS))
+        self.assertIn("variation threshold", result.details(Check.VARIATION))
+        self.assertIn("Pearson correlation", result.details(Check.CORRELATION))
+        self.assertIn("promotion values that vary", result.details(Check.CONTROLS))
+        self.assertEqual(result.recommendations, [])
+
+    def test_cautions_are_actionable_and_allow_modeling(self):
+        spend = 1000 + np.arange(60) % 2
+        frame = self.data.iloc[:60].drop(columns="promo").assign(search_spend=spend, social_spend=2 * spend)
+        result = validate(frame)
+        self.assertEqual(result.status, "Ready with Cautions")
+        self.assertIsNotNone(result.data)
+        self.assertFalse(result.blockers)
+        self.assertIn("Short history (60 weeks)", result.details(Check.HISTORY))
+        self.assertIn("varies very little", result.details(Check.VARIATION))
+        self.assertIn("strongly correlated (1.00)", result.details(Check.CORRELATION))
+        self.assertIn("Promotion control is missing", result.details(Check.CONTROLS))
+        self.assertEqual(result.recommendations, [
+            "Include 78 or more weeks when available to cover more seasonal changes.",
+            "Include weeks with a wider range of spend.",
+            "Add a numeric promo column if promotions affected revenue.",
+            "Include weeks when budgets changed independently.",
+        ])
+
+    def test_blockers_take_precedence_and_unavailable_checks_are_labeled(self):
+        result = validate(self.data.iloc[:51].drop(columns="promo").assign(revenue=np.nan))
+        self.assertEqual(result.status, "Not Ready")
+        self.assertIsNone(result.data)
+        self.assertIn("51 distinct", result.details(Check.HISTORY))
+        self.assertIn("missing or invalid values", result.details(Check.COMPLETENESS))
+        self.assertIn("unavailable", result.details(Check.CORRELATION))
+        self.assertEqual(result.recommendations[0], "Supply at least 52 consecutive weeks.")
+        malformed = read_csv(b"\xff")
+        self.assertEqual(malformed.status, "Not Ready")
+        self.assertIn("UTF-8", malformed.details(Check.COMPLETENESS))
+        self.assertIn("unavailable", malformed.details(Check.HISTORY))
+
+    def test_constant_promotion_values_warn_without_blocking(self):
+        result = validate(self.data.assign(promo=0))
+        self.assertEqual(result.status, "Ready with Cautions")
+        self.assertIsNotNone(result.data)
+        self.assertFalse(result.blockers)
+        self.assertIn("Promotion values are constant", result.details(Check.CONTROLS))
+        self.assertEqual(len(result.recommendations), 1)

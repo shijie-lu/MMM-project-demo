@@ -24,7 +24,7 @@ with sync_playwright() as pw:
     expect(button("Load synthetic example")).to_be_visible()
     shot("01-choose-source")
     button("Load synthetic example").click()
-    expect(page.get_by_text("Weekly coverage, amounts and channel variation passed", exact=False)).to_be_visible()
+    expect(page.get_by_text("Ready", exact=True)).to_be_visible()
     expect(page.locator('[data-testid="stMetricValue"]')).to_have_text(
         ["78", "$758,762.45", "$100,391.85", "$61,478.70"]
     )
@@ -147,6 +147,6 @@ with sync_playwright() as pw:
     button("Return to Data").click()
     button("Change data source").click()
     button("Load synthetic example").click()
-    expect(page.get_by_text("Weekly coverage, amounts",exact=False)).to_be_visible()
+    expect(page.get_by_text("Ready", exact=True)).to_be_visible()
     print("PASS: landing, sample, three real fits and Budget Planning, retained sample, switch, valid upload, sort, warning, invalid replacement, sample recovery")
     browser.close()
