@@ -1,7 +1,7 @@
 # Project status
 
 ## Current phase
-Milestone 1 is merged. Milestone 2 is implemented on its feature branch and ready for review.
+Milestones 1 and 2 merged. Milestone 3 ready for implementation.
 
 ## Repository synchronization
 - On 2026-12-05, Codex verified SSH fetch, local main tracking origin/main, a non-mutating push dry run, and pushed a STATUS.md-only sync update (fdba96b).
@@ -41,7 +41,7 @@ Both runs recovered the synthetic ordering of carryover. The timings are two sin
 
 ## Next action
 
-Review the Milestone 2 PR. Milestone 3 will connect the validated dataset to an explicit fit action and present uncertainty and diagnostics.
+PR #2 merged at 30b1a15 after static review of code/tests/design and inspection of two committed UI screenshots. Codex's runtime/browser evidence was not independently rerun. Execute MILESTONE-3.md on a fresh branch from latest main. Fix degenerate revenue validation and follow commit provenance rules. Open PR with real-fit evidence, screenshots and tests.
 
 ## Outstanding risks / decisions
 
