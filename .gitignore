@@ -1,0 +1,4 @@
+.venv/
+.spike-cache/
+__pycache__/
+synthetic_weekly.csv
