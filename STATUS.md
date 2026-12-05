@@ -1,9 +1,9 @@
 # Project status
 
 ## Current phase
-MVP accepted and merged. Feature scope frozen; interview preparation and CEO demo rehearsal.
+MVP v1.1 accepted and merged. Feature scope frozen; interview preparation and CEO demo rehearsal.
 
-Post-MVP product strategy and session handoff: [PRODUCT-STRATEGY.md](PRODUCT-STRATEGY.md). The seven opportunities are exploratory hypotheses, not approved requirements or implementation tasks.
+Post-MVP product strategy and session handoff: [PRODUCT-STRATEGY.md](PRODUCT-STRATEGY.md). The seven opportunities are exploratory hypotheses, not an approved production roadmap. Limited demo implementations of opportunities #2 and #3 are now accepted in v1.1.
 
 ## Repository synchronization
 - On 2026-12-05, Codex verified SSH fetch, local main tracking origin/main, a non-mutating push dry run, and pushed a STATUS.md-only sync update (fdba96b).
@@ -92,7 +92,7 @@ Based on `origin/main` at `96643b8`. On the Apple M2 Mac with Python 3.12.6 and 
 - Chrome verified literal negative currency in the table and summary, labeled warnings for both plans, reset, retained fit on navigation, and cleared planning results after replacement with a synthetic CSV missing required columns.
 - Refreshed the landing, weekly overview, Channel Analysis, model quality and both planning captures in [the screenshot gallery](docs/screenshots/). Prior upload captures remain as milestone evidence. No execution blocker. Merchant performance and causal calibration remain unverified.
 
-## Next action
+## Next action (historical v1.0 record)
 
 PR #5 merged at 344922f after static review and inspection of the refreshed planning screenshot. All 23 tests and one-fit Chrome workflow passed as reported by Codex; ChatGPT did not independently rerun local tests. No additional feature development planned. Owner should sync main, rehearse the live synthetic demo using DEMO-GUIDE.md, and prepare to explain product tradeoffs and limitations. Real merchant validation remains future work.
 
@@ -101,3 +101,12 @@ PR #5 merged at 344922f after static review and inspection of the refreshed plan
 - No remaining technical blocker for this spike on the tested Mac. These benchmarks use one synthetic series with independent spend and a known response shape. Real merchant data may have correlated channels, confounding and different response shapes. Causal incrementality requires additional evidence.
 - Model identifiability, sampling latency, synthetic-data quality and what-if uncertainty remain open engineering/statistical risks.
 - User has not explicitly approved production integration, advanced optimization or marketing execution; these remain excluded.
+
+## MVP v1.1 final acceptance · 2026-12-05
+
+- PR #6 (Data Readiness) merged at `e785474`; PR #7 (Decision Explainability) merged at `2bca148`. Integration head `187f16b` was verified by Codex. ChatGPT reviewed both feature diffs, compared integration changes and read the acceptance report; it did not rerun local tests or independently inspect screenshots.
+- All 32 automated tests passed, no skips; pip check and full/planning-only Chrome smoke, readiness, decision insights and integrated two-fit browser workflows passed as reported by Codex. No integration fixes or changes to dependencies, core model or scenario calculations.
+- [Acceptance report and seven screenshots](docs/mvp-v1.1-acceptance.md); [Data Readiness](docs/data-readiness.md); [Decision Insights](docs/decision-insights.md).
+- The 56-week synthetic replacement was technically eligible with cautions but had 86 divergences, max R-hat 1.1591 and min bulk ESS 17.2 in the integrated run; Budget Planning correctly blocked comparison. These diagnostics are run-specific, not evidence that 56 weeks necessarily causes poor sampling.
+- Scope frozen. Merchant usability, real-data predictive performance, causal lift and realized profit remain unverified. No production experimentation, automated deployment or cross-model agent has been implemented.
+- Next: owner fast-forward local main, restart demo on port 8512, confirm the merged version locally, then resume CEO interview preparation. Historical v1.0 records above remain intact.
