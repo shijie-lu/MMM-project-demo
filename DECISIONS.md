@@ -89,3 +89,10 @@ Purpose: record why material decisions were made, alternatives, trade-offs, evid
 - Revisit trigger:
 
 Append material decisions only; reference earlier IDs when superseding. Do not silently rewrite history. No routine bug-fix diary, personal interview scripts, credentials or private merchant data.
+
+## D012 — Verify the four-week response against each active fit
+- Date / status / responsible role: 2026-12-05 · Implemented on the Milestone 4 branch · Codex.
+- Alternatives: repeated library predictions for each edit, or deterministic evaluation with a fitted-output cross-check.
+- Decision: evaluate normalized adstock then logistic saturation with fitted scales and posterior parameters. Replay the complete history against the library in original USD once per planning session fit. Reuse the verified evaluator for edits, with identical prehistory and draw IDs on both sides. This adds verification work on first entry and makes subsequent comparisons deterministic.
+- Evidence: the real synthetic replay and paired comparison are recorded in STATUS.md. Poor diagnostics or a failed replay block comparison.
+- Revisit when the fitted model changes its transformation, lag convention, units, or when larger histories make full verification expensive.

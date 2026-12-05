@@ -1,7 +1,7 @@
 # Project status
 
 ## Current phase
-Milestones 1–3 merged. Milestone 4 ready for implementation.
+Milestones 1–3 merged. Milestone 4 implemented on the review branch.
 
 ## Repository synchronization
 - On 2026-12-05, Codex verified SSH fetch, local main tracking origin/main, a non-mutating push dry run, and pushed a STATUS.md-only sync update (fdba96b).
@@ -58,9 +58,32 @@ The no-promo report displayed a prominent sampling caution. This fixture differs
 - Browser captures include the [sample report](docs/screenshots/05-channel-analysis.png), [revenue breakdown and diagnostics](docs/screenshots/07-model-quality.png) and [uploaded report with caution](docs/screenshots/08-uploaded-analysis.png).
 - No Milestone 3 execution blocker on the tested Mac. All fit evidence uses synthetic histories. Sampling behavior with representative merchant data remains unverified.
 
+## Milestone 4 results · 2026-12-05
+
+Based on origin/main at ad2e85a. Fresh Chrome session on the same M2 with the pinned M3 environment. Loading the synthetic example, fitting once, switching to Budget Planning and inspecting the changed scenario took 15.98 s, including 11.32 s for fit and report. Zero divergences, max R-hat 1.0050, min bulk ESS 1,046.8. Historical replay across two channels, 78 dates and 2,000 samples matched the library with maximum absolute error $1.36 × 10⁻¹² (absolute tolerance $0.000001 plus relative tolerance 1e-9).
+
+Moving the same four-week budget to 100% search produced a mean paired difference of −$522 (−3.79%), with a central 90% interval of −$1,050 to +$5. Social weekly spend triggered an extrapolation warning. Direction was uncertain. Chrome checked matching allocations, reset, retained fit on navigation and cleared results on source replacement. [Planning inputs](docs/screenshots/09-planning.png) and [result and assumptions](docs/screenshots/10-planning-result.png) are synthetic captures taken before a summary text-formatting correction.
+
+All 19 prior tests passed in the suite run. Two of three new calculation tests passed initially. The spend-range helper failed on list input, was corrected, and all three passed on targeted rerun. A fourth new test passed for quality gating, failed calculation and mismatched fingerprint. pip check found no broken requirements. The focused Chrome smoke used one fit. Prior upload fits and installation were reused as evidence. No execution blocker.
+
+### PRD acceptance review
+
+| Criterion | Status | Evidence |
+| --- | --- | --- |
+| AC1 local install and startup | Passed | M2 fresh pinned install, M4 app startup on the same Mac |
+| AC2 repeatable synthetic history | Passed | Generator regression tests and labeled browser sample |
+| AC3 CSV acceptance and errors | Passed | Readiness suite and M2/M3 browser imports |
+| AC4 real fit and progress | Passed | M4 explicit four-chain sample fit, M3 failure and retry test |
+| AC5 historical results and diagnostics | Passed | M3 report screenshots, accounting tests and M4 Chrome diagnostics |
+| AC6 equal-budget scenarios | Passed | Conservation and carryover tests, M4 Chrome changed allocation and range warning |
+| AC7 caveats | Passed | Channel Analysis limitations, planning uncertainty and assumptions |
+| AC8 repeatable checks | Passed | README commands for unit tests and one-fit browser flow |
+| AC9 pinned dependencies and privacy | Passed | Existing lock and pip check, session-local model, synthetic captures only |
+| AC10 owner Mac | Passed | Local Apple M2 execution in existing Python 3.12 environment |
+
 ## Next action
 
-PR #3 merged at 284d5c1 after static review of calculation, diagnostics, session lifecycle and tests, plus inspection of the sample report screenshot. Reported local tests were not independently rerun. Execute MILESTONE-4.md on a new branch from latest main. Reuse M3 fitted posterior and original-scale contributions; prioritize historical transformation equivalence and paired scenario uncertainty. For poor or missing sampling diagnostics, block budget comparison in v0 (simpler and safer than an exploratory override). Keep historical data warnings visible and explicitly separate scenario assumptions from causal claims. Follow AGENTS.md, update DECISIONS.md and STATUS.md, open a PR. Avoid unnecessary repeat fits; run affected tests and one genuine end-to-end sample fit/scenario flow.
+Review the Milestone 4 pull request and synthetic evidence before merging. Representative merchant performance and causal calibration remain unverified.
 
 ## Outstanding risks / decisions
 

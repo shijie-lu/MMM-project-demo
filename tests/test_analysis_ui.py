@@ -34,3 +34,26 @@ class SessionTests(unittest.TestCase):
             click("Data")
             click("Change data source")
             self.assertNotIn("analysis", app.session_state)
+
+    def test_planning_blocks_bad_quality_and_failed_replay(self):
+        from types import SimpleNamespace
+        from streamlit.testing.v1 import AppTest
+        from model_fit import fingerprint
+
+        app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py")).run()
+        next(b for b in app.button if b.label == "Load synthetic example").click().run()
+        key = fingerprint(app.session_state["report"].data)
+        run = dict(key=key, status="completed", fitted_at="test fixture",
+                   model=None, report=SimpleNamespace(quality={}))
+        app.session_state["analysis"] = run
+        next(b for b in app.button if b.label == "Budget Planning").click().run()
+        self.assertIn("Comparison blocked", app.error[0].value)
+        run["report"].quality = dict(divergences=0, max_parameter_rhat=1, min_parameter_bulk_ess=500)
+        app.session_state["analysis"] = run
+        app.run()
+        self.assertIn("Unable to verify", app.error[0].value)
+        self.assertFalse(app.table)
+        app.session_state["analysis"] = dict(run, key="different dataset")
+        app.run()
+        self.assertIn("active dataset", app.info[0].value)
+        self.assertFalse(app.table)

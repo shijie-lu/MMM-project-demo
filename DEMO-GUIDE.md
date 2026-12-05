@@ -7,7 +7,7 @@ Demonstrate product judgment, independent delivery with AI, and a realistic unde
 1. 30–60 sec: Positioning. "I treated this as a greenfield MMM assignment inside Attribuly. I focused on the merchant's budget decision, rather than building another statistical dashboard."
 2. 1 min: Data. Open a fresh local app, load the clearly labeled synthetic store. Explain weekly spend/revenue inputs, readiness checks and why clean data does not guarantee identifiability. Show CSV template if useful.
 3. 1–2 min: Channel Analysis. Explicitly run real Bayesian fit; explain aggregate data, adstock, saturation and uncertainty while it runs. Show observed vs fitted, historical paid media contribution, channel metrics and quality diagnostics. Avoid saying this proves causality.
-4. 2 min: Budget Planning (only once M4 passes). Compare baseline and alternate allocation at the same budget over four weeks. Explain conditional paired difference, range warnings, uncertainty and whether the model supports a directional conclusion. Do not claim optimizer capability unless implemented and validated.
+4. 2 min: Budget Planning. Compare baseline and alternate allocation at the same budget over four weeks. Explain conditional paired difference, range warnings, uncertainty and whether the model supports a directional conclusion. Do not claim optimizer capability unless implemented and validated.
 5. 1 min: Scope and roadmap. Explain why no live integrations, auto-execution or advanced model calibration in MVP. Present next validation steps with real merchants and experiment calibration.
 6. 30 sec: Engineering delivery. Show private GitHub history, PRs, tests, product docs and agent handoff; explain personal ownership of decisions, ChatGPT product/research support, and Codex implementation honestly. No claim that the user personally wrote all code.
 
@@ -35,4 +35,4 @@ Demonstrate product judgment, independent delivery with AI, and a realistic unde
 - Expansion: constrained budget optimization, experimentation workflow, appropriate attribution comparisons, contribution-margin objectives only with reliable cost data. Automated execution only after validation and explicit approval.
 
 ## Current evidence and caveats
-M1/M2 merged. M3 progress reported by Codex but not yet reviewed or merged when this draft was written. M4 not implemented. Replace any planned capability with actual verified evidence before delivery. No internal Attribuly product access or merchant interviews. No claim of measured commercial impact.
+Milestones 1–3 merged. The Milestone 4 branch passed a one-fit synthetic browser workflow. See STATUS.md for measured results and review status. No internal Attribuly product access or merchant interviews. No claim of measured commercial impact.

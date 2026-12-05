@@ -3,6 +3,7 @@
 import altair as alt
 import streamlit as st
 
+from budget_view import budget_view
 from channel_view import channel_analysis
 from readiness import LABELS, Readiness, read_csv, validate
 from spike import CHANNELS, synthetic_weeks
@@ -139,12 +140,7 @@ st.caption(f"Analytics   /   Marketing Mix Modeling   /   {state.page}")
 if state.page == "Channel Analysis":
     channel_analysis(state.report, state.source, navigate)
 elif state.page == "Budget Planning":
-    st.title(state.page)
-    with st.container(border=True):
-        st.badge("Upcoming", color="gray")
-        st.subheader("Compare budget scenarios")
-        st.write("A later milestone will compare spend allocations after a model has been fitted. Start by checking your weekly spend history.")
-        st.button("Return to Data", on_click=navigate, args=("Data",))
+    budget_view(state.report, state.source, navigate)
 elif not state.upload_mode and state.report is None:
     onboarding()
 else:
