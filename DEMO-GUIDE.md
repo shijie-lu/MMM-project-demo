@@ -1,4 +1,4 @@
-# Interview demo guide — draft until final acceptance
+# Interview demo guide
 
 ## Goal
 Demonstrate product judgment, independent delivery with AI, and a realistic understanding of MMM. Do not imply official Attribuly access or production readiness.
@@ -7,13 +7,13 @@ Demonstrate product judgment, independent delivery with AI, and a realistic unde
 1. 30–60 sec: Positioning. "I treated this as a greenfield MMM assignment inside Attribuly. I focused on the merchant's budget decision, rather than building another statistical dashboard."
 2. 1 min: Data. Open a fresh local app, load the clearly labeled synthetic store. Explain weekly spend/revenue inputs, readiness checks and why clean data does not guarantee identifiability. Show CSV template if useful.
 3. 1–2 min: Channel Analysis. Explicitly run real Bayesian fit; explain aggregate data, adstock, saturation and uncertainty while it runs. Show observed vs fitted, historical paid media contribution, channel metrics and quality diagnostics. Avoid saying this proves causality.
-4. 2 min: Budget Planning. Compare baseline and alternate allocation at the same budget over four weeks. Explain conditional paired difference, range warnings, uncertainty and whether the model supports a directional conclusion. Do not claim optimizer capability unless implemented and validated.
+4. 2 min: Budget Planning. Keep the default four-week budget and set proposed search share to 100%. Read the paired change and the proposed social warning. Then set search to 0% to show how the interpretation changes when the interval excludes zero. Reset and return to Channel Analysis to show the retained fit.
 5. 1 min: Scope and roadmap. Explain why no live integrations, auto-execution or advanced model calibration in MVP. Present next validation steps with real merchants and experiment calibration.
 6. 30 sec: Engineering delivery. Show private GitHub history, PRs, tests, product docs and agent handoff; explain personal ownership of decisions, ChatGPT product/research support, and Codex implementation honestly. No claim that the user personally wrote all code.
 
 ## Demo checklist
 - Confirm final accepted commit, clean checkout and reproducible pinned environment.
-- Start local app; run fresh synthetic flow and a second valid/invalid data flow before meeting.
+- Start the app and rehearse the one-fit flow in README.md. Use the existing upload captures for the CSV walkthrough.
 - Use actual screenshots and latest verified metrics, no placeholder numbers.
 - If fit fails, show clearly dated previously captured synthetic evidence, not fake live results.
 - Have concise architecture, assumptions, model quality and known limitations ready.
@@ -35,4 +35,4 @@ Demonstrate product judgment, independent delivery with AI, and a realistic unde
 - Expansion: constrained budget optimization, experimentation workflow, appropriate attribution comparisons, contribution-margin objectives only with reliable cost data. Automated execution only after validation and explicit approval.
 
 ## Current evidence and caveats
-Milestones 1–3 merged. The Milestone 4 branch passed a one-fit synthetic browser workflow. See STATUS.md for measured results and review status. No internal Attribuly product access or merchant interviews. No claim of measured commercial impact.
+The final acceptance run uses the built-in synthetic store. Use [STATUS.md](STATUS.md) for measured results and [the screenshot gallery](docs/screenshots/) for fallback evidence. The demo measures model behavior on synthetic data. Real merchant performance and causal calibration require separate evidence.

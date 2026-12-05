@@ -40,13 +40,15 @@ Use comma-separated UTF-8 (a BOM is accepted), exact column names and plain nume
 
 Readiness warnings cover 52–77 weeks of history, missing promotion data, spend with a population standard deviation below 5% of its mean, and absolute Pearson correlation of at least 0.85 between channels. These are prototype heuristics. Passing them cannot establish causal effects or separate channels with confounded spending patterns.
 
-**Repeat the browser checks.** With the app running on port 8512 and Google Chrome installed, use a separate test environment. The script runs three real fits (the sample and two different 60-week synthetic CSV uploads with and without promotions), checks navigation and invalidation, and refreshes the synthetic-only screenshots in `docs/screenshots/`. Set `MMM_APP_URL` to test a different local server port.
+**Repeat the final acceptance workflow.** Start the app on port 8512 and use Google Chrome with a separate test environment. The script uses one real fit to check the synthetic journey, planning edits, navigation and replacement with an invalid CSV. It refreshes the synthetic demo screenshots in `docs/screenshots/`. Set `MMM_APP_URL` for a different local port.
 
 ```sh
 python3.12 -m venv .spike-cache/browser
 .spike-cache/browser/bin/python -m pip install playwright==1.65.3
-.spike-cache/browser/bin/python tools/browser_smoke.py
+.spike-cache/browser/bin/python tools/browser_smoke.py --planning
 ```
+
+Run the same script without `--planning` to also fit two synthetic uploads and reproduce the earlier CSV evidence. See [STATUS.md](STATUS.md) for acceptance results and [DEMO-GUIDE.md](DEMO-GUIDE.md) for the live walkthrough.
 
 ## Compare four-week allocations
 
@@ -54,13 +56,7 @@ Load the synthetic example, run Channel Analysis once, then open Budget Planning
 
 Each future week receives one quarter of each channel allocation, including fractional weekly cents where needed. Each posterior draw uses fitted channel scaling, normalized four-lag geometric adstock and logistic saturation, in that order. The final three observed weeks initialize both plans. The calculation sums contributions in USD across the horizon and pairs proposed minus baseline within each draw before computing intervals. Percent change divides the mean difference by mean baseline media revenue. With zero baseline revenue the percentage is unavailable.
 
-The interval shows conditional parameter uncertainty for modeled media revenue. Observation noise, other store revenue and carryover after week four are excluded. An interval crossing zero leaves the direction uncertain. Poor or missing diagnostics block comparison. An out-of-range weekly allocation displays an extrapolation warning.
-
-With the app running and the browser environment above installed, run the focused one-fit smoke check:
-
-```sh
-.spike-cache/browser/bin/python tools/browser_smoke.py --planning
-```
+The interval shows conditional parameter uncertainty for modeled media revenue. Observation noise, other store revenue and carryover after week four are excluded. An interval that includes zero leaves the direction uncertain. An interval entirely above or below zero indicates higher or lower modeled paid-media revenue for the proposed plan under the scenario assumptions. Poor or missing diagnostics block comparison. Weekly spend outside a channel’s observed range triggers a warning for the baseline plan, proposed plan, or both.
 
 ## Interpret a Channel Analysis report
 
