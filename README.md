@@ -27,7 +27,7 @@ python -m unittest discover -s tests -v
 python -m streamlit run app.py --server.address 127.0.0.1 --server.port 8512
 ```
 
-Open [the local app](http://127.0.0.1:8512). Select **Load synthetic example** for a 78-week report, or expand **CSV format & sample download** for an editable template. **Upload a CSV** checks a single store's aggregate weekly data. Accepted imports show revenue and channel totals, a weekly chart, a data preview and readiness findings. Source changes clear the previous report and any downstream results. Uploaded records are held in session memory. Open **Channel Analysis** and select **Run analysis** to fit the validated dataset. Budget Planning remains upcoming.
+Open [the local app](http://127.0.0.1:8512). Select **Load synthetic example** for a 78-week report, or expand **CSV format & sample download** for an editable template. **Upload a CSV** checks a single store's aggregate weekly data. Accepted imports show revenue and channel totals, a weekly chart, a data preview and readiness findings. Source changes clear the previous report and any downstream results. Uploaded records are held in session memory. Open **Channel Analysis** and select **Run analysis** to fit the validated dataset. After a completed fit, open **Budget Planning** to compare two four-week allocations.
 
 | CSV field | Prototype contract |
 | --- | --- |
@@ -46,6 +46,20 @@ Readiness warnings cover 52–77 weeks of history, missing promotion data, spend
 python3.12 -m venv .spike-cache/browser
 .spike-cache/browser/bin/python -m pip install playwright==1.65.3
 .spike-cache/browser/bin/python tools/browser_smoke.py
+```
+
+## Compare four-week allocations
+
+Load the synthetic example, run Channel Analysis once, then open Budget Planning. Start with the last four weeks’ spend and search/social split. Change the total budget or proposed search share and press Enter. Both plans use the same total, and the social allocation receives the remaining cents. Reset restores the recent split and budget. If recent spend is zero, the split uses full history. The demo accepts $0–$10 million in whole cents.
+
+Each future week receives one quarter of each channel allocation, including fractional weekly cents where needed. Each posterior draw uses fitted channel scaling, normalized four-lag geometric adstock and logistic saturation, in that order. The final three observed weeks initialize both plans. The calculation sums contributions in USD across the horizon and pairs proposed minus baseline within each draw before computing intervals. Percent change divides the mean difference by mean baseline media revenue. With zero baseline revenue the percentage is unavailable.
+
+The interval shows conditional parameter uncertainty for modeled media revenue. Observation noise, other store revenue and carryover after week four are excluded. An interval crossing zero leaves the direction uncertain. Poor or missing diagnostics block comparison. An out-of-range weekly allocation displays an extrapolation warning.
+
+With the app running and the browser environment above installed, run the focused one-fit smoke check:
+
+```sh
+.spike-cache/browser/bin/python tools/browser_smoke.py --planning
 ```
 
 ## Interpret a Channel Analysis report

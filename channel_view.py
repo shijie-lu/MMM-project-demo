@@ -1,5 +1,6 @@
 """Streamlit report and explicit fit lifecycle for the active browser session."""
 
+from datetime import datetime
 from time import perf_counter
 
 import altair as alt
@@ -101,7 +102,7 @@ def channel_analysis(report, source, navigate):
             model, _ = fit_model(data)
             message = "The fitted output could not be verified in USD. Review the data and retry before interpreting results."
             summary = model_report(model, data)
-            outcome = dict(status="completed", model=model, report=summary)
+            outcome = dict(status="completed", fitted_at=datetime.now().astimezone().isoformat(timespec="seconds"), model=model, report=summary)
     except Exception:
         # Keep raw exception text and uploaded cells out of the browser and logs.
         outcome = dict(status="failed", message=message)

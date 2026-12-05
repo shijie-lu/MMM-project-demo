@@ -84,6 +84,7 @@ def model_report(model, data):
 
 
 def quality_caution(quality):
-    return (any(value is None or not np.isfinite(value) for value in quality.values())
+    return (not {"divergences", "max_parameter_rhat", "min_parameter_bulk_ess"}.issubset(quality)
+            or any(value is None or not np.isfinite(value) for value in quality.values())
             or quality["divergences"] != 0 or quality["max_parameter_rhat"] > 1.01
             or quality["min_parameter_bulk_ess"] < 400)
