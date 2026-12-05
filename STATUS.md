@@ -1,7 +1,7 @@
 # Project status
 
 ## Current phase
-Milestones 1–3 merged. Milestone 4 implemented on the review branch.
+Milestones 1–4 merged. MVP feature scope frozen; final release acceptance pending.
 
 ## Repository synchronization
 - On 2026-12-05, Codex verified SSH fetch, local main tracking origin/main, a non-mutating push dry run, and pushed a STATUS.md-only sync update (fdba96b).
@@ -83,7 +83,7 @@ All 19 prior tests passed in the suite run. Two of three new calculation tests p
 
 ## Next action
 
-Review the Milestone 4 pull request and synthetic evidence before merging. Representative merchant performance and causal calibration remain unverified.
+PR #4 merged at a28b2ef after static review of response replay, historical carryover, paired posterior deltas, quality gating, and screenshot. Reported local tests were not independently rerun. Core feature scope is frozen. Final acceptance: run all 23 tests together against latest main; check negative currency rendering in the table and summary (prior screenshots predate correction; Streamlit Markdown math may still affect table cells), verify both baseline and proposed range warnings (currently proposed only), add a concise directional interpretation for intervals excluding zero without recommendations, verify navigation/source replacement and capture fresh screenshots from one real sample fit. Keep fixes targeted; no new major features. Reuse prior upload evidence unless affected. Update README, DEMO-GUIDE, STATUS and open a [Codex] final-polish PR. Representative merchant performance and causal calibration remain unverified.
 
 ## Outstanding risks / decisions
 
