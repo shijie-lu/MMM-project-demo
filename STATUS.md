@@ -17,6 +17,9 @@ Research target merchant needs and competing MMM workflows; produce a concise pr
 - Python/PyMC-Marketing and Streamlit are provisional implementation choices.
 - No confirmed merchant interviews, internal product access, or final delivery deadline.
 
+## Repository synchronization
+- On 2026-12-05, Codex fetched `origin` over SSH and synchronized local `main` with `origin/main` at `063195c`. Local `main` tracks `origin/main`.
+- Verified that `README.md`, `AGENTS.md`, and `STATUS.md` were present and readable locally. `git push --dry-run origin main:main` succeeded and reported `Everything up-to-date`.
+
 ## Blockers
-- Codex local checkout synchronization not verified.
-- MVP scope not yet finalized.
+- The MVP scope and acceptance criteria still need to be recorded before feature implementation begins.
