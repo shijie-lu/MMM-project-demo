@@ -5,7 +5,7 @@ Demonstrate product judgment, independent delivery with AI, and a realistic unde
 
 ## Suggested 6–8 minute flow
 1. 30–60 sec: Positioning. "I treated this as a greenfield MMM assignment inside Attribuly. I focused on the merchant's budget decision, rather than building another statistical dashboard."
-2. 1 min: Data. Open a fresh local app, load the clearly labeled synthetic store. Explain weekly spend/revenue inputs, readiness checks and why clean data does not guarantee identifiability. Show CSV template if useful.
+2. 1 min: Data. Open a fresh local app, load the clearly labeled synthetic store. Show observed revenue, included ad spend, and the paid search and paid social split. Explain that the revenue-to-spend ratio uses total store revenue. Open **How readiness is scored** to explain the five input dimensions and why technical readiness cannot guarantee stable sampling or causal identification. Show CSV template if useful.
 3. 1–2 min: Channel Analysis. Explicitly run real Bayesian fit; explain aggregate data, adstock, saturation and uncertainty while it runs. Show observed vs fitted, historical paid media contribution, channel metrics and quality diagnostics. Avoid saying this proves causality.
 4. 2 min: Budget Planning. Keep the default four-week budget and set proposed search share to 100%. Read the paired change and the proposed social warning. Then set search to 0% to show how the interpretation changes when the interval excludes zero. Reset and return to Channel Analysis to show the retained fit.
 5. 1 min: Scope and roadmap. Explain why no live integrations, auto-execution or advanced model calibration in MVP. Present next validation steps with real merchants and experiment calibration.
