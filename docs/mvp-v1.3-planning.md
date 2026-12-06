@@ -88,9 +88,9 @@ Who owns budgets, decision cadence, current tools and strongest unmet need? What
 
 Intuitiveness, calibrated trust, business relevance, actionability and risk awareness. Keep cognitive load low; organize by semantic blocks. Do not hide material uncertainty or introduce raw parameters by default.
 
-## v1.2.9 — Complete the Decision Loop (Owner-confirmed scope; implementation not authorized)
+## v1.2.9 — Complete the Decision Loop (Owner-confirmed scope)
 
-Owner confirmed all six features on 2026-12-06. D020 remains effective for development; v1.2 remains frozen and v1.3 deferred. This section supersedes the earlier discovery backlog and scope proposal, and takes precedence over historical v1.3 candidate priorities for the six included features.
+Owner confirmed all six features on 2026-12-06. D020 remains effective for v1.3 and main runtime freeze; v1.2.9 development is authorized on feature/v1.2.9 per D022. This section supersedes the earlier discovery backlog and scope proposal, and takes precedence over historical v1.3 candidate priorities for the six included features.
 
 Target: ecommerce merchant or marketing manager without specialist statistical skills. Deliver a model-conditional, explainable, risk-aware budget recommendation workflow; merchant usability, causal accuracy and realized business lift require separate pilot evidence.
 
@@ -135,4 +135,4 @@ M1 shared verified response calculations and constrained search; M2 integrate si
 
 Complexity estimates are static code-review judgments, not measured engineering hours. Proposed numerical/support/performance details above are Product Lead defaults, not separately Owner-approved technical commitments; review feasibility and escalate material changes at authorized kickoff. No runtime tests or benchmarks performed for this planning record. Product Lead reviews actual evidence, Owner accepts and authorizes merge separately.
 
-**State: scope confirmed; planning only. No implementation authorization, no runtime change, no release commitment.**
+**State: development authorized on feature/v1.2.9, M1 first. Stop for review before M2. No runtime changes at kickoff, no release or merge approval.**
