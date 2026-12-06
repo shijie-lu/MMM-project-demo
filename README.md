@@ -12,7 +12,7 @@ This is an independent interview prototype, not an official Attribuly product. T
 4. Implementation and validation.
 5. Demo and delivery.
 
-See [STATUS.md](STATUS.md) for the current handoff, [AGENTS.md](AGENTS.md) for collaboration rules, and the [v1.2 integration report](docs/mvp-v1.2-acceptance.md) for the final engineering checks and screenshots.
+See [STATUS.md](STATUS.md) for the current handoff, [AGENTS.md](AGENTS.md) for collaboration rules, and the [v1.2 integration report](docs/mvp-v1.2-acceptance.md) for the integrated engineering checks and the [Owner polish report](docs/mvp-v1.2-owner-polish-acceptance.md) for the latest evidence.
 
 ## Run the merchant interface
 
@@ -52,7 +52,7 @@ Run the same script without `--planning` to also fit three synthetic uploads and
 
 ## Compare four-week allocations
 
-Load the synthetic example, run Channel Analysis once, then open Budget Planning. Start with the last four weeks’ spend and search/social split. Change the total budget or proposed search share and press Enter. Both plans use the same total, and the social allocation receives the remaining cents. Reset restores the recent split and budget. If recent spend is zero, the split uses full history. The demo accepts $0–$10 million in whole cents. The Baseline and Proposed bars use the actual cent-rounded amounts. A zero budget shows both amounts as $0.00 and has no spend shares.
+Load the synthetic example, run Channel Analysis once, then open Budget Planning. Start with the last four weeks’ spend and search/social split. Enter a total budget in cents or a proposed search share with up to four decimals and press Enter. The adjustment buttons step by $100 or five percentage points and clamp at the bounds. Read-only values beside the buttons show the grouped budget and share rounded to one decimal. Both plans use the same total, and the social allocation receives the remaining cents. Reset restores the recent split and budget. If recent spend is zero, the split uses full history. The demo accepts $0–$10 million in whole cents. The Baseline and Proposed bars use the actual cent-rounded amounts. A zero budget shows both amounts as $0.00 and has no spend shares.
 
 Each future week receives one quarter of each channel allocation, including fractional weekly cents where needed. Each posterior draw uses fitted channel scaling, normalized four-lag geometric adstock and logistic saturation, in that order. The final three observed weeks initialize both plans. The calculation sums contributions in USD across the horizon and pairs proposed minus baseline within each draw before computing intervals. Percent change divides the mean difference by mean baseline media revenue. With zero baseline revenue the percentage is unavailable.
 
@@ -70,7 +70,7 @@ Modeled iROAS divides historical modeled contribution by observed included ad sp
 
 The breakdown shows the existing additive components. It uses each component mean as a share of their total when the component estimates and intervals are nonnegative and the total is finite and positive. Otherwise it shows signed amounts and intervals. The baseline can absorb other drivers of revenue, so it should not be read as organic revenue.
 
-Model quality reports data readiness and the sampling outcome separately. Warnings appear above the estimates. Expand **Technical diagnostics** to see the raw diagnostic summaries at display precision. Missing diagnostics, any divergence, maximum R-hat above 1.01 or minimum bulk ESS below 400 block Budget Planning comparison. Threshold checks use unrounded values. Passing input checks does not guarantee stable sampling. Predictive accuracy and causal validity require additional evidence. See [WP-02 acceptance](docs/wp-02-acceptance.md) for Chrome evidence.
+Model quality reports data readiness and the sampling outcome separately. Warnings appear above the estimates. Expand **Technical diagnostics** to see the diagnostic summaries at display precision. Open **Model Assumptions** for a plain-language explanation or **Advanced Model Settings** for the fixed technical details. Missing diagnostics, any divergence, maximum R-hat above 1.01 or minimum bulk ESS below 400 block Budget Planning comparison. Threshold checks use unrounded values. Passing input checks does not guarantee stable sampling. Predictive accuracy and causal validity require additional evidence. See [WP-02 acceptance](docs/wp-02-acceptance.md) for Chrome evidence.
 
 ## Milestone 1 · Standalone technical spike
 

@@ -1,7 +1,7 @@
 # Project status
 
 ## Current phase
-MVP v1.1 is the accepted baseline. All three v1.2 work packages have merged and final engineering verification passed. Product Lead review of the final acceptance PR and Owner product acceptance are pending.
+MVP v1.1 is the accepted baseline. All three v1.2 work packages have merged and final engineering verification passed. Product Lead approved the integration PR. The bounded Owner polish is ready for Product Lead review, with Owner re-acceptance pending.
 
 Post-MVP product strategy and session handoff: [PRODUCT-STRATEGY.md](PRODUCT-STRATEGY.md). The seven opportunities are exploratory hypotheses, not an approved production roadmap. Limited demo implementations of opportunities #2 and #3 are now accepted in v1.1.
 
@@ -147,3 +147,11 @@ Owner approved UI/UX refinement with functional parity following page-by-page de
 ## MVP v1.2 Owner acceptance feedback · 2026-12-06
 - PR #13 merged at cdaeedb3; final integrated engineering review passed, Owner product acceptance remains pending. Owner exercised seven synthetic CSVs and authorized a bounded final polish after design alignment. CSV 02 fit took 43s and planning was blocked; CSV 03 planning likewise blocked after fitting. CSV 04 signed table and CSV 06 missing-column blocker were observed. No core defect reported.
 - [Owner polish scope and acceptance](docs/mvp-v1.2-owner-polish.md): eight P1 items and one conditional P2 loading item. Preserve precision and all existing gates; escalate unsafe control changes. No application code edited or tests run in this documentation task. Next: Codex implement only this scope after documentation merge, then Product Lead review and Owner re-acceptance. v1.3 stays deferred until v1.2 freeze.
+
+
+## MVP v1.2 Owner polish verification · 2026-12-06
+
+- Started from `origin/main` at `568625a14360d5558e4d82f4bfadf501fcdf6821`. Implemented OA-001, OA-002, OA-004–009 and the approved precision-safe OA-003 fallback. The conditional OA-007 change uses the existing synchronous spinner.
+- The pinned Streamlit number input rejected grouped formatting and its native stepper used the rounded share text. Editable fields retain safe precision. Adjacent readouts supply grouped USD and one-decimal share, while ± buttons use the existing authoritative keys with decimal steps and clamping. The requested in-field resting format remains for Product Lead review.
+- Baseline `pip check` and all 45 tests passed. Final `pip check` and all 49 tests passed with zero skips. All four Chrome workflows passed sequentially, including equivalent synthetic CSV 01–07. A separate Chrome harness verified sanitized sampler failure, real retry and the missing-diagnostic gate. One shared real fit produced exact parity for the existing report fields and all seven planning comparisons. Frozen core files and pins match accepted v1.1 and integrated v1.2.
+- [Acceptance report, commands and screenshots](docs/mvp-v1.2-owner-polish-acceptance.md). Next is Product Lead review of the polish PR and the OA-003 fallback, then Owner re-experience and explicit re-acceptance.

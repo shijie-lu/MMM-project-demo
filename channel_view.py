@@ -53,36 +53,60 @@ def rounded_diagnostics_hide_caution(quality):
             or (ess is not None and isfinite(ess) and ess < 400 and round(ess, 2) == 400))
 
 
+def sampling_findings(quality):
+    passing = {"divergences": 0, "max_parameter_rhat": 1, "min_parameter_bulk_ess": 400}
+    findings = []
+    for key, label, decimals in DIAGNOSTICS:
+        value = quality.get(key)
+        if value is None or not isfinite(value):
+            findings.append(f"{label} unavailable")
+        elif quality_caution({**passing, key: value}):
+            findings.append(f"{label} {format_value(value, decimals=decimals)}")
+    return findings
+
+
+def planning_unavailable(quality):
+    findings = sampling_findings(quality)
+    detail = ". ".join(findings) + "." if findings else "A required sampling diagnostic could not be verified."
+    missing = any("unavailable" in finding for finding in findings)
+    action = ("Verify the pinned environment and retry to obtain the missing diagnostics." if missing else
+              "Review Technical diagnostics and address any data readiness findings before relying on the fit.")
+    return f"Budget Planning unavailable. {detail} {action}"
+
+
 def model_quality(readiness, quality=None, *, attempted=False):
     caution = quality is not None and quality_caution(quality)
-    st.subheader("Model quality")
-    input_column, sampling_column = st.columns(2)
-    with input_column:
-        st.markdown("**Data readiness**")
-        status = readiness.status if readiness is not None else "Not assessed"
-        st.write(READINESS_LABELS.get(status, status))
-    with sampling_column:
-        st.markdown("**Sampling diagnostics**")
-        if quality is None:
-            st.write("Unavailable" if attempted else "Not run")
-        elif caution:
-            st.write("Needs review")
-        else:
-            st.write("Passed sampling checks")
-    st.caption("Passing the input checks cannot guarantee stable fitting. Sampling checks do not establish predictive accuracy or causal impact.")
+    status = readiness.status if readiness is not None else "Not assessed"
+    readiness_color = {"Ready": "green", "Not Ready": "red", "Ready with Cautions": "orange"}
     if quality is None:
-        return
-    if caution:
-        st.warning("Model quality needs review. Sampling diagnostics are unavailable or outside the demo thresholds. "
-                   "Review the technical diagnostics and input warnings before using the estimates. "
-                   "Budget Planning blocks comparisons for this fit.")
-        if rounded_diagnostics_hide_caution(quality):
-            st.caption("The unrounded diagnostics cross a caution threshold that the rounded display hides.")
-    with st.expander("Technical diagnostics"):
-        for column, (key, label, decimals) in zip(st.columns(3), DIAGNOSTICS, strict=True):
-            column.metric(label, format_value(quality.get(key), decimals=decimals), border=True)
-        st.caption("Caution thresholds are any divergence, R-hat above 1.01 or bulk ESS below 400. "
-                   "Missing diagnostics also block comparisons.")
+        sampling, sampling_color = ("Unavailable after attempt", "red") if attempted else ("Not run", "gray")
+    elif caution:
+        sampling, sampling_color = "Needs review", "orange"
+    else:
+        sampling, sampling_color = "Passed sampling checks", "green"
+
+    with st.container(border=True, key="model_quality"):
+        st.subheader("Model quality")
+        input_column, sampling_column = st.columns(2)
+        with input_column:
+            st.markdown("**Data readiness**")
+            st.badge(READINESS_LABELS.get(status, status), color=readiness_color.get(status, "gray"))
+        with sampling_column:
+            st.markdown("**Sampling diagnostics**")
+            st.badge(sampling, color=sampling_color)
+        st.caption("Passing input checks cannot guarantee stable fitting. Sampling checks do not establish "
+                   "predictive accuracy or causal impact.")
+        if quality is None:
+            return
+        if caution:
+            st.warning("Model quality needs review. " + planning_unavailable(quality))
+            if rounded_diagnostics_hide_caution(quality):
+                st.caption("The unrounded diagnostics cross a caution threshold that the rounded display hides.")
+        with st.expander("Technical diagnostics"):
+            for column, (key, label, decimals) in zip(st.columns(3), DIAGNOSTICS, strict=True):
+                column.metric(label, format_value(quality.get(key), decimals=decimals))
+            st.caption("Caution thresholds are any divergence, R-hat above 1.01 or bulk ESS below 400. "
+                       "Missing diagnostics also block comparisons.")
 
 
 def modeled_breakdown(report):
@@ -90,8 +114,15 @@ def modeled_breakdown(report):
     components = {"Paid media": report.paid, **report.components}
     shares = breakdown_shares(components)
     if shares is None:
-        st.table([{"Modeled component": name, "Modeled revenue (central 90% interval)": estimate_text(values, prefix="$").replace("$", r"\$")}
-                  for name, values in components.items()])
+        signed_rows = []
+        for name, values in components.items():
+            mean = format_value(values[0], prefix="$").replace("$", r"\$")
+            signed_rows.append({
+                "Modeled component": name,
+                "Mean modeled revenue": f"**{mean}**" if mean.startswith("−") else mean,
+                "Central 90% interval": interval_text(values, prefix="$").replace("$", r"\$"),
+            })
+        st.table(signed_rows)
     else:
         segments = [
             {"Component": name, "Share": shares[name], "Order": index,
@@ -119,43 +150,62 @@ def modeled_breakdown(report):
 
 
 def render_report(report):
-    observed, spend, paid, iroas = st.columns(4, border=True)
-    observed.metric("Observed revenue", format_value(report.weekly.observed.sum(), prefix="$"))
-    spend.metric("Observed included ad spend", format_value(sum(row["spend"] for row in report.channels), prefix="$"))
-    for column, label, estimate, options in (
-        (paid, "Modeled paid-media revenue", report.paid, {"prefix": "$"}),
-        (iroas, "Modeled iROAS", report.paid_iroas, {"suffix": "x"}),
-    ):
-        with column:
-            st.metric(label, format_value(estimate[0], **options) if estimate is not None else "Unavailable")
-            bounds = interval_text(estimate, **options).replace("$", r"\$")
-            st.caption(f"90% interval · {bounds}")
-    st.caption("Modeled iROAS is historical modeled contribution per dollar of observed included ad spend, conditional on the inputs and model assumptions. Marginal return and experimentally verified incrementality require separate evidence.")
+    with st.container(border=True, key="analysis_summary"):
+        st.subheader("Analysis summary")
+        observed, spend, paid, iroas = st.columns(4)
+        observed.metric("Observed revenue", format_value(report.weekly.observed.sum(), prefix="$"))
+        spend.metric("Observed included ad spend", format_value(sum(row["spend"] for row in report.channels), prefix="$"))
+        for column, label, estimate, options in (
+            (paid, "Modeled paid-media revenue", report.paid, {"prefix": "$"}),
+            (iroas, "Modeled iROAS", report.paid_iroas, {"suffix": "x"}),
+        ):
+            with column:
+                st.metric(label, format_value(estimate[0], **options) if estimate is not None else "Unavailable")
+                bounds = interval_text(estimate, **options).replace("$", r"\$")
+                st.caption(f"90% interval · {bounds}")
+        st.caption("Modeled iROAS is historical modeled contribution per dollar of observed included ad spend, conditional on the inputs and model assumptions. Marginal return and experimentally verified incrementality require separate evidence.")
 
-    st.subheader("Channel contribution")
-    st.caption("Modeled estimates use the posterior mean and central 90% credible interval. Channel iROAS uses that channel’s observed spend.")
-    st.table([{
-        "Channel": CHANNEL_NAMES[row["channel"]],
-        "Ad spend": format_value(row["spend"], prefix="$").replace("$", r"\$"),
-        "Modeled revenue": format_value(row["contribution"][0], prefix="$").replace("$", r"\$"),
-        "Modeled iROAS (central 90% interval)": estimate_text(row["average"], suffix="x"),
-    } for row in report.channels])
-    with st.expander("Contribution intervals and paid-media share"):
-        st.caption("Share divides each channel’s modeled revenue by total modeled paid-media revenue within the same draw.")
+    with st.container(border=True):
+        st.subheader("Channel contribution")
+        st.caption("Modeled estimates use the posterior mean and central 90% credible interval. Channel iROAS uses that channel’s observed spend.")
         st.table([{
             "Channel": CHANNEL_NAMES[row["channel"]],
-            "Modeled revenue (central 90% interval)": estimate_text(row["contribution"], prefix="$").replace("$", r"\$"),
-            "Paid-media share (central 90% interval)": estimate_text(
-                None if row["share"] is None else tuple(100 * value for value in row["share"]),
-                decimals=1, suffix="%",
-            ),
+            "Ad spend": format_value(row["spend"], prefix="$").replace("$", r"\$"),
+            "Modeled revenue": format_value(row["contribution"][0], prefix="$").replace("$", r"\$"),
+            "Modeled iROAS (central 90% interval)": estimate_text(row["average"], suffix="x"),
         } for row in report.channels])
+        with st.expander("Contribution intervals and paid-media share"):
+            st.caption("Share divides each channel’s modeled revenue by total modeled paid-media revenue within the same draw.")
+            st.table([{
+                "Channel": CHANNEL_NAMES[row["channel"]],
+                "Modeled revenue (central 90% interval)": estimate_text(row["contribution"], prefix="$").replace("$", r"\$"),
+                "Paid-media share (central 90% interval)": estimate_text(
+                    None if row["share"] is None else tuple(100 * value for value in row["share"]),
+                    decimals=1, suffix="%",
+                ),
+            } for row in report.channels])
 
-    modeled_breakdown(report)
-    with st.expander("Model settings and assumptions"):
-        st.write("PyMC-Marketing 1.5.0 · Four sequential NUTS chains · 500 tuning steps and 500 retained draws per chain · Target acceptance 0.90 · Seed 812.")
-        st.write("Carryover lets spend affect the current week and the next three weeks, with declining weights. Earlier spend is assumed zero. Saturation allows each additional dollar to have a smaller modeled effect.")
-        st.write("A constant baseline captures background revenue. When supplied, historical promotion values enter as a signed linear control. The model uses an identity link, Gaussian observation noise and the pinned library priors described in the README.")
+    with st.container(border=True):
+        modeled_breakdown(report)
+    with st.expander("Model Assumptions"):
+        st.markdown(
+            "- **Carryover.** Spend can affect revenue in the current week and the next three weeks. "
+            "Its modeled effect declines over time.\n"
+            "- **Diminishing returns.** Additional spend can have a smaller modeled effect as spending increases.\n"
+            "- **Baseline.** A constant captures background revenue and can absorb other revenue drivers. "
+            "It does not measure organic revenue.\n"
+            "- **Promotions.** When supplied, weekly promotion values account for a separate business factor "
+            "that can increase or decrease modeled revenue."
+        )
+    with st.expander("Advanced Model Settings"):
+        st.markdown(
+            "- **Sampler.** PyMC-Marketing 1.5.0 with four sequential NUTS chains, 500 tuning steps and "
+            "500 retained draws per chain, target acceptance 0.90 and seed 812.\n"
+            "- **Transformations.** Normalized four-week geometric adstock with zero prehistory, then logistic saturation.\n"
+            "- **Likelihood.** Identity link and Gaussian observation noise. The optional historical promotion control "
+            "has a signed linear contribution. The report intervals exclude observation noise. "
+            "The README describes the pinned priors."
+        )
 
 
 def channel_analysis(report, source, navigate):
@@ -193,7 +243,7 @@ def channel_analysis(report, source, navigate):
     start = perf_counter()
     message = "Sampling failed. Check the weekly amounts and spend variation, then retry. If it persists, verify the pinned environment."
     try:
-        with st.spinner("Running Bayesian analysis…", show_time=True):
+        with st.spinner("Fitting the Bayesian channel model. Runtime varies with the data and machine.", show_time=True):
             model, _ = fit_model(data)
             message = "The fitted output could not be verified in USD. Review the data and retry before interpreting results."
             summary = model_report(model, data)

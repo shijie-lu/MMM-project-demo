@@ -1,6 +1,8 @@
 import unittest
 
-from budget_view import allocation_shares, interval_chart, revenue_interval, rounding_hides_direction
+from budget_view import (
+    allocation_shares, chart_currency, interval_chart, revenue_interval, rounding_hides_direction, stepped_value,
+)
 from decision_insights import assess
 from planning import allocation
 
@@ -27,7 +29,7 @@ class BudgetViewTests(unittest.TestCase):
         ]:
             with self.subTest(delta=delta):
                 chart = interval_chart(delta).to_dict()
-                zero, band, mean = chart["layer"]
+                regions, zero, band, mean, labels = chart["layer"]
                 self.assertEqual(zero["mark"]["strokeDash"], [4, 3])
                 self.assertEqual(zero["data"]["values"], [{"zero": 0}])
                 self.assertEqual(band["data"]["values"][0]["low"], delta[1])
@@ -35,8 +37,21 @@ class BudgetViewTests(unittest.TestCase):
                 self.assertEqual(mean["mark"]["type"], "point")
                 if max(map(abs, delta)) < 1:
                     self.assertEqual(band["encoding"]["x"]["axis"]["format"], ".3~g")
-                for layer in chart["layer"]:
-                    self.assertEqual(layer["encoding"]["x"]["scale"]["domain"], domain)
+                actual_domain = band["encoding"]["x"]["scale"]["domain"]
+                self.assertLessEqual(actual_domain[0], domain[0])
+                self.assertGreaterEqual(actual_domain[1], domain[1])
+                self.assertLess(actual_domain[0], 0)
+                self.assertGreater(actual_domain[1], 0)
+                self.assertEqual([r["end"] for r in regions["data"]["values"]], [0, actual_domain[1]])
+                for layer in [regions, zero, band, mean, *labels["layer"]]:
+                    self.assertEqual(layer["encoding"]["x"]["scale"]["domain"], actual_domain)
+                label_items = [layer["data"]["values"][0] for layer in labels["layer"]]
+                expected_positions = [delta[0], delta[1]]
+                if delta[1] != delta[2]:
+                    expected_positions.append(delta[2])
+                self.assertEqual([item["position"] for item in label_items], expected_positions)
+                lanes = [layer["encoding"]["y"]["value"] for layer in labels["layer"]]
+                self.assertEqual(len(lanes), len(set(lanes)))
 
     def test_precision_and_direction_use_unrounded_endpoints(self):
         for delta in [(0.009, 0.004, 0.02), (-0.009, -0.02, -0.004)]:
@@ -71,3 +86,56 @@ class BudgetViewTests(unittest.TestCase):
         self.assertTrue(any("Proposed favored by model" in item.value for item in app.markdown))
         self.assertTrue(any("Keep spend decisions on hold" in item.value for item in app.markdown))
         self.assertIn("Proposed plan: Search weekly spend", app.warning[0].value)
+
+    def test_subcent_chart_labels_do_not_hide_raw_direction(self):
+        self.assertEqual(chart_currency(-0.004), "Between −$0.01 and $0.00")
+        self.assertEqual(chart_currency(0.003), "Between $0.00 and $0.01")
+        self.assertEqual(chart_currency(0), "$0.00")
+        self.assertEqual(chart_currency(-101.23), "−$101.23")
+
+    def test_step_adjustments_clamp_and_preserve_decimal_precision(self):
+        for start, increment, end, limit in ((7102.85, 100, 7202.85, 10_000_000), (52.3456, 5, 57.3456, 100)):
+            self.assertEqual(stepped_value(start, increment, limit), end)
+            self.assertEqual(stepped_value(end, -increment, limit), start)
+            self.assertEqual(stepped_value(0.01, -increment, limit), 0)
+            self.assertEqual(stepped_value(limit - 0.01, increment, limit), limit)
+
+    def test_step_button_and_reset_use_exact_session_values(self):
+        from pathlib import Path
+        from types import SimpleNamespace
+        from unittest.mock import patch
+
+        from streamlit.testing.v1 import AppTest
+
+        from model_fit import CHANNELS, fingerprint
+        from planning import defaults
+
+        app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py")).run()
+
+        def click(label):
+            next(item for item in app.button if item.label == label).click().run()
+
+        click("Load synthetic example")
+        data = app.session_state["report"].data
+        budget, share, _ = defaults(data[CHANNELS].to_numpy())
+        quality = {"divergences": 0, "max_parameter_rhat": 1, "min_parameter_bulk_ess": 500}
+        app.session_state["analysis"] = {
+            "key": fingerprint(data), "status": "completed", "fitted_at": "test",
+            "model": None, "report": SimpleNamespace(quality=quality), "response": (None, 0),
+        }
+        zero = (0, 0, 0)
+        with patch("budget_view.compare", return_value=[(zero, zero, zero)] * 3):
+            click("Budget Planning")
+            self.assertEqual(app.session_state["share"], share)
+            click("+ 5 pp")
+            self.assertEqual(app.session_state["share"], stepped_value(share, 5, 100))
+            click("− 5 pp")
+            self.assertEqual(app.session_state["share"], share)
+            click("+ $100")
+            self.assertEqual(app.session_state["budget"], stepped_value(budget, 100, 10_000_000))
+            app.number_input(key="share").set_value(52.3456).run()
+            self.assertEqual(app.session_state["share"], 52.3456)
+            click("Reset to baseline")
+            self.assertEqual(app.session_state["share"], share)
+            self.assertEqual(app.session_state["budget"], budget)
+            self.assertFalse(app.exception)

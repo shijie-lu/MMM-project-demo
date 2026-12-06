@@ -48,11 +48,12 @@ def data_summary(data, source):
         "Revenue / ad spend": format_value(safe_ratio(revenue, spend), suffix="x"),
         "Paid channels": str(len(CHANNELS)),
     }
-    for box, (label, value) in zip(st.columns(4), metrics.items(), strict=True):
-        box.metric(label, value, border=True)
-    st.caption("Revenue / ad spend compares total store revenue with spend in the included channels. It does not measure ROAS.")
-
     with st.container(border=True, key="spend_share"):
+        st.subheader("Observed totals")
+        for box, (label, value) in zip(st.columns(4), metrics.items(), strict=True):
+            box.metric(label, value)
+        st.caption("Revenue / ad spend compares total store revenue with spend in the included channels. It does not measure ROAS.")
+
         st.subheader("Included ad spend by channel")
         shares = [safe_ratio(channel_spend[col], spend) for col in CHANNELS]
         if all(share is not None for share in shares):
@@ -106,21 +107,22 @@ def readiness_view(report: Readiness):
         with summary:
             if status == "Not Ready":
                 st.error("Not Ready for Modeling")
-                st.write("Fix the blocking data issues before running analysis.")
+                st.write("Fix the issues below and upload the corrected CSV. The template is under CSV format & sample download.")
             elif status == "Ready with Cautions":
                 st.warning(status)
                 st.write("You can run analysis. Review the limitations before interpreting channel estimates.")
             else:
                 st.success("Ready for Modeling")
                 st.write("The data meets the demo’s technical requirements for modeling.")
-            st.caption("Estimating causal impact requires additional evidence, such as controlled experiments.")
+            if status != "Not Ready":
+                st.caption("Estimating causal impact requires additional evidence, such as controlled experiments.")
 
         for blocking, heading in [(True, "Blocking issues"), (False, "Cautions")]:
             findings = [finding for finding in report.findings if finding.blocking == blocking]
             if findings:
                 st.markdown(f"**{heading}**")
                 for finding in findings:
-                    st.markdown(f"- {finding.detail} **Action:** {finding.recommendation}")
+                    st.markdown(f"- **Problem** · {finding.detail} **How to fix** · {finding.recommendation}")
         if report.sorted_rows:
             st.info("Rows were sorted by date for this report. Weekly values were preserved.")
 
@@ -142,7 +144,7 @@ def readiness_view(report: Readiness):
                 elif any(finding.check == check for finding in report.findings):
                     st.badge("Caution", color="orange")
                 else:
-                    st.badge("Unavailable", color="gray")
+                    st.badge("Not assessed", color="gray")
         if scores:
             with st.expander("How readiness is scored"):
                 st.write("Each dimension starts at 90 and drops to 50 if it has any caution. "

@@ -34,4 +34,4 @@ One reviewable Codex PR from latest main; apply only low-risk changes in present
 
 ## Handoff
 
-Codex: sync latest main after this specification PR is merged; read AGENTS, README, STATUS, DECISIONS, original v1.2 specification and this document. Implement only the bounded Owner polish above. Open one reviewable PR, do not merge, stop for Product Lead review. Owner feedback collection is complete for this pass; no further scope expansion.
+The bounded Owner polish is ready for Product Lead review. See the [engineering results and screenshots](mvp-v1.2-owner-polish-acceptance.md), including the OA-003 precision-safe fallback. Owner re-experience and explicit acceptance remain pending. The v1.2 freeze follows that acceptance.
