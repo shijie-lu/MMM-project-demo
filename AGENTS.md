@@ -17,6 +17,5 @@ Use branches and reviewable commits/PRs; never overwrite unrelated work. Codex r
 
 - Prefix ChatGPT commits (including merges) with `[ChatGPT]`; Codex commits and PR titles with `[Codex]`; Owner manual work may use `[Owner]` or no prefix. Squashing a Codex PR through ChatGPT: `[ChatGPT] Merge [Codex] ...`.
 - Prefixes identify workflow, not separately authenticated identities. Preserve existing GitHub attribution; do not rewrite commits or global Git identity.
-- DECISIONS.md is append-only for material choices: unique IDs against latest main, alternatives, tradeoffs, actual evidence and revisit triggers. Superseding choices cite older IDs; reconcile concurrent entries without losing history. ChatGPT records product decisions; Codex records substantive engineering tradeoffs before PR. Routine fixes belong in PR/STATUS; Owner need not maintain logs. Keep private interview preparation separate.
+- DECISIONS.md is append-only for material choices: unique IDs against latest main, alternatives, tradeoffs, actual evidence and revisit triggers. Superseding choices cite older IDs; reconcile concurrent entries without losing history. ChatGPT records product decisions; Codex records substantive engineering tradeoffs before PR. Routine fixes belong in PR/STATUS; Owner need not maintain logs. Keep documentation focused on this independent project; exclude unrelated personal or third-party context.
 
-[Original working agreement](https://github.com/shijie-lu/MMM-project-demo/blob/16e5bc81add7eccab7a1d39e0df0313c71262664/AGENTS.md).
