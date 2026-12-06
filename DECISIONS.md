@@ -159,3 +159,9 @@ Append material decisions only; reference earlier IDs when superseding. Do not s
 - Decision: include constrained budget optimization, marginal iROAS, saturation response curve, adstock visualization, settings/assumptions consolidation, and upgraded Decision Insights. Retain fixed four weeks and default baseline; defer editable settings to v1.3, custom horizon and custom baseline. See [final plan](docs/mvp-v1.3-planning.md#v129--complete-the-decision-loop-owner-confirmed-scope-implementation-not-authorized).
 - Evidence: Owner walkthrough and scope selection, static code review; no implementation, runtime test, performance benchmark or commercial validation. Numerical, support and performance criteria are Product Lead proposals for kickoff review.
 - Revisit: explicit Owner implementation authorization, material feasibility or scope tradeoffs, or pilot evidence. No feature implementation or release authorized.
+
+## D022 — Authorize v1.2.9 development on a dedicated branch
+- Date/status/role: 2026-12-06 · Owner explicitly authorized development; Product Lead kickoff. Supersedes D020/D021 only for authorized v1.2.9 work. D019 accepted v1.2 runtime remains frozen on main; v1.3 remains deferred.
+- Decision: create feature/v1.2.9 from confirmed documentation head 2709baba99fadda45a79cc2257a9b8dc5eb5620c (PR #22 contains documentation only, base main fcae997). Implement M1 first under the six-feature approved plan; M2 and M3 proceed only after preceding milestone review. Preserve core model, data contract and pins; escalate material changes. Do not merge main or PR #22 without separate Owner authorization.
+- Evidence: Owner kickoff instruction, PR metadata and changed filenames. No new runtime tests, benchmarks or implementation yet; Codex must verify baseline before editing.
+- Revisit: M1 evidence review, material feasibility concerns, or Owner scope change.
