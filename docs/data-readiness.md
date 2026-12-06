@@ -4,9 +4,13 @@ The Data page evaluates the active weekly CSV or built-in synthetic example befo
 
 | Overall status | Meaning |
 | --- | --- |
-| Ready | The existing input contract passes and the assessment found no cautions. |
+| Ready for Modeling | The existing input contract passes and the assessment found no cautions. |
 | Ready with Cautions | The input contract passes. Modeling is available, and the findings explain limitations to consider. |
-| Not Ready | The existing validator found a blocker. Correct the identified export issues before fitting. |
+| Not Ready for Modeling | The existing validator found a blocker. Correct the identified export issues before fitting. |
+
+On the Data page, accepted inputs display a heuristic score ring and five dimension indicators. Each dimension starts at 90 and drops to 50 if any finding cautions on that dimension. The overall integer score averages the five values. Repeated cautions in a dimension do not reduce it further. These scores describe technical input readiness. The validator's findings determine whether modeling is available.
+
+Rejected inputs show a blocked icon, blockers before cautions, and recommendations based on the findings. Scores are suppressed and any dimension without a finding is marked unavailable. Without an active source, the assessment is hidden.
 
 ## Checks and thresholds
 
@@ -33,11 +37,10 @@ python -m streamlit run app.py --server.address 127.0.0.1 --server.port 8513
 From a second shell, use the Python environment with Playwright installed.
 
 ```sh
-python tools/browser_readiness.py
+MMM_READINESS_SCREENSHOTS=.spike-cache/wp-01/readiness python tools/browser_readiness.py
 ```
 
 The Chrome test uploads the 78-week synthetic CSV, replaces it with a 60-week variant with low and perfectly correlated spend and no promotion column, then uploads a CSV missing required fields. It checks eligibility to start analysis, restores a valid CSV, and verifies that clearing the source clears the assessment.
 
-- [Ready](screenshots/data-readiness/01-ready.png)
-- [Ready with Cautions](screenshots/data-readiness/02-ready-with-cautions.png)
-- [Not Ready](screenshots/data-readiness/03-not-ready.png)
+- [WP-01 screenshots and acceptance results](wp-01-acceptance.md)
+- [Historical v1.1 screenshots](screenshots/data-readiness/)

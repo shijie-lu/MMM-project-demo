@@ -27,7 +27,7 @@ python -m unittest discover -s tests -v
 python -m streamlit run app.py --server.address 127.0.0.1 --server.port 8512
 ```
 
-Open [the local app](http://127.0.0.1:8512). Select **Load synthetic example** for a 78-week report, or expand **CSV format & sample download** for an editable template. **Upload a CSV** checks a single store's aggregate weekly data. Accepted imports show revenue and channel totals, a weekly chart, a data preview and readiness findings. Source changes clear the previous report and any downstream results. Uploaded records are held in session memory. Open **Channel Analysis** and select **Run analysis** to fit the validated dataset. After a completed fit, open **Budget Planning** to compare two four-week allocations.
+Open [the local app](http://127.0.0.1:8512). Select **Load synthetic example** for a 78-week report, or expand **CSV format & sample download** for an editable template. **Upload a CSV** checks a single store's aggregate weekly data. Accepted data shows observed revenue, included ad spend, revenue divided by included ad spend, and paid channel count. Dates and week count sit above the cards. The channel split shows spend amounts and percentages. The report also shows a weekly chart, a data preview, and the readiness assessment. Revenue divided by included ad spend uses total store revenue and does not measure ROAS. Source changes clear the previous report and any downstream results. Uploaded records are held in session memory. Open **Channel Analysis** and select **Run analysis** to fit the validated dataset. After a completed fit, open **Budget Planning** to compare two four-week allocations.
 
 | CSV field | Prototype contract |
 | --- | --- |
@@ -38,7 +38,7 @@ Open [the local app](http://127.0.0.1:8512). Select **Load synthetic example** f
 
 Use comma-separated UTF-8 (a BOM is accepted), exact column names and plain numeric amounts. The upload limit is 5 MB. Extra fields are excluded from the report. At least 52 consecutive weeks and changing spend in each channel are required. Unordered rows are sorted with a notice. Invalid rows require correction in the source file.
 
-Readiness warnings cover 52–77 weeks of history, missing promotion data, spend with a population standard deviation below 5% of its mean, and absolute Pearson correlation of at least 0.85 between channels. These are prototype heuristics. Passing them cannot establish causal effects or separate channels with confounded spending patterns.
+Readiness warnings cover 52–77 weeks of history, missing promotion data, spend with a population standard deviation below 5% of its mean, and absolute Pearson correlation of at least 0.85 between channels. These are prototype heuristics. Passing them cannot establish causal effects or separate channels with confounded spending patterns. For accepted data, the Data page averages five display scores. A dimension with any caution scores 50 and otherwise scores 90. A rejected upload shows blockers first and suppresses all scores. See [Data Readiness](docs/data-readiness.md) for the checks and [WP-01 browser evidence](docs/wp-01-acceptance.md) for reproduction.
 
 **Repeat the final acceptance workflow.** Start the app on port 8512 and use Google Chrome with a separate test environment. The script uses one real fit to check the synthetic journey, planning edits, navigation and replacement with an invalid CSV. It refreshes the synthetic demo screenshots in `docs/screenshots/`. Set `MMM_APP_URL` for a different local port.
 

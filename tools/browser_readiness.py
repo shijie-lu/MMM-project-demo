@@ -3,6 +3,7 @@
 import csv
 import io
 import os
+import re
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
@@ -22,11 +23,11 @@ def caution_csv(sample: bytes) -> bytes:
 
 
 def main():
-    screens = Path("docs/screenshots/data-readiness")
+    screens = Path(os.getenv("MMM_READINESS_SCREENSHOTS", "docs/screenshots/data-readiness"))
     screens.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(channel="chrome", headless=True)
-        page = browser.new_page(viewport={"width": 1440, "height": 1000}, device_scale_factor=1)
+        page = browser.new_page(viewport={"width": 1440, "height": 1100}, device_scale_factor=1)
         page.goto(os.getenv("MMM_APP_URL", "http://127.0.0.1:8513"))
         page.get_by_text("CSV format & sample download", exact=True).click()
         with page.expect_download() as download:
@@ -41,26 +42,49 @@ def main():
         def upload(name, content):
             uploader.set_input_files({"name": name, "mimeType": "text/csv", "buffer": content})
 
+        score = assessment.locator('[aria-label^="Readiness score"]')
+        dimensions = assessment.get_by_text(re.compile(r"^(Meets checks · 90|Caution · 50|Blocked|Caution|Unavailable)$"))
+
         def capture(status, filename):
             expect(assessment.get_by_text(status, exact=True)).to_be_visible()
             expect(assessment.get_by_text("Estimating causal impact", exact=False)).to_be_visible()
-            assessment.screenshot(path=screens / filename, animations="disabled")
+            expect(dimensions).to_have_count(5)
+            viewport = page.viewport_size
+            main = page.get_by_role("main")
+            height = main.evaluate("(el) => el.scrollHeight")
+            page.set_viewport_size({"width": viewport["width"], "height": max(viewport["height"], height)})
+            page.mouse.move(0, 0)
+            main.evaluate("(el) => el.scrollTo(0, 0)")
+            page.screenshot(path=screens / filename, animations="disabled")
+            page.set_viewport_size(viewport)
 
+        expect(assessment).to_have_count(0)
         upload("synthetic-ready.csv", sample)
         expect(model).to_be_visible()
-        capture("Ready", "01-ready.png")
+        expect(score).to_have_text("90")
+        expect(dimensions).to_have_text(["Meets checks · 90"] * 5)
+        capture("Ready for Modeling", "01-ready.png")
+        expect(page.get_by_role("heading", name="Weekly performance")).to_be_visible()
+        preview = page.get_by_text("Preview weekly data", exact=True)
+        preview.click()
+        expect(page.get_by_test_id("data-grid-canvas")).to_be_visible()
+        preview.click()
 
         upload("synthetic-cautions.csv", caution_csv(sample))
-        expect(assessment.get_by_text("Ready", exact=True)).to_have_count(0)
+        expect(assessment.get_by_text("Ready for Modeling", exact=True)).to_have_count(0)
         for finding, recommendation in [
             ("Short history (60 weeks)", "Include 78 or more weeks"),
-            ("varies very little", "Include weeks with a wider range of spend"),
+            ("Search spend varies very little", "Include weeks with a wider range of spend"),
+            ("Social spend varies very little", "Include weeks with a wider range of spend"),
             ("strongly correlated (1.00)", "Include weeks when budgets changed independently"),
             ("Promotion control is missing", "Add a numeric promo column"),
         ]:
-            expect(assessment.get_by_text(finding, exact=False)).to_be_visible()
-            expect(assessment.get_by_text(recommendation, exact=False)).to_be_visible()
+            item = assessment.get_by_role("listitem").filter(has_text=finding)
+            expect(item).to_be_visible()
+            expect(item).to_contain_text(recommendation)
         expect(model).to_be_visible()
+        expect(score).to_have_text("58")
+        expect(dimensions).to_have_text(["Caution · 50", "Meets checks · 90", "Caution · 50", "Caution · 50", "Caution · 50"])
         capture("Ready with Cautions", "02-ready-with-cautions.png")
         model.click()
         expect(page.get_by_role("button", name="Run analysis")).to_be_visible()
@@ -71,10 +95,22 @@ def main():
         expect(assessment.get_by_text("Short history (60 weeks)", exact=False)).to_have_count(0)
         expect(page.locator('[data-testid="stMetricValue"]')).to_have_count(0)
         expect(model).to_have_count(0)
-        capture("Not Ready", "03-not-ready.png")
+        expect(score).to_have_count(0)
+        expect(assessment.get_by_role("img", name="Modeling blocked")).to_be_visible()
+        expect(dimensions).to_have_text(["Unavailable", "Blocked", "Unavailable", "Unavailable", "Unavailable"])
+        capture("Not Ready for Modeling", "03-not-ready.png")
+
+        mixed = caution_csv(sample).replace(b",1000,2000", b",-1000,2000", 1)
+        upload("synthetic-blocker-with-cautions.csv", mixed)
+        expect(assessment.get_by_text(re.compile(r"^(Blocking issues|Cautions)$"))).to_have_text(
+            ["Blocking issues", "Cautions"]
+        )
+        expect(assessment.get_by_text("contains negative amounts", exact=False)).to_be_visible()
+        expect(score).to_have_count(0)
 
         upload("synthetic-recovered.csv", sample)
-        expect(assessment.get_by_text("Ready", exact=True)).to_be_visible()
+        expect(assessment.get_by_text("Ready for Modeling", exact=True)).to_be_visible()
+        expect(score).to_have_text("90")
         expect(assessment.get_by_text("Add the required columns", exact=False)).to_have_count(0)
         page.get_by_role("button", name="Change data source").click()
         expect(assessment).to_have_count(0)

@@ -114,3 +114,9 @@ PR #5 merged at 344922f after static review and inspection of the refreshed plan
 
 ## MVP v1.2 scope approval · 2026-12-06
 Owner approved UI/UX refinement with functional parity following page-by-page design review. See [approved specification, backlog, acceptance criteria and handoff](docs/mvp-v1.2-fine-tuning.md). Eleven items approved; dynamic channels deferred and weekly chart split closed. Merchant fitting chart removal supersedes color-only proposal. No application changes or tests executed in this documentation task. Accepted running baseline remains v1.1; merchant validation remains pending. Next: Codex sync latest main and implement WP-01 only, with applicable formatting, then open a PR for Product Lead review. Interview preparation paused.
+
+## MVP v1.2 WP-01 · 2026-12-06
+
+- Implemented FT-001, FT-004 and Data-page FT-013 on `codex/wp-01` from `origin/main` at `ed879401d0ddacd02b9db7b73aae88baea92c95a`. Readiness is derived on display from the active report. Dependency pins, validation, modeling, planning and decision code match the base.
+- Baseline `pip check` and all 32 original tests passed. WP-01 `pip check`, all 36 tests and the separate four-test targeted run passed with zero skips. Chrome full smoke, planning-only smoke, readiness and Decision Insights passed on synthetic data. The displayed analysis and planning values matched the baseline for the same fixtures.
+- [Acceptance evidence, commands and screenshots](docs/wp-01-acceptance.md). No execution blocker in the tested environment. Product Lead review is next. Merge and WP-02 are pending that review.
