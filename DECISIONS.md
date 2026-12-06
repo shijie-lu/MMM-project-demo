@@ -152,3 +152,10 @@ Append material decisions only; reference earlier IDs when superseding. Do not s
 - Date/status/role: 2026-12-06 · Owner directed; final delivery.
 - Decision: retain D019 accepted baseline, do not open v1.3. Archive saturation/adstock visualization, advanced configuration and optimizer as inactive future research; supersede earlier planned scope and pending PR #9, without deleting its history. No additional feature development.
 - Evidence: accepted synthetic demo and Owner LGTM, not commercial validation. Revisit only on explicit Owner authorization.
+
+## D021 — Owner confirms v1.2.9 planning scope
+- Date/status/role: 2026-12-06 · Owner confirmed planning scope only; Product Lead specification. D019 and D020 remain effective for runtime freeze and implementation authorization.
+- Alternatives: keep manual comparison only, expand planning flexibility, or complete the bounded recommendation workflow.
+- Decision: include constrained budget optimization, marginal iROAS, saturation response curve, adstock visualization, settings/assumptions consolidation, and upgraded Decision Insights. Retain fixed four weeks and default baseline; defer editable settings to v1.3, custom horizon and custom baseline. See [final plan](docs/mvp-v1.3-planning.md#v129--complete-the-decision-loop-owner-confirmed-scope-implementation-not-authorized).
+- Evidence: Owner walkthrough and scope selection, static code review; no implementation, runtime test, performance benchmark or commercial validation. Numerical, support and performance criteria are Product Lead proposals for kickoff review.
+- Revisit: explicit Owner implementation authorization, material feasibility or scope tradeoffs, or pilot evidence. No feature implementation or release authorized.
