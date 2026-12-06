@@ -1,5 +1,7 @@
 # Product & Engineering Decision Log
 
+**Current status:** v1.2 accepted and frozen (D019); v1.3 deferred (D020). Entries preserve their original decision-time status, not open tasks. D013–D018 were implemented and accepted; D018 supersedes only the share portion of D017. See [STATUS](STATUS.md) for current evidence and [pre-cleanup chronology](https://github.com/shijie-lu/MMM-project-demo/blob/16e5bc81add7eccab7a1d39e0df0313c71262664/STATUS.md) for historical evidence cited below.
+
 Purpose: record why material decisions were made, alternatives, trade-offs, evidence and revisit triggers. This is an objective project record, not a private interview memo. Dates below indicate initial log entry (2026-12-05), not necessarily original decision date. Evidence from Codex's local runs is reported evidence unless independently reproduced.
 
 ## D001 — Reuse PyMC-Marketing
