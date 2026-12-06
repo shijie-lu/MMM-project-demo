@@ -1,6 +1,6 @@
 # MMM Project Demo — v1.2
 
-**Accepted and frozen · 2026-12-06.** An independent merchant-facing Marketing Mix Modeling project jointly developed by the Owner and ChatGPT, with Codex supporting implementation and testing. Final application commit: [98f424c](https://github.com/shijie-lu/MMM-project-demo/commit/98f424cefe8ab972f1914314d959598e82dff860). v1.3 is deferred. This development branch tracks authorized v1.2.9 M1; main remains accepted v1.2. See STATUS and the planning document.
+**Accepted and frozen · 2026-12-06.** An independent merchant-facing Marketing Mix Modeling project jointly developed by the Owner and ChatGPT, with Codex supporting implementation and testing. Final application commit: [98f424c](https://github.com/shijie-lu/MMM-project-demo/commit/98f424cefe8ab972f1914314d959598e82dff860). v1.3 is deferred. This branch contains the v1.2.9 M1 calculation layer for Product Lead review. Main remains accepted v1.2.
 
 ## Start locally
 
@@ -50,6 +50,10 @@ MMM_SMOKE_SCREENSHOTS=.spike-cache/final/full .spike-cache/browser/bin/python to
 ```
 
 Final reported evidence: 49 passing regression tests, four Chrome workflows, seven original CSV checks at PR #16 and exact same-fit parity. [STATUS](STATUS.md) records limitations; no real merchant, causal or production validation claim.
+
+### v1.2.9 M1 verification
+
+Use the pinned environment above and run `python -m tools.benchmark_v129` from the repository root. The benchmark fits the built-in synthetic sample, times cold response verification separately, and measures ten warm searches with the default budget and constraints. See the [engineering acceptance report](docs/acceptance.md#v129-m1-engineering-acceptance) for results.
 
 ## Documentation
 

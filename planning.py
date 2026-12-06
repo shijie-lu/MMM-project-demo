@@ -48,11 +48,20 @@ class Response:
 
     def week(self, recent):
         scaled = recent[::-1] / self.scale
-        exposure = (scaled[:, None, None, :] * self.weights[:len(recent)]).sum(axis=0)
+        # Axis 1 can index a batch of plans. Chain and draw order stays fixed.
+        weights = self.weights[:len(recent)]
+        if recent.ndim == 3:
+            weights = weights[:, None, ...]
+        exposure = (scaled[..., None, None, :] * weights).sum(axis=0)
         return self.amplitude * np.tanh(self.steepness * exposure / 2)
 
     def total(self, history, plan):
-        spend = np.vstack([history[-(LAGS-1):], np.tile(plan / WEEKS, (WEEKS, 1))])
+        plan = np.asarray(plan)
+        prehistory = history[-(LAGS-1):]
+        if plan.ndim == 2:
+            prehistory = np.broadcast_to(prehistory[:, None, :], (len(prehistory), *plan.shape))
+        weekly = np.broadcast_to(plan / WEEKS, (WEEKS, *plan.shape))
+        spend = np.concatenate([prehistory, weekly])
         return sum(self.week(spend[i:i+LAGS]) for i in range(WEEKS))
 
 

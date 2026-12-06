@@ -165,3 +165,11 @@ Append material decisions only; reference earlier IDs when superseding. Do not s
 - Decision: create feature/v1.2.9 from confirmed documentation head 2709baba99fadda45a79cc2257a9b8dc5eb5620c (PR #22 contains documentation only, base main fcae997). Implement M1 first under the six-feature approved plan; M2 and M3 proceed only after preceding milestone review. Preserve core model, data contract and pins; escalate material changes. Do not merge main or PR #22 without separate Owner authorization.
 - Evidence: Owner kickoff instruction, PR metadata and changed filenames. No new runtime tests, benchmarks or implementation yet; Codex must verify baseline before editing.
 - Revisit: M1 evidence review, material feasibility concerns, or Owner scope change.
+
+## D023 — Search the exact-cent grid and screen both plans for joint support
+
+- Date / status / role — 2026-12-06, implemented in M1 for Product Lead review, Codex.
+- Alternatives — Continuous optimization would need a separate search and cent-rounding policy. Restricting the objective search to the hull would conceal the distinction between the per-channel-feasible model maximum and support for taking action. A hull in raw dollar coordinates is sensitive to differences in channel scale.
+- Decision — Evaluate the specified discrete candidates in batches with the existing verified posterior kernel. Derive feasibility in integer cents and use the fitted mean as the objective. Use a two-dimensional hull of paired observed weekly spends after rescaling each axis to its observed range. Gate automatic advice on both plans with explicit unknown support for degenerate hulls. Record the candidate and its support separately.
+- Tradeoff and evidence — The grid has finite resolution, and the hull can include sparse regions. The normalized tolerance accepts numerical boundary cases and excludes effectively collinear history. Independent exhaustive tests covered the optimum, cent boundaries and ties. Synthetic triangle and collinearity cases exercised the advice gate. Ten warm searches passed the latency target. See [M1 acceptance](docs/acceptance.md#v129-m1-engineering-acceptance).
+- Revisit if Product Lead review or pilot evidence identifies material grid resolution, hull sparsity, near-collinearity or actionability concerns, or if the model or channel count changes.

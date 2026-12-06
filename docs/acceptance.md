@@ -99,3 +99,25 @@ Original requirements and full criteria: [FT](https://github.com/shijie-lu/MMM-p
 ## Limits
 
 Synthetic desktop verification only. Merchant usability, real-data prediction, causal lift, realized profit, concurrent production and other environments remain unverified. No new runtime tests were executed for documentation consolidation.
+
+## v1.2.9 M1 engineering acceptance
+
+**Ready for Product Lead review.** D022 authorized M1 on `feature/v1.2.9`. The isolated checkout started clean at `3557ff0`. Every tracked non-Markdown path matched the accepted application at `98f424c` before implementation. The original checkout had an untracked `.agents/` directory and was left intact.
+
+| Check | Observed evidence |
+| --- | --- |
+| Accepted baseline | All 49 baseline regression tests passed with zero skips. Pinned environment `pip check` passed. |
+| AC01–AC02 search | Independent exhaustive grid search agreed on interior and constrained-boundary optima. Coverage includes ties, contradictory limits, rounding, fractional historical cent bounds, a single feasible cent allocation, absent/zero budgets and infeasible budgets. |
+| AC03 manual and paired response | Seven manual same-fit comparisons matched accepted v1.2 exactly, including reset, all Search, all Social, 80% Search, extrapolation, zero budget and one cent. Independent paired summaries passed. Historical replay maximum absolute difference was $1.36e-12. |
+| AC04–AC05 channel response and adstock | Against an independent logistic calculation on a real synthetic fit, the largest curve summary difference was $3.64e-12 and the largest marginal iROAS summary difference was 3.46e-12. Tests cover carryover at zero spend, the forward $1 boundary, normalized lag intervals and failed replay/diagnostics. |
+| AC06 support and risk gates | Synthetic cases covered hull edges, vertices, points immediately around the tolerance, individually in-range but jointly unsupported allocations, and degenerate support. Missing or failed diagnostics, failed replay, nonfinite calculations, an infeasible baseline, unchanged allocation or a paired interval touching/crossing zero suppress action. The current manual warning tests passed. |
+| AC08 M1 regression | All 61 tests passed with zero skips, including the original 49 and 12 M1 tests. The existing model, validator, report, UI and dependency pins are unchanged. |
+| AC10 M1 performance | Ten warm runs on Apple M2, Python 3.12.6, PyMC-Marketing 1.5.0 and Streamlit 1.68.0. Final median 0.336 s, max 0.337 s, below the 2 s and 5 s targets. Cold verification took 0.012 s. The fit call took 8.64 s with the compiler cache populated and 35.97 s in the first run with a fresh cache. |
+
+Warm times in seconds, in order, were 0.3367, 0.3365, 0.3375, 0.3368, 0.3343, 0.3370, 0.3355, 0.3295, 0.3352 and 0.3346. The first ten-run benchmark also passed (median 0.334 s, max 0.335 s). Run `python -m tools.benchmark_v129` in the pinned environment for a fresh measurement and `python -m unittest discover -s tests -v` for the independent and regression checks.
+
+The built-in **synthetic** fit had 0 divergences, max R-hat 1.0050 and min bulk ESS 1,046.81 in the final run. At a $7,102.85 total, the baseline allocated $3,160.95 to Search and $3,941.90 to Social. Across 803 feasible allocations, the model-best allocated $4,822.84 and $2,280.01. Both were inside the joint hull. The paired modeled change was +$841.23 with a central 90% interval of $667.77 to $1,016.20. The fresh-cache run produced a different posterior fit and selected $4,829.94 Search. This observed variation across fits does not affect the search's deterministic selection on a fixed posterior.
+
+The engineering choices and limits are described in [D023](../DECISIONS.md#d023--search-the-exact-cent-grid-and-screen-both-plans-for-joint-support) and the [calculation reference](technical-reference.md#v129-m1-calculation-layer). The search covers the specified discrete points. The hull does not measure local evidence density or establish causal effects. Identical amounts count as no allocation change. The approved scope gives no separate minimum dollar or percentage threshold.
+
+M2 UI and state behavior (AC07 and AC09) and M3 sequential Chrome, original CSV and release verification (remaining AC08 and AC10 evidence) are pending. Evidence is from synthetic data on the pinned Mac environment. Product Lead review and Owner acceptance remain separate gates.
