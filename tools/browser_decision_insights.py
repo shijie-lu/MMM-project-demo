@@ -38,7 +38,13 @@ def run_workflow(page, screens):
         status = page.get_by_text("Analysis completed in", exact=False)
         expect(status).to_be_visible(timeout=180000)
         expect(heading("Channel contribution")).to_be_visible()
-        quality = page.locator('[data-testid="stMetricValue"]').all_text_contents()[-3:]
+        toggle = page.get_by_text("Technical diagnostics", exact=True)
+        toggle.click()
+        panel = page.get_by_test_id("stExpander").filter(has=toggle)
+        diagnostics = panel.get_by_test_id("stMetricValue")
+        expect(diagnostics).to_have_count(3)
+        quality = diagnostics.all_text_contents()
+        toggle.click()
         print(label, status.inner_text(), "diagnostics", quality, flush=True)
         return status.inner_text(), [float(value.replace(",", "")) for value in quality]
 
@@ -106,6 +112,12 @@ def run_workflow(page, screens):
     expect(page.get_by_text("Combined modeled change", exact=False)).to_have_count(0)
     button("Open Channel Analysis").click()
     _, (divergences, rhat, ess) = fit("Replacement synthetic CSV")
+    if divergences != 0 or rhat > 1.01 or ess < 400:
+        expect_text("Model quality needs review.")
+        expect_text("Budget Planning blocks comparisons for this fit.")
+        expect_text("Ready with Cautions")
+        heading("Channel Analysis").evaluate("(el) => el.scrollIntoView({block: 'start'})")
+        page.screenshot(path=screens / "channel-analysis-caution.png", animations="disabled")
     button("Budget Planning").click()
     if divergences != 0 or rhat > 1.01 or ess < 400:
         expect_text("Model caution")

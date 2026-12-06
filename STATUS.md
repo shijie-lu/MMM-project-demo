@@ -120,3 +120,10 @@ Owner approved UI/UX refinement with functional parity following page-by-page de
 - Implemented FT-001, FT-004 and Data-page FT-013 on `codex/wp-01` from `origin/main` at `ed879401d0ddacd02b9db7b73aae88baea92c95a`. Readiness is derived on display from the active report. Dependency pins, validation, modeling, planning and decision code match the base.
 - Baseline `pip check` and all 32 original tests passed. WP-01 `pip check`, all 36 tests and the separate four-test targeted run passed with zero skips. Chrome full smoke, planning-only smoke, readiness and Decision Insights passed on synthetic data. The displayed analysis and planning values matched the baseline for the same fixtures.
 - [Acceptance evidence, commands and screenshots](docs/wp-01-acceptance.md). No execution blocker in the tested environment. Product Lead review is next. Merge and WP-02 are pending that review.
+
+## MVP v1.2 WP-02 · 2026-12-06
+
+- WP-01 passed Product Lead review and merged in PR #10. WP-02 started from `origin/main` at `51809fee918e3d7285917ed7e54b5fcee3a5299c`.
+- Implemented FT-005 through FT-009 and Channel Analysis formatting from FT-013. Merchant results use existing verified posterior draws, show signed amounts when proportions would obscure a subtraction, and display readiness and sampling separately. The weekly fit and reconciliation remain available for engineering. Validation, fitting, planning, decision rules and pins match the base.
+- Baseline `pip check` and all 36 original tests passed. Branch `pip check` and all 41 tests passed with zero skips. Chrome full smoke, planning-only, readiness and Decision Insights passed sequentially. The initial concurrent Chrome fits timed out, with no remaining blocker after the sequential rerun. Comparing both report functions against the same real synthetic fit gave exact parity for every pre-existing field.
+- [Acceptance results, commands and screenshots](docs/wp-02-acceptance.md). Product Lead review is next. WP-03 is pending that review.

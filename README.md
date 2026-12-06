@@ -40,15 +40,15 @@ Use comma-separated UTF-8 (a BOM is accepted), exact column names and plain nume
 
 Readiness warnings cover 52–77 weeks of history, missing promotion data, spend with a population standard deviation below 5% of its mean, and absolute Pearson correlation of at least 0.85 between channels. These are prototype heuristics. Passing them cannot establish causal effects or separate channels with confounded spending patterns. For accepted data, the Data page averages five display scores. A dimension with any caution scores 50 and otherwise scores 90. A rejected upload shows blockers first and suppresses all scores. See [Data Readiness](docs/data-readiness.md) for the checks and [WP-01 browser evidence](docs/wp-01-acceptance.md) for reproduction.
 
-**Repeat the final acceptance workflow.** Start the app on port 8512 and use Google Chrome with a separate test environment. The script uses one real fit to check the synthetic journey, planning edits, navigation and replacement with an invalid CSV. It refreshes the synthetic demo screenshots in `docs/screenshots/`. Set `MMM_APP_URL` for a different local port.
+**Repeat the final acceptance workflow.** Start the app on port 8512 and use Google Chrome with a separate test environment. The script uses one real fit to check the synthetic journey, planning edits, navigation and replacement with an invalid CSV. The command below saves fresh evidence separately from the historical screenshots. Set `MMM_APP_URL` for a different local port.
 
 ```sh
 python3.12 -m venv .spike-cache/browser
 .spike-cache/browser/bin/python -m pip install playwright==1.65.3
-.spike-cache/browser/bin/python tools/browser_smoke.py --planning
+MMM_SMOKE_SCREENSHOTS=.spike-cache/browser-smoke .spike-cache/browser/bin/python tools/browser_smoke.py --planning
 ```
 
-Run the same script without `--planning` to also fit two synthetic uploads and reproduce the earlier CSV evidence. See [STATUS.md](STATUS.md) for acceptance results and [DEMO-GUIDE.md](DEMO-GUIDE.md) for the live walkthrough.
+Run the same script without `--planning` to also fit three synthetic uploads and exercise both signed and unsigned revenue breakdowns. See [STATUS.md](STATUS.md) for acceptance results and [DEMO-GUIDE.md](DEMO-GUIDE.md) for the live walkthrough.
 
 ## Compare four-week allocations
 
@@ -62,13 +62,15 @@ The interval shows conditional parameter uncertainty for modeled media revenue. 
 
 The Data page blocks constant revenue, including all-zero revenue. Channel Analysis shows the selected source, dates and input warnings before sampling. Clicking **Run analysis** starts the same four-chain configuration as the standalone spike. A failed run offers **Retry analysis**. Changing the source clears downstream state. Navigation reuses the fitted MMM object and report held only in the active Streamlit session. Their SHA-256 key covers validated rows, headers, transformations, package version and sampler settings.
 
-The shaded weekly band is the 5th–95th percentile of the latent expected revenue in USD at each historical date. Observation noise is excluded. The baseline repeats each week, and each supplied historical promotion value has a signed linear contribution. With no promotion column, the model omits the control. Normalized geometric adstock includes the current week and three previous weeks, with zero prehistory. The spike section below gives priors and sampler settings.
+The merchant report shows four period totals and ratios: observed revenue, observed included ad spend, modeled paid-media revenue, and modeled iROAS. The modeled cards show their central 90% posterior intervals. The model retains the weekly 5th–95th percentile band for engineering verification. This band represents expected revenue in USD and excludes observation noise. The baseline repeats each week, and each supplied historical promotion value has a signed linear contribution. With no promotion column, the model omits the control. Normalized geometric adstock includes the current week and three previous weeks, with zero prehistory. The spike section below gives priors and sampler settings.
 
 The pinned PyMC-Marketing 1.5.0 API provides original-unit draws through `model.data.get_contributions(original_scale=True)` and `model.data.to_original_scale("mu")`. The report checks that the scaled observed target converts back to input USD. It verifies date and channel alignment and reconciles baseline, media and optional control against expected revenue at every week and draw (absolute tolerance $0.000001 plus relative tolerance 1e-9). Historical residuals remain unexplained.
 
-Each channel’s share uses total modeled paid-media contribution as the denominator within the same draw. Average modeled revenue per dollar divides the channel's period contribution by its observed spend. Each interval summarizes the per-draw period totals or ratios. Undefined ratios display as unavailable. The table describes historical model estimates. Platform attribution, marginal response to new spend and causal incrementality answer different questions.
+Modeled iROAS divides historical modeled contribution by observed included ad spend. The combined card sums paid-media contribution before dividing by total included spend within each draw. Each channel’s iROAS divides its period contribution by its own spend. Open **Contribution intervals and paid-media share** for the contribution intervals and each channel’s share of modeled paid media within the same draw. Undefined ratios display as unavailable. These estimates are conditional on the historical inputs and model. Marginal return and experimentally verified incrementality require separate evidence.
 
-Model quality flags missing diagnostics, any divergence, maximum R-hat above 1.01 or minimum bulk ESS below 400. Those checks concern sampling. Future predictive accuracy and causal validity require additional evidence.
+The breakdown shows the existing additive components. It uses each component mean as a share of their total when the component estimates and intervals are nonnegative and the total is finite and positive. Otherwise it shows signed amounts and intervals. The baseline can absorb other drivers of revenue, so it should not be read as organic revenue.
+
+Model quality reports data readiness and the sampling outcome separately. Warnings appear above the estimates. Expand **Technical diagnostics** to see the raw diagnostic summaries at display precision. Missing diagnostics, any divergence, maximum R-hat above 1.01 or minimum bulk ESS below 400 block Budget Planning comparison. Threshold checks use unrounded values. Passing input checks does not guarantee stable sampling. Predictive accuracy and causal validity require additional evidence. See [WP-02 acceptance](docs/wp-02-acceptance.md) for Chrome evidence.
 
 ## Milestone 1 · Standalone technical spike
 

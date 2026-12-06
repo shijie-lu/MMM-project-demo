@@ -33,4 +33,4 @@ WP-01 FT-001/004; WP-02 FT-005/006/007/008/009; WP-03 FT-010/011/012. FT-013 cro
 - Product Lead reviews each PR; final integrated technical and Owner product acceptance before calling v1.2 accepted. No real merchant, causal or business validation claim.
 
 ## Session handoff
-Owner: product decisions and final acceptance. ChatGPT: Product Lead, specifications, review, scope/risk control. Codex: Engineering Executor. Latest main is shared source of truth. Interview preparation paused. Next action after documentation merge: Codex sync main, read AGENTS/README/STATUS and this document, implement WP-01 plus applicable FT-013 only, open reviewable PR, report actual test/browser evidence. Do not implement deferred/closed items or proceed to WP-02 without review.
+Owner: product decisions and final acceptance. ChatGPT: Product Lead, specifications, review, scope/risk control. Codex: Engineering Executor. Latest main is shared source of truth. Interview preparation paused. WP-01 passed Product Lead review and merged in PR #10. WP-02 is ready for Product Lead review with [acceptance evidence](wp-02-acceptance.md). WP-03 requires review of WP-02 before implementation.

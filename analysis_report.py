@@ -18,6 +18,7 @@ class Report:
     other: tuple
     quality: dict
     max_accounting_error: float
+    paid_iroas: tuple | None = None
 
 
 def interval(draws):
@@ -63,13 +64,21 @@ def summarize(data, mu, parts, quality):
                          share=interval(amount / paid) if bool((paid > 0).all()) else None,
                          average=interval(amount / spend) if spend > 0 else None))
 
+    included_spend = sum(row["spend"] for row in rows)
+    paid_iroas = None
+    if np.isfinite(included_spend) and included_spend > 0:
+        with np.errstate(over="ignore", invalid="ignore"):
+            ratios = paid / included_spend
+        if np.isfinite(ratios).all():
+            paid_iroas = interval(ratios)
+
     band = mu.quantile([0.05, 0.95], dim=("chain", "draw"))
     weekly = pd.DataFrame(dict(date=dates, observed=data.revenue.to_numpy(),
                                fitted=mu.mean(("chain", "draw")).values,
                                lower=band.isel(quantile=0).values, upper=band.isel(quantile=1).values))
     components = {name: interval(value.sum("date", skipna=False)) for name, value in component_draws.items()}
     return Report(weekly, rows, components, interval(paid), interval(other.sum("date")),
-                  quality, float(abs(reconstructed - mu).max()))
+                  quality, float(abs(reconstructed - mu).max()), paid_iroas=paid_iroas)
 
 
 def model_report(model, data):

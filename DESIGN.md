@@ -17,7 +17,7 @@ The product pages distinguish channel attribution from aggregate marketing mix m
 
 ## Channel Analysis
 
-The report keeps the source and date range above three period totals. A compact channel table pairs each estimate with its 90% credible interval and labels the denominator. The weekly chart uses blue for observed revenue and green for fitted revenue, with a shaded interval around the fitted mean. The breakdown and sampling diagnostics remain visible below it. A caution appears above the estimates whenever a diagnostic fails or is unavailable. Detailed settings and assumptions are collapsed.
+The report puts the source, date range, data readiness and sampling outcome above four KPI cards. The two modeled cards display central 90% posterior intervals. The channel table keeps iROAS intervals visible and exposes modeled revenue intervals and paid-media share in an expander. The modeled revenue breakdown uses one proportion bar for nonnegative component estimates and a signed table when a component is negative, its interval crosses zero, or shares are undefined. Engineering keeps the weekly fit and reconciliation. A sampling caution appears above the estimates when diagnostics fail or are unavailable. Technical diagnostics and model assumptions are collapsed.
 
 ## Fidelity limits
 
