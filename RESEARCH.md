@@ -1,18 +1,16 @@
-# Discovery notes — initial evidence scan (2026-12-05)
+# Discovery evidence — historical scan, 2026-12-05/06
 
-## Hypotheses (not user-validated)
-Target merchant likely struggles with collecting longitudinal spend/revenue/control data, understanding model reliability, and translating estimates into cautious budget decisions. Focus MVP on data readiness and actionable what-if comparisons.
+This is the evidence used for product decisions, not a live market survey. Target-merchant hypotheses remain unvalidated.
 
-## Relevant market / framework references
-- Attribuly MMM product page: https://attribuly.com/features/mmm/ — publicly describes incrementality-oriented MMM; thus company has a marketed MMM offering despite interview greenfield framing.
-- Attribuly pricing page: https://attribuly.com/pricing/ — lists MMM as early access.
-- PyMC-Marketing repository: https://github.com/pymc-labs/pymc-marketing — modeling, adstock, saturation and budget optimization.
-- PyMC-Marketing budget optimizer API: https://www.pymc-marketing.io/en/stable/api/generated/pymc_marketing.mmm.budget_optimizer.html — model-based budget optimization requires fitted model, horizon and conditions.
-- Google Meridian EDA: https://developers.google.com/meridian/docs/pre-modeling/perform-eda — stresses input data quality and pre-modeling review.
-- Google Meridian calibration: https://developers.google.com/meridian/docs/advanced-modeling/roi-priors-and-calibration — experiment-based prior calibration and its limitations.
+| Reference | Relevance |
+| --- | --- |
+| [Attribuly MMM](https://attribuly.com/features/mmm/) and [Chinese page](https://attribuly.com/zh-CN/features/mmm/) | Public positioning includes MMM, saturation, carryover and budget optimization; not proof of private implementation |
+| [Attribuly pricing](https://attribuly.com/pricing/) | MMM described as early access in the initial scan |
+| [PyMC-Marketing](https://github.com/pymc-labs/pymc-marketing) | MMM modeling, adstock, saturation |
+| [Budget optimizer API](https://www.pymc-marketing.io/en/stable/api/generated/pymc_marketing.mmm.budget_optimizer.html) | Fitted-model optimization, deferred in this prototype |
+| [Meridian EDA](https://developers.google.com/meridian/docs/pre-modeling/perform-eda) | Data quality and pre-modeling review |
+| [Meridian calibration](https://developers.google.com/meridian/docs/advanced-modeling/roi-priors-and-calibration) | Experimental calibration and limitations |
 
-## What this does not establish
-No merchant interview data, internal Attribuly usage or code access; no current verified PyMC library version/environment compatibility; no statistical guarantees on synthetic-demo recovery. Separate documented facts from MVP assumptions.
+Merchant hypotheses: data coverage, interpretability and safe budget decisions matter. The prototype prioritizes readiness, real fitted estimates and conservative comparison over an optimizer. Technical feasibility has since been demonstrated on the pinned Mac stack and synthetic data ([technical reference](docs/technical-reference.md), [status](STATUS.md)); no actual merchant interviews, internal product access, real-data predictive or causal validation. [Strategy](PRODUCT-STRATEGY.md) contains future hypotheses, not commitments.
 
-## Immediate product recommendation
-Lead with real fitted model + explainable channel contributions + conservative scenario comparison. Avoid unvalidated "optimal allocation" claims.
+[Original discovery notes](https://github.com/shijie-lu/MMM-project-demo/blob/16e5bc81add7eccab7a1d39e0df0313c71262664/RESEARCH.md).
