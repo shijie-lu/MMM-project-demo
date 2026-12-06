@@ -1,30 +1,25 @@
-# Marketing Mix Modeling in the analytics workspace
+# Product design — accepted v1.2
 
-## Public references inspected
+Independent analytics prototype, not official Attribuly UI. Read [PRD](PRD.md) for scope and [final screenshots](docs/mvp-v1.2-owner-polish-acceptance.md#desktop-screenshots) for actual UI.
 
-The help center groups reporting into Attribution and task-specific views. Its linked channel walkthrough shows a narrow neutral left rail with an expanded report family and green active accent. The report uses a white top strip, compact dark sans-serif labels, pale borders, a table with right-aligned monetary amounts and a separately framed chart. These observations come from a public walkthrough of the attribution report. [Attribution-all guide](https://support.attribuly.com/en/articles/9005651-attribution-all) · [Channel walkthrough](https://app.arcade.software/share/pLMeMY5MiVtfN3ZJkrw7)
+## Merchant information principles
 
-The Shopify listing's multi-touch gallery image uses green for the customer journey and labels interactions by channel. It is an explanatory illustration. The report walkthrough supplied the layout reference. [Shopify listing and image gallery](https://apps.shopify.com/attribuly)
+Intuitive, trust-calibrated, relevant to business decisions, actionable and risk-aware. Minimize cognitive load. Group related information into semantic blocks; avoid unnecessary nesting. Keep warnings visible and technical detail collapsed. Use text alongside status colors. No causal claims from observational estimates.
 
-The product pages distinguish channel attribution from aggregate marketing mix modeling and use weekly reporting, contribution and budget terminology. This prototype uses those terms and displays observed revenue and spend during onboarding. [Attribution product](https://attribuly.com/product/attribution/) · [MMM offering](https://attribuly.com/features/mmm/)
+## Workspace and page hierarchy
 
-## Application decisions
+- Persistent neutral sidebar: Data, Channel Analysis, Budget Planning; active source and breadcrumb.
+- Pale borders, restrained green accent, clear type and consistent spacing; Search blue and Social amber. Streamlit theme plus scoped styles; no proprietary assets.
+- Data: observed totals, spend allocation, weekly preview, readiness block with score for eligible data and concrete Problem / How to fix for blockers and cautions.
+- Channel Analysis: separate readiness/sampling statuses in one block, four summary metrics, contribution table, revenue breakdown with signed fallback, separate collapsed Model Assumptions and Advanced Model Settings. Merchant fitting chart removed; engineering evidence retained.
+- Budget Planning: inputs grouped, one-decimal share and symmetric steps, exact reset; allocation blocks, prominent range warnings, modeled difference with neutral interval marks and labeled directional shading; concise Decision Insights, collapsed guidance/details.
 
-- Group Data, Channel Analysis and Budget Planning under Marketing Mix Modeling in one persistent analytics sidebar. Keep the current data source visible across pages. A breadcrumb locates each page within the module.
-- Use a pale rail, dark type, a muted green active item, a stronger green primary action and outlined secondary actions. Bordered summary cells and a separately framed trend chart follow the report structure. Native preview tables support inspecting the underlying weekly figures.
-- Readiness messages include the condition and corrective action. The sample and upcoming pages carry explicit text labels. Data navigation never starts a fit.
-- Keep theme choices in the Streamlit configuration. Component-specific styling is scoped to named containers. Later milestones can reuse the shell, source label, chart colors and status hierarchy.
+## Formatting and interaction
 
-## Channel Analysis
+Currency uses grouping and cents on readouts; percentage one decimal, ratios two decimals, count/score integer, diagnostics retain precision. Native budget field remains ungrouped with adjacent formatted readout. No rounding on display, no slider, no automatic fitting or spend execution. [Technical reference](docs/technical-reference.md) describes exact behavior.
 
-The report puts the source, date range, data readiness and sampling outcome above four KPI cards. The two modeled cards display central 90% posterior intervals. The channel table keeps iROAS intervals visible and exposes modeled revenue intervals and paid-media share in an expander. The modeled revenue breakdown uses one proportion bar for nonnegative component estimates and a signed table when a component is negative, its interval crosses zero, or shares are undefined. Engineering keeps the weekly fit and reconciliation. A sampling caution appears above the estimates when diagnostics fail or are unavailable. Technical diagnostics and model assumptions are collapsed.
+## Public design references (historical inspection)
 
-## Fidelity limits
+[Attribution-all help](https://support.attribuly.com/en/articles/9005651-attribution-all), [channel walkthrough](https://app.arcade.software/share/pLMeMY5MiVtfN3ZJkrw7), [Shopify listing](https://apps.shopify.com/attribuly), [attribution product](https://attribuly.com/product/attribution/), [MMM offering](https://attribuly.com/features/mmm/). Public attribution walkthroughs informed neutral navigation, green active item, compact reporting and chart/table structure. Actual private MMM screens, theme tokens and navigation remain unverified; the layout is an approximation.
 
-The public material shows attribution reports from a particular release. The private application, official theme tokens and exact MMM navigation placement were unavailable for comparison. Typography, colors, spacing and the three-page arrangement are prototype choices. The shell identifies the independent prototype and uses original controls and charts. It omits account actions, integrations and report selectors outside the demo scope.
-
-[Desktop screenshots of the implemented flows](docs/screenshots/)
-
-## Budget Planning
-
-The numeric four-week budget and proposed search share sit above the Baseline and Proposed allocations. The bars use the same channel colors as the Data page and display actual cent-rounded shares. Range warnings sit above the modeled paid-media revenue change. A single chart shows the paired mean and central 90% interval against zero. Decision Insights gives the conclusion, its basis and the next step. Channel results, verification guidance and scenario assumptions remain available in expanders.
+[Original design reference and observations](https://github.com/shijie-lu/MMM-project-demo/blob/16e5bc81add7eccab7a1d39e0df0313c71262664/DESIGN.md).
