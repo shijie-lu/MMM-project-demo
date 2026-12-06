@@ -114,3 +114,7 @@ PR #5 merged at 344922f after static review and inspection of the refreshed plan
 
 ## MVP v1.2 scope approval · 2026-12-06
 Owner approved UI/UX refinement with functional parity following page-by-page design review. See [approved specification, backlog, acceptance criteria and handoff](docs/mvp-v1.2-fine-tuning.md). Eleven items approved; dynamic channels deferred and weekly chart split closed. Merchant fitting chart removal supersedes color-only proposal. No application changes or tests executed in this documentation task. Accepted running baseline remains v1.1; merchant validation remains pending. Next: Codex sync latest main and implement WP-01 only, with applicable formatting, then open a PR for Product Lead review. Interview preparation paused.
+
+
+## v1.3 planning note · 2026-12-06
+Owner agreed to planned saturation and adstock visualization priorities; advanced configuration and optimization remain evaluation-only. See [v1.3 planning](docs/mvp-v1.3-planning.md). Documentation only; no application changes or tests run. Current next action remains v1.2 WP-01; v1.3 starts only after v1.2 acceptance.
