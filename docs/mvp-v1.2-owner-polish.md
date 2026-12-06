@@ -1,5 +1,8 @@
 # MVP v1.2 — Owner Acceptance Final Polish
 
+**Status:** Completed historical specification. Nine items were accepted; PR #17 supersedes the share portion of OA-003: one-decimal display/manual entry, full stored precision for reset and steps. Do not execute this old plan. [Current status](../STATUS.md) · [Original record](https://github.com/shijie-lu/MMM-project-demo/blob/16e5bc81add7eccab7a1d39e0df0313c71262664/docs/mvp-v1.2-owner-polish.md).
+
+
 2026-12-06. Owner authorized continuation following final design alignment. Base: cdaeedb3b4e18f1489777b65660907ff16528aa5 (PR #13 merged; Product Lead engineering review passed; Owner acceptance not yet complete). This is a bounded presentation and interaction refinement, not a new model version or evidence of completed implementation. Original FT requirements remain in effect except the explicitly approved display/step refinements below.
 
 ## Approved backlog and acceptance criteria
@@ -32,6 +35,6 @@ One reviewable Codex PR from latest main; apply only low-risk changes in present
 - Capture final screenshots of all pages and representative normal/caution/blocked states, expanded assumptions/guidance, signed breakdown and input interactions. Record actual tests, limitations, any deferred work and blockers in a separate Owner polish acceptance report and STATUS/handoff; update README/demo as needed. No claims of real-data, causal, merchant or production validation.
 - Product Lead review before merge; Owner re-experience and explicit acceptance before final v1.2 freeze. Do not begin v1.3 implementation.
 
-## Handoff
+## Completion
 
-The bounded Owner polish is ready for Product Lead review. See the [engineering results and screenshots](mvp-v1.2-owner-polish-acceptance.md), including the OA-003 precision-safe fallback. Owner re-experience and explicit acceptance remain pending. The v1.2 freeze follows that acceptance.
+[PR #16 evidence](mvp-v1.2-owner-polish-acceptance.md) and PR #17 share-only fix were approved. Owner re-accepted and froze v1.2. See [final delivery](final-delivery.md) and [STATUS](../STATUS.md). No further work authorized.
