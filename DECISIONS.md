@@ -137,3 +137,10 @@ Append material decisions only; reference earlier IDs when superseding. Do not s
 
 - Owner requested one-decimal display and entry for proposed search share, refining the share-only portion of D017.
 - The native field formats the share to one decimal. Committed edits round to one decimal. Reset and the existing ±5 percentage-point buttons still use the full stored value. The budget input and readout use the prior behavior.
+
+
+## D019 — Accept and freeze MVP v1.2
+- Date / status / responsible role: 2026-12-06 · Owner accepted (LGTM); Product Lead approved; frozen.
+- Decision: accept application baseline `98f424cefe8ab972f1914314d959598e82dff860` after bounded UI refinement and Owner polish. D018 share formatting supersedes the share portion of D017. Keep budget native precision fallback. No further UI or feature work absent new Owner direction.
+- Evidence: PRs #13, #16, #17, engineering reports, seven original synthetic cases and Codex fresh Chrome verification of 44.5 on port 8512. Earlier display discrepancy not reproduced; root cause unknown. Product Lead static review, not independent execution.
+- Revisit only for material defects or separately approved future scope. Real merchant and production validation remain pending.
