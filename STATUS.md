@@ -110,3 +110,7 @@ PR #5 merged at 344922f after static review and inspection of the refreshed plan
 - The 56-week synthetic replacement was technically eligible with cautions but had 86 divergences, max R-hat 1.1591 and min bulk ESS 17.2 in the integrated run; Budget Planning correctly blocked comparison. These diagnostics are run-specific, not evidence that 56 weeks necessarily causes poor sampling.
 - Scope frozen. Merchant usability, real-data predictive performance, causal lift and realized profit remain unverified. No production experimentation, automated deployment or cross-model agent has been implemented.
 - Next: owner fast-forward local main, restart demo on port 8512, confirm the merged version locally, then resume CEO interview preparation. Historical v1.0 records above remain intact.
+
+
+## MVP v1.2 scope approval · 2026-12-06
+Owner approved UI/UX refinement with functional parity following page-by-page design review. See [approved specification, backlog, acceptance criteria and handoff](docs/mvp-v1.2-fine-tuning.md). Eleven items approved; dynamic channels deferred and weekly chart split closed. Merchant fitting chart removal supersedes color-only proposal. No application changes or tests executed in this documentation task. Accepted running baseline remains v1.1; merchant validation remains pending. Next: Codex sync latest main and implement WP-01 only, with applicable formatting, then open a PR for Product Lead review. Interview preparation paused.

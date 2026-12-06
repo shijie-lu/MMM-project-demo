@@ -96,3 +96,11 @@ Append material decisions only; reference earlier IDs when superseding. Do not s
 - Decision: evaluate normalized adstock then logistic saturation with fitted scales and posterior parameters. Replay the complete history against the library in original USD once per planning session fit. Reuse the verified evaluator for edits, with identical prehistory and draw IDs on both sides. This adds verification work on first entry and makes subsequent comparisons deterministic.
 - Evidence: the real synthetic replay and paired comparison are recorded in STATUS.md. Poor diagnostics or a failed replay block comparison.
 - Revisit when the fitted model changes its transformation, lag convention, units, or when larger histories make full verification expensive.
+
+
+## D013 — UI refinement with functional parity
+- Date / status / responsible role: 2026-12-06 · Owner approved; ChatGPT specification, implementation pending.
+- Alternatives: retain v1.1 unchanged, extend model/features, or refine merchant presentation only.
+- Decision: approve eleven bounded UI items, remove merchant-facing historical fitting chart while preserving engineering evidence, retain three-state admission and separate sampling gates, use display-only heuristic readiness scores and existing posterior summaries, keep numeric budget input to avoid dual-state risk. See [v1.2 scope](docs/mvp-v1.2-fine-tuning.md). No model, dependency, validator or scenario logic changes.
+- Evidence: Owner feedback and design review, not real merchant testing. No new implementation evidence yet.
+- Revisit after integrated technical and Owner product acceptance, or if any proposed UI change requires core changes.
