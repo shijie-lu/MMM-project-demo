@@ -32,7 +32,7 @@ Download the template inside the app or use the [seven synthetic fixtures](tests
 
 ## Scope and limits
 
-Real Bayesian fitting with normalized geometric adstock and logistic saturation. Reported channel contributions and central 90% credible intervals use posterior draws. Four-week equal-budget comparison uses the last four observed weeks as default (full-history split fallback), exact cents, baseline reset and ±$100/±5 percentage-point steps. The share field shows one decimal; budget input preserves cents with a grouped readout. Poor/missing sampling diagnostics block comparisons; out-of-range spend flags override action advice. No causal guarantee, total-sales forecast, profit optimizer, live integrations or automatic ad spend execution.
+Real Bayesian fitting with normalized geometric adstock and logistic saturation. See [pinned priors, sampler and synthetic generator](docs/technical-reference.md#standalone-technical-spike). Reported channel contributions and central 90% credible intervals use posterior draws. Four-week equal-budget comparison uses the last four observed weeks as default (full-history split fallback), exact cents, baseline reset and ±$100/±5 percentage-point steps. The share field shows one decimal; budget input preserves cents with a grouped readout. Poor/missing sampling diagnostics block comparisons; out-of-range spend flags override action advice. No causal guarantee, total-sales forecast, profit optimizer, live integrations or automatic ad spend execution.
 
 ## Verify
 
