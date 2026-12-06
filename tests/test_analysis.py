@@ -38,6 +38,18 @@ class AnalysisTests(unittest.TestCase):
         np.testing.assert_allclose(r.weekly.lower, self.mu.quantile(0.05, ("chain", "draw")))
         np.testing.assert_allclose(r.weekly.observed, [100, 200])
 
+    def test_paid_iroas_uses_combined_draws_and_total_observed_spend(self):
+        factor = xr.DataArray([3.0, 0.5], dims="draw")
+        media = self.parts.channels * xr.where(self.parts.channel == CHANNELS[0], factor, 1)
+        parts = self.parts.assign(channels=media)
+        mu = self.mu - self.parts.channels.sum("channel") + media.sum("channel")
+        report = summarize(self.data.assign(social_spend=[30, 40]), mu, parts, {})
+        np.testing.assert_allclose(report.paid_iroas, [37.5 / 90, 35.25 / 90, 39.75 / 90])
+        self.assertNotAlmostEqual(report.paid_iroas[0], np.mean([row["average"][0] for row in report.channels]))
+        self.assertNotAlmostEqual(report.paid_iroas[1], sum(row["contribution"][1] for row in report.channels) / 90)
+        unavailable = summarize(self.data.assign(search_spend=0, social_spend=0), mu, parts, {})
+        self.assertIsNone(unavailable.paid_iroas)
+
     def test_zero_denominators(self):
         r = summarize(self.data.assign(search_spend=0), self.mu, self.parts, {})
         self.assertIsNone(r.channels[0]["average"])

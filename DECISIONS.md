@@ -104,3 +104,10 @@ Append material decisions only; reference earlier IDs when superseding. Do not s
 - Decision: approve eleven bounded UI items, remove merchant-facing historical fitting chart while preserving engineering evidence, retain three-state admission and separate sampling gates, use display-only heuristic readiness scores and existing posterior summaries, keep numeric budget input to avoid dual-state risk. See [v1.2 scope](docs/mvp-v1.2-fine-tuning.md). No model, dependency, validator or scenario logic changes.
 - Evidence: Owner feedback and design review, not real merchant testing. No new implementation evidence yet.
 - Revisit after integrated technical and Owner product acceptance, or if any proposed UI change requires core changes.
+
+## D014 — Use a signed breakdown when modeled revenue shares would mislead
+- Date / status / responsible role: 2026-12-06 · Implemented in WP-02, pending Product Lead review · Codex, following D013 and FT-009.
+- Problem / alternatives: a share bar can conceal a subtractive component. A table throughout would show amounts but make the positive mix harder to scan.
+- Decision / trade-off: show each component mean over the sum of modeled component means when all displayed estimates and interval endpoints are nonnegative and the total is finite and positive. Otherwise show signed amounts with intervals. A component whose central interval extends below zero triggers the table even when its mean is positive.
+- Evidence: a real synthetic upload produced a negative promotion contribution and showed the signed table. The built-in fit and the upload with no promotion control showed a single share bar. Targeted tests cover invalid and zero totals and intervals that cross zero. [WP-02 acceptance](docs/wp-02-acceptance.md)
+- Revisit if future model components interact, use a non-additive link, or require a different representation for signed estimates.

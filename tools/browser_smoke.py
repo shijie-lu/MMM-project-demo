@@ -19,9 +19,18 @@ with sync_playwright() as pw:
     page.goto(os.getenv("MMM_APP_URL", "http://127.0.0.1:8512"))
     def button(text):
         return page.get_by_role("button", name=text, exact=True)
-    def shot(name):
+    def shot(name, *, entire_report=False):
+        viewport = page.viewport_size
+        if entire_report:
+            main = page.get_by_role("main")
+            height = main.evaluate("(el) => el.scrollHeight")
+            page.set_viewport_size({"width": viewport["width"], "height": max(viewport["height"], height)})
+            main.evaluate("(el) => el.scrollTo(0, 0)")
+        page.mouse.move(0, 0)
         page.wait_for_timeout(650)
         page.screenshot(path=screens / (name+".png"), animations="disabled")
+        if entire_report:
+            page.set_viewport_size(viewport)
     expect(button("Load synthetic example")).to_be_visible()
     shot("01-choose-source")
     button("Load synthetic example").click()
@@ -34,20 +43,46 @@ with sync_playwright() as pw:
     expect(page.get_by_text("Social spend · $61,478.70 · 38.0%")).to_be_visible()
     shot("02-synthetic-overview")
     button("View Channel Analysis").click()
+    metrics = page.get_by_test_id("stMetricValue")
+    diagnostic_toggle = page.get_by_text("Technical diagnostics", exact=True)
+    diagnostic_panel = page.get_by_test_id("stExpander").filter(has=diagnostic_toggle)
+
     def fit(label):
+        expect(page.get_by_text("Not run", exact=True)).to_be_visible()
         expect(button("Run analysis")).to_be_visible()
         expect(page.get_by_text("Analysis completed in", exact=False)).to_have_count(0)
         button("Run analysis").click()
         completed = page.get_by_text("Analysis completed in", exact=False)
         expect(completed).to_be_visible(timeout=180000)
         expect(page.get_by_role("heading", name="Channel contribution")).to_be_visible()
-        print(label, completed.inner_text(), page.locator('[data-testid="stMetricValue"]').all_text_contents(), flush=True)
-        return completed.inner_text()
+        expect(page.get_by_text("Observed and fitted weekly revenue", exact=True)).to_have_count(0)
+        expect(page.get_by_role("heading", name="Modeled revenue breakdown")).to_be_visible()
+        expect(page.get_by_role("columnheader", name="Modeled iROAS (central 90% interval)")).to_be_visible()
+        expect(diagnostic_panel.locator("details")).not_to_have_attribute("open", "")
+        amounts = metrics.filter(visible=True).all_text_contents()
+        assert len(amounts) == 4 and amounts[3].endswith("x"), amounts
+        revenue, spend, paid = [float(value.replace("$", "").replace(",", "")) for value in amounts[:3]]
+        assert abs(float(amounts[3][:-1]) - paid / spend) <= 0.0051, amounts
+        diagnostic_toggle.click()
+        diagnostic_metrics = diagnostic_panel.get_by_test_id("stMetricValue")
+        expect(diagnostic_metrics).to_have_count(3)
+        quality = diagnostic_metrics.all_text_contents()
+        diagnostic_toggle.click()
+        print(label, completed.inner_text(), amounts, "diagnostics", quality, flush=True)
+        return completed.inner_text(), quality
 
-    sample_status = fit("Synthetic example")
-    shot("05-channel-analysis")
-    page.get_by_role("heading", name="Model quality").evaluate("(el) => el.scrollIntoView({block:'center'})")
-    shot("07-model-quality")
+    sample_status, _ = fit("Synthetic example")
+    expect(page.get_by_text("Passed sampling checks", exact=True)).to_be_visible()
+    expect(page.get_by_text("Ready for Modeling", exact=True)).to_be_visible()
+    expect(page.get_by_test_id("stVegaLiteChart")).to_have_count(1)
+    shot("05-channel-analysis", entire_report=True)
+    diagnostic_toggle.click()
+    details_toggle = page.get_by_text("Contribution intervals and paid-media share", exact=True)
+    details_toggle.click()
+    expect(page.get_by_role("columnheader", name="Paid-media share (central 90% interval)")).to_be_visible()
+    shot("07-model-quality", entire_report=True)
+    details_toggle.click()
+    diagnostic_toggle.click()
     button("Budget Planning").click()
     expect(page.get_by_text("Compare budget scenarios", exact=True)).to_be_visible()
     expect(page.get_by_text("Both allocations match.", exact=False)).to_be_visible()
@@ -142,13 +177,33 @@ with sync_playwright() as pw:
     page.locator('input[type=file]').set_input_files({"name":"synthetic-no-promo.csv","mimeType":"text/csv","buffer":out.getvalue().encode()})
     expect(page.get_by_text("Promotion control is missing",exact=False)).to_be_visible()
     button("Channel Analysis").click()
-    fit("60-week uploaded CSV without promo")
+    _, values = fit("60-week uploaded CSV without promo")
+    expect(page.get_by_text("Promotions", exact=True)).to_have_count(0)
     caution = page.get_by_text("Model quality needs review.", exact=False)
-    values = page.locator('[data-testid="stMetricValue"]').all_text_contents()
-    divergent, rhat, ess = [float(v.replace(",", "")) for v in values[-3:]]
+    divergent, rhat, ess = [float(v.replace(",", "")) for v in values]
     if divergent or rhat > 1.01 or ess < 400:
         expect(caution).to_be_visible()
-    shot("08-uploaded-analysis")
+    shot("08-uploaded-analysis", entire_report=True)
+    button("Data").click()
+
+    # Lower synthetic revenue in promo weeks so the signed-control display is exercised.
+    negative = io.StringIO()
+    rows = csv.DictReader(io.StringIO(b"\n".join(lines).decode()))
+    writer = csv.DictWriter(negative, fieldnames=rows.fieldnames)
+    writer.writeheader()
+    for row in rows:
+        row["revenue"] = round(float(row["revenue"]) - 1600 * float(row["promo"]), 2)
+        writer.writerow(row)
+    page.locator('input[type=file]').set_input_files({
+        "name": "synthetic-negative-promo.csv", "mimeType": "text/csv", "buffer": negative.getvalue().encode(),
+    })
+    button("Channel Analysis").click()
+    fit("78-week uploaded CSV with negative modeled promo contribution")
+    control = page.get_by_role("row").filter(has_text="Promotions").get_by_role("cell").last
+    expect(control).to_contain_text("−$")
+    assert control.locator(".katex").count() == 0
+    expect(page.get_by_test_id("stVegaLiteChart")).to_have_count(0)
+    shot("11-signed-breakdown", entire_report=True)
     button("Data").click()
     page.locator('input[type=file]').set_input_files({"name":"synthetic-invalid.csv","mimeType":"text/csv","buffer":subset.replace(b"search_spend",b"invalid_header")})
     expect(page.get_by_text("Add the required columns:",exact=False)).to_be_visible()
@@ -162,5 +217,5 @@ with sync_playwright() as pw:
     button("Change data source").click()
     button("Load synthetic example").click()
     expect(page.get_by_text("Ready for Modeling", exact=True)).to_be_visible()
-    print("PASS: landing, sample, three real fits and Budget Planning, retained sample, switch, valid upload, sort, warning, invalid replacement, sample recovery")
+    print("PASS: landing, sample, four real fits and Budget Planning, retained sample, switch, valid upload, sort, warning, invalid replacement, sample recovery")
     browser.close()
