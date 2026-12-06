@@ -1,6 +1,6 @@
 # MMM Project Demo — v1.2
 
-**Accepted and frozen · 2026-12-06.** An independent merchant-facing Marketing Mix Modeling interview prototype, not an official Attribuly product. Final application commit: [98f424c](https://github.com/shijie-lu/MMM-project-demo/commit/98f424cefe8ab972f1914314d959598e82dff860). v1.3 is deferred; no development is active.
+**Accepted and frozen · 2026-12-06.** An independent merchant-facing Marketing Mix Modeling project jointly developed by the Owner and ChatGPT, with Codex supporting implementation and testing. Final application commit: [98f424c](https://github.com/shijie-lu/MMM-project-demo/commit/98f424cefe8ab972f1914314d959598e82dff860). v1.3 is deferred; no development is active.
 
 ## Start locally
 
@@ -28,7 +28,7 @@ UTF-8 CSV (BOM accepted), up to 5 MB, one consecutive Monday per row, at least 5
 | search_spend, social_spend | Weekly USD, finite, nonnegative, varying per channel |
 | promo | Optional finite numeric control |
 
-Download the template inside the app or use the [seven synthetic fixtures](tests/fixtures/owner-csv/README.md). See [readiness](docs/data-readiness.md) for exact thresholds and score semantics.
+Download the template inside the app or use the [seven synthetic fixtures](tests/fixtures/owner-csv/README.md). See [readiness](docs/technical-reference.md#data-readiness) for exact thresholds and score semantics.
 
 ## Scope and limits
 
@@ -53,7 +53,11 @@ Final reported evidence: 49 passing regression tests, four Chrome workflows, sev
 
 ## Documentation
 
-- [Final delivery index](docs/final-delivery.md) and [demo guide](DEMO-GUIDE.md)
-- [Product requirements](PRD.md), [design](DESIGN.md), [technical reference](docs/technical-reference.md)
-- [Current status](STATUS.md), [decision log](DECISIONS.md), [agent working agreement](AGENTS.md)
-- [Research](RESEARCH.md), [product strategy](PRODUCT-STRATEGY.md), [inactive v1.3 handoff](docs/mvp-v1.3-planning.md)
+- [STATUS](STATUS.md): current baseline and next action.
+- [AGENTS](AGENTS.md): collaboration rules.
+- [PRD](PRD.md): product scope, design and research references.
+- [DECISIONS](DECISIONS.md): material product and engineering choices.
+- [Technical reference](docs/technical-reference.md): model, data rules and decision logic.
+- [Acceptance](docs/acceptance.md): test evidence and reproducible demo.
+- [Future planning](docs/mvp-v1.3-planning.md): inactive backlog and handoff.
+- [Fixtures](tests/fixtures/owner-csv/README.md): seven synthetic CSV cases.

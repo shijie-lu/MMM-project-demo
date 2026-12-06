@@ -1,11 +1,11 @@
 # Product & Engineering Decision Log
 
-**Current status:** v1.2 accepted and frozen (D019); v1.3 deferred (D020). Entries preserve their original decision-time status, not open tasks. D013–D018 were implemented and accepted; D018 supersedes only the share portion of D017. See [STATUS](STATUS.md) for current evidence and [pre-cleanup chronology](https://github.com/shijie-lu/MMM-project-demo/blob/16e5bc81add7eccab7a1d39e0df0313c71262664/STATUS.md) for historical evidence cited below.
+**Current status:** v1.2 accepted and frozen (D019); v1.3 deferred (D020). Entries preserve their original decision-time status, not open tasks. D013–D018 were implemented and accepted; D018 supersedes only the share portion of D017. See [STATUS](STATUS.md) for current evidence and [historical measurements](https://github.com/shijie-lu/MMM-project-demo/blob/16e5bc81add7eccab7a1d39e0df0313c71262664/STATUS.md) for historical evidence cited below.
 
-Purpose: record why material decisions were made, alternatives, trade-offs, evidence and revisit triggers. This is an objective project record, not a private interview memo. Dates below indicate initial log entry (2026-12-05), not necessarily original decision date. Evidence from Codex's local runs is reported evidence unless independently reproduced.
+Purpose: record why material decisions were made, alternatives, trade-offs, evidence and revisit triggers. This is an objective record of the independent project. Dates below indicate initial log entry (2026-12-05), not necessarily original decision date. Evidence from Codex's local runs is reported evidence unless independently reproduced.
 
 ## D001 — Reuse PyMC-Marketing
-- Origin: CEO's requested PyMC direction, as reported by Owner; ChatGPT proposed PyMC-Marketing.
+- Origin: PyMC-based modeling direction selected for the project; ChatGPT proposed PyMC-Marketing.
 - Problem / alternatives: implement MMM ourselves, use another framework such as Meridian, or reuse PyMC-Marketing.
 - Decision / trade-off: reuse PyMC-Marketing to focus on product workflow and established model components; accept library/version constraints and the need to understand statistical assumptions.
 - Evidence: M1 real four-chain fit on synthetic data, pinned environment; [PR #1](https://github.com/shijie-lu/MMM-project-demo/pull/1), README, STATUS.
@@ -30,14 +30,14 @@ Purpose: record why material decisions were made, alternatives, trade-offs, evid
 - Origin: ChatGPT MVP design; Codex implementation.
 - Alternatives: live integrations, real merchant-only data, synthetic-only demo.
 - Decision / trade-off: seeded synthetic dataset plus validated CSV input; known generating process and reproducibility, but limited realism and no production connector validation.
-- Evidence: M1 generator tests; M2 12 tests and reported browser flows. See PRD, MILESTONE-2, STATUS.
+- Evidence: M1 generator tests; M2 12 tests and reported browser flows. See PRD, STATUS and acceptance.
 - Revisit with consented representative merchant data; validate schema and onboarding needs.
 
 ## D005 — Fit existing Attribuly product style
 - Origin: Owner explicitly requested stronger visual alignment; Codex researched public references.
 - Alternatives: generic Streamlit dashboard, standalone branding, approximate existing product shell.
 - Decision / trade-off: approximate public Attribuly application patterns, consistent green theme, sidebar and reporting hierarchy; no access to internal tokens or exact navigation.
-- Evidence: DESIGN.md and M2 screenshots; ChatGPT inspected two screenshots during review.
+- Evidence: PRD design section and M2 screenshots; ChatGPT inspected two screenshots during review.
 - Revisit with actual product access and official design system.
 
 ## D006 — Expose model uncertainty and quality
@@ -51,7 +51,7 @@ Purpose: record why material decisions were made, alternatives, trade-offs, evid
 - Origin: ChatGPT proposed MVP scope in response to uncertainty concerns.
 - Alternatives: automated budget optimization, fixed-budget scenario comparison, historical report only.
 - Decision / trade-off: compare two allocations with equal total budget over four weeks, paired posterior differences and explicit assumptions; no optimizer or automatic spend execution in v0.
-- Evidence: PRD and MILESTONE-4 specification only; M4 implementation and validation pending.
+- Evidence: Original scope specification only; M4 implementation and validation pending.
 - Revisit after reliable scenario calculations, user comprehension and experiment-calibrated evidence.
 
 ## D008 — GitHub as shared project state
@@ -90,7 +90,7 @@ Purpose: record why material decisions were made, alternatives, trade-offs, evid
 - Evidence (link to PR, test, document; label unverified reports):
 - Revisit trigger:
 
-Append material decisions only; reference earlier IDs when superseding. Do not silently rewrite history. No routine bug-fix diary, personal interview scripts, credentials or private merchant data.
+Append material decisions only; reference earlier IDs when superseding. Do not silently rewrite history. No routine bug-fix diary, unrelated personal material, credentials or private merchant data.
 
 ## D012 — Verify the four-week response against each active fit
 - Date / status / responsible role: 2026-12-05 · Implemented on the Milestone 4 branch · Codex.
@@ -103,7 +103,7 @@ Append material decisions only; reference earlier IDs when superseding. Do not s
 ## D013 — UI refinement with functional parity
 - Date / status / responsible role: 2026-12-06 · Owner approved; ChatGPT specification, implementation pending.
 - Alternatives: retain v1.1 unchanged, extend model/features, or refine merchant presentation only.
-- Decision: approve eleven bounded UI items, remove merchant-facing historical fitting chart while preserving engineering evidence, retain three-state admission and separate sampling gates, use display-only heuristic readiness scores and existing posterior summaries, keep numeric budget input to avoid dual-state risk. See [v1.2 scope](docs/mvp-v1.2-fine-tuning.md). No model, dependency, validator or scenario logic changes.
+- Decision: approve eleven bounded UI items, remove merchant-facing historical fitting chart while preserving engineering evidence, retain three-state admission and separate sampling gates, use display-only heuristic readiness scores and existing posterior summaries, keep numeric budget input to avoid dual-state risk. See [v1.2 scope](docs/acceptance.md#delivered-refinement-scope). No model, dependency, validator or scenario logic changes.
 - Evidence: Owner feedback and design review, not real merchant testing. No new implementation evidence yet.
 - Revisit after integrated technical and Owner product acceptance, or if any proposed UI change requires core changes.
 
@@ -111,21 +111,21 @@ Append material decisions only; reference earlier IDs when superseding. Do not s
 - Date / status / responsible role: 2026-12-06 · Implemented in WP-02, pending Product Lead review · Codex, following D013 and FT-009.
 - Problem / alternatives: a share bar can conceal a subtractive component. A table throughout would show amounts but make the positive mix harder to scan.
 - Decision / trade-off: show each component mean over the sum of modeled component means when all displayed estimates and interval endpoints are nonnegative and the total is finite and positive. Otherwise show signed amounts with intervals. A component whose central interval extends below zero triggers the table even when its mean is positive.
-- Evidence: a real synthetic upload produced a negative promotion contribution and showed the signed table. The built-in fit and the upload with no promotion control showed a single share bar. Targeted tests cover invalid and zero totals and intervals that cross zero. [WP-02 acceptance](docs/wp-02-acceptance.md)
+- Evidence: a real synthetic upload produced a negative promotion contribution and showed the signed table. The built-in fit and the upload with no promotion control showed a single share bar. Targeted tests cover invalid and zero totals and intervals that cross zero. [WP-02 acceptance](docs/acceptance.md#historical-evidence-index)
 - Revisit if future model components interact, use a non-additive link, or require a different representation for signed estimates.
 
 ## D015 — Keep monetary display precision separate from the planning decision
 - Date / status / responsible role: 2026-12-06 · Implemented in WP-03, pending Product Lead review · Codex, following D013 and FT-011–013.
 - Problem / alternatives: cent-formatted intervals can look as if they touch zero even when the raw interval excludes it. Formatting every result at greater precision would reduce readability.
 - Decision / trade-off: use cent-formatted monetary results and plot the raw mean, endpoints and zero in a shared domain. For a truly all-zero result, the chart uses a fixed axis around zero. If an endpoint rounds to zero and the interval excludes zero, explain that decision direction uses unrounded endpoints.
-- Evidence: targeted tests cover both sides of the boundary and the all-zero case. A one-cent comparison is part of the Chrome acceptance workflow. [WP-03 acceptance](docs/wp-03-acceptance.md)
+- Evidence: targeted tests cover both sides of the boundary and the all-zero case. A one-cent comparison is part of the Chrome acceptance workflow. [WP-03 acceptance](docs/acceptance.md#historical-evidence-index)
 - Revisit if display currency precision or the uncertainty interval changes.
 
 
 ## D016 — Bounded Owner acceptance UI polish
 - Date / status / responsible role: 2026-12-06 · Owner authorized; ChatGPT scope; implementation pending.
 - Problem / alternatives: freeze integrated v1.2 as-is, broaden modeling capability, or address observed merchant-facing UX friction with limited presentation changes.
-- Decision: eight P1 refinements and conditional loading improvement per [Owner polish specification](docs/mvp-v1.2-owner-polish.md). Semantic grouping, concise status/error/action/assumption explanations, signed table readability, interval labels and symmetric input steps. Refines D013/D015 presentation requirements only: prefer one-decimal share resting display but exact input/reset precision takes precedence; escalate unsupported controls. No model, validator, diagnostic gate, decision classifier, dependency or arithmetic changes.
+- Decision: eight P1 refinements and conditional loading improvement per [Owner polish specification](docs/acceptance.md#delivered-refinement-scope). Semantic grouping, concise status/error/action/assumption explanations, signed table readability, interval labels and symmetric input steps. Refines D013/D015 presentation requirements only: prefer one-decimal share resting display but exact input/reset precision takes precedence; escalate unsupported controls. No model, validator, diagnostic gate, decision classifier, dependency or arithmetic changes.
 - Evidence: Owner synthetic walkthrough and screenshots, not independent real merchant validation. Integrated engineering acceptance remains historical evidence; rerun after polish.
 - Revisit on final Product Lead and Owner acceptance or if requested display/input behavior requires broader changes.
 
@@ -133,7 +133,7 @@ Append material decisions only; reference earlier IDs when superseding. Do not s
 - Date / status / responsible role: 2026-12-06 · Implemented for Product Lead review · Codex, applying the precision priority in D016.
 - Evidence: the pinned Streamlit number input rejected grouped formatting. Native Chrome stepped from rounded display text when a one-decimal share format was applied. A no-op blur preserved the precise value in the probe.
 - Decision / trade-off: retain native precision-safe fields and show grouped USD and one-decimal shares beside them. Standard Streamlit buttons update only the committed widget keys using decimal steps and clamp at bounds. This meets the step requirement while the editable fields retain their precision-friendly format.
-- Revisit if a later supported native widget offers independent resting and editing formats with precision-safe stepping, or the Owner authorizes a broader control design. [Owner polish evidence](docs/mvp-v1.2-owner-polish-acceptance.md)
+- Revisit if a later supported native widget offers independent resting and editing formats with precision-safe stepping, or the Owner authorizes a broader control design. [Owner polish evidence](docs/acceptance.md)
 
 ## D018 — Format proposed search share without rounding the baseline
 
