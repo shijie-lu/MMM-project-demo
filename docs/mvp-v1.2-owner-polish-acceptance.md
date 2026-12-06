@@ -28,7 +28,7 @@ Readiness, planning-only smoke, Decision Insights, and full smoke all passed in 
 
 ### Equivalent synthetic CSV 01–07
 
-The Owner’s seven individual files were unavailable in the checkout. The table records equivalents built from the existing seed-812 generator. Where the Owner’s description did not specify fixture contents, the equivalent exercises a representative path rather than asserting the same original result.
+The Owner’s seven individual files were unavailable at the initial implementation base. The table records equivalents built from the existing seed-812 generator. Where the Owner’s description did not specify fixture contents, the equivalent exercises a representative path rather than asserting the same original result.
 
 | CSV | Fixture | Observed result |
 | --- | --- | --- |
@@ -43,6 +43,20 @@ The Owner’s seven individual files were unavailable in the checkout. The table
 The readiness suite also verified blockers before cautions, duplicate cautions in one dimension, sample download, preview, replacement and reset.
 
 In a separate temporary Chrome harness, the first sampler call raised a test error and the retry used a real fit. The UI sanitized the error and exposed Retry. The harness omitted max R-hat from the completed report to verify the missing-diagnostic message and blocked downstream comparison. That omission was injected for testing and did not occur on the ordinary sample. The real retry also showed the native fitting text and elapsed time.
+
+### Original Owner CSV 01–07
+
+Main advanced to `5c0c0f4a7f13d959d4dd52b508cf2a656e4db38a` with the original synthetic files during this work. The branch incorporates the archive, and a separate sequential Chrome run exercised all seven unchanged files. All 49 tests and `pip check` passed again after incorporating the archive.
+
+| Original CSV | Observed result |
+| --- | --- |
+| 01 · Ready, 78 weeks | Fit completed in 6.75 s. 0 divergences, max R-hat 1.0050, min bulk ESS 1,046.81. Planning available. |
+| 02 · Cautions, 60 weeks | Fit completed in 41.99 s. 101 divergences, max R-hat 1.0089, min bulk ESS 511.54. [Planning blocked by divergences](screenshots/mvp-v1.2-owner-polish/20-original-02-divergences.png). |
+| 03 · No promo, 56 weeks | Fit completed in 8.36 s. 0 divergences, max R-hat 1.0163, min bulk ESS 488.76. [Planning blocked by R-hat](screenshots/mvp-v1.2-owner-polish/21-original-03-rhat.png). |
+| 04 · Negative promotion effect | Fit completed in 7.07 s. 0 divergences, max R-hat 1.0028, min bulk ESS 874.75. The signed table displayed a bold negative promotion mean and planning was available. |
+| 05 · Short history | [40 distinct dated weeks](screenshots/mvp-v1.2-owner-polish/22-original-05-short-history.png). Modeling blocked. |
+| 06 · Missing column | Missing `social_spend`. Modeling blocked. |
+| 07 · Duplicate week | [Duplicate weekly record](screenshots/mvp-v1.2-owner-polish/23-original-07-duplicate.png). Modeling blocked. |
 
 ## Desktop screenshots
 
@@ -69,6 +83,7 @@ MMM_READINESS_SCREENSHOTS=.spike-cache/owner-polish/readiness .spike-cache/brows
 MMM_SMOKE_SCREENSHOTS=.spike-cache/owner-polish/planning .spike-cache/browser/bin/python tools/browser_smoke.py --planning
 MMM_DECISION_SCREENSHOTS=.spike-cache/owner-polish/decision .spike-cache/browser/bin/python tools/browser_decision_insights.py
 MMM_SMOKE_SCREENSHOTS=.spike-cache/owner-polish/full .spike-cache/browser/bin/python tools/browser_smoke.py
+.spike-cache/browser/bin/python tools/browser_owner_csv.py
 ```
 
 ## Limitations and handoff
