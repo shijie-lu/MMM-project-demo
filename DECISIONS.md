@@ -8,14 +8,14 @@ Purpose: record why material decisions were made, alternatives, trade-offs, evid
 - Origin: CEO's requested PyMC direction, as reported by Owner; ChatGPT proposed PyMC-Marketing.
 - Problem / alternatives: implement MMM ourselves, use another framework such as Meridian, or reuse PyMC-Marketing.
 - Decision / trade-off: reuse PyMC-Marketing to focus on product workflow and established model components; accept library/version constraints and the need to understand statistical assumptions.
-- Evidence: M1 real four-chain fit on synthetic data, pinned environment; [PR #1](../../pull/1), README, STATUS.
+- Evidence: M1 real four-chain fit on synthetic data, pinned environment; [PR #1](https://github.com/shijie-lu/MMM-project-demo/pull/1), README, STATUS.
 - Revisit if supported APIs, performance, calibration or production constraints become inadequate.
 
 ## D002 — Streamlit for prototype
 - Origin: ChatGPT proposal within Owner's Python/Codex workflow.
 - Alternatives: custom frontend/API or Streamlit.
 - Decision / trade-off: use Streamlit for a fast local end-to-end Python demo; accept UI flexibility and production architecture limitations.
-- Evidence: M2 local app and reported Chrome smoke tests; [PR #2](../../pull/2).
+- Evidence: M2 local app and reported Chrome smoke tests; [PR #2](https://github.com/shijie-lu/MMM-project-demo/pull/2).
 - Revisit after merchant pilot or when existing product integration requires a different architecture.
 
 ## D003 — Validate technical feasibility before UI
