@@ -29,6 +29,8 @@ Owner requested adding editable settings to the v1.3 candidate scope on 2026-12-
 
 Owner requested deferring UI optimization of the existing Marginal iROAS and saturation block and Adstock block to v1.3 on 2026-12-06. Review information hierarchy, channel comparison and selection, chart readability, reference-spend and uncertainty presentation, and plain-language interpretation of lag weights. These are discovery questions, not approved layout changes. Preserve the verified posterior calculations, units, risk warnings, historical support semantics and exposure-versus-revenue distinction unless a separate model change is approved. Exact design, priority and acceptance criteria to be agreed at v1.3 planning. No implementation authorized; do not add this work to v1.2.9 Owner acceptance polish.
 
+Owner also endorsed interactive reference-spend exploration: select a hypothetical four-week channel spend directly on the saturation curve (with an accessible numeric/slider alternative), dynamically update the local marginal iROAS estimate and central 90% credible interval using the same verified posterior evaluator and forward $1 increment. Default/reset to the last four observed weeks' actual channel spend; distinguish historical reference from selected scenario. Keep the other channel at its reference and preserve prehistory, horizon, and support warnings. Do not silently change Budget Planning allocations or refit. Unsupported reference or increment must not yield actionable marginal guidance. Exact interaction and acceptance criteria remain for v1.3 planning; no implementation authorized.
+
 ## Technical entry points (existing, not new interfaces)
 
 | Area | Reuse / inspect |
