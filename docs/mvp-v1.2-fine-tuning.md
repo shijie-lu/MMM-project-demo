@@ -1,5 +1,8 @@
 # MVP v1.2 — UI/UX refinement with functional parity
 
+**Status:** Completed historical specification. All 11 approved items were implemented and accepted; later Owner polish and share fix supersede presentation details where noted. Do not execute this old plan. [Current status](../STATUS.md) · [Original record](https://github.com/shijie-lu/MMM-project-demo/blob/16e5bc81add7eccab7a1d39e0df0313c71262664/docs/mvp-v1.2-fine-tuning.md).
+
+
 Owner approved scope after page-by-page product design review. Baseline: accepted v1.1 at e84bb595d79456178fb13d88f7930c3fba9ee108. This is an implementation specification, not evidence of implementation or real merchant validation. Supersedes prior scope-freeze only for the following changes; prior strategic hypotheses remain deferred.
 
 ## Backlog and acceptance criteria
@@ -32,5 +35,6 @@ WP-01 FT-001/004; WP-02 FT-005/006/007/008/009; WP-03 FT-010/011/012. FT-013 cro
 - Update STATUS, README/demo instructions and relevant docs to reflect actual implementation; preserve historical v1.1 records. Record actual commands/results, blockers, screenshots and next action; no claims of independent verification if not performed.
 - Product Lead reviews each PR; final integrated technical and Owner product acceptance before calling v1.2 accepted. No real merchant, causal or business validation claim.
 
-## Session handoff
-Owner: product decisions and final acceptance. ChatGPT: Product Lead, specifications, review, scope/risk control. Codex: Engineering Executor. Latest main is shared source of truth. Interview preparation paused. WP-01 passed Product Lead review and merged in PR #10. WP-02 passed Product Lead review and merged in PR #11. WP-03 passed Product Lead review and merged in PR #12. [Final integration engineering verification](mvp-v1.2-acceptance.md) is ready for Product Lead review. Owner product acceptance remains pending. Strategic follow-on work requires separate authorization.
+## Completion
+
+WP-01/02/03 and integration merged in PRs #10–13. Owner polish followed in PR #16 and share-only fix in PR #17. See [final delivery](final-delivery.md) and [STATUS](../STATUS.md); v1.3 is inactive.
