@@ -99,3 +99,7 @@ Read PRD.md, STATUS.md, DECISIONS.md, RESEARCH.md, DEMO-GUIDE.md and this memo f
 ## 9. Accepted v1.1 demonstration update · 2026-12-05
 
 The candidate authorized two narrowly scoped extensions to the previously accepted v1.0: #3 Data Readiness Assessment (PR #6) and #2 Decision Explainability with verification guidance only (PR #7). Both are merged and the demo is frozen again. See [integration acceptance](docs/mvp-v1.1-acceptance.md) and STATUS.md. Codex reported 32 passing tests and integrated Chrome verification on synthetic data. The broader strategic opportunities, actual experimentation and commercial validation remain hypotheses. No AI agent, automatic deployment or cross-merchant model has been implemented.
+
+
+## v1.2 final freeze handoff · 2026-12-06
+Owner accepted the v1.2 demo after final polish and one-decimal share verification. Accepted application baseline: `98f424cefe8ab972f1914314d959598e82dff860`. See STATUS.md for current acceptance record. This supersedes the pending re-acceptance language in section 8. No additional development is authorized. Pending PR #9 records future v1.3 saturation/adstock visualization planning; reconcile against current main before merge. Interview preparation may resume at Owner direction.
