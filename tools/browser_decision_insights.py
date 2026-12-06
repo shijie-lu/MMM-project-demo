@@ -29,9 +29,15 @@ def run_workflow(page, screens):
         expect(page.get_by_text(fragment, exact=False)).to_be_visible()
 
     def capture(name):
-        heading("Decision Insights").evaluate("(el) => el.scrollIntoView({block: 'start'})")
-        page.wait_for_timeout(350)  # Let the Streamlit expander finish opening.
+        viewport = page.viewport_size
+        main = page.get_by_role("main")
+        height = main.evaluate("(el) => el.scrollHeight")
+        page.set_viewport_size({"width": viewport["width"], "height": max(height, viewport["height"])})
+        page.mouse.move(0, 0)
+        main.evaluate("(el) => el.scrollTo(0, 0)")
+        page.wait_for_timeout(350)
         page.screenshot(path=screens / f"{name}.png", animations="disabled")
+        page.set_viewport_size(viewport)
 
     def fit(label):
         button("Run analysis").click()
@@ -53,31 +59,40 @@ def run_workflow(page, screens):
         spinbutton.fill(str(value))
         spinbutton.press("Enter")
 
+    result = page.locator(".st-key-scenario_result")
+
     def scenario(share, summary):
         edit("Proposed search share (%)", share)
         expect_text(summary)
-        change = page.get_by_text("Combined modeled change", exact=False).inner_text()
-        paired = page.get_by_role("row").filter(has_text="Combined").get_by_role("cell").last.inner_text()
-        assert paired in change, (paired, change)
-        print(f"{share}% search: {summary}. {change}", flush=True)
+        details = page.get_by_text("Channel results", exact=True)
+        details.click()
+        paired = page.get_by_role("row").filter(has_text="Combined").get_by_role("cell").last
+        mean = result.get_by_test_id("stMetricValue").inner_text()
+        interval = result.get_by_text("Central 90% interval", exact=False).inner_text()
+        bounds = interval.split(" · ")[-1].replace(" to ", " – ")
+        expect(paired).to_have_text(f"{mean} ({bounds})")
+        relative = result.get_by_text("Relative to Baseline", exact=False).inner_text().split(" · ")[-1]
+        print(f"{share}% search: {summary}. Combined modeled change {paired.inner_text()} · {relative} of baseline modeled media revenue.", flush=True)
+        details.click()
 
     button("Load synthetic example").click()
     button("View Channel Analysis").click()
     status, _ = fit("Built-in 78-week synthetic example")
     button("Budget Planning").click()
     expect_text("No allocation change")
+    capture("identical-allocation")
     scenario(100, "Inconclusive")
     expect_text("Proposed plan: Social weekly spend is outside")
     expect_text("Keep spend decisions on hold.")
     capture("inconclusive")
-    scenario(0, "Plan A favored by model")
+    scenario(0, "Baseline favored by model")
     expect_text("Keep spend decisions on hold.")
-    capture("plan-a-favored")
-    scenario(80, "Plan B favored by model")
+    capture("baseline-favored")
+    scenario(80, "Proposed favored by model")
     expect_text("candidate for a bounded evaluation")
     page.get_by_text("Verification Guidance", exact=True).click()
     expect_text("minimum meaningful effect")
-    capture("plan-b-favored")
+    capture("proposed-favored")
     edit("Four-week budget (USD)", 100000)
     expect_text("Baseline plan: Search weekly spend is outside")
     expect_text("Proposed plan: Social weekly spend is outside")
@@ -109,7 +124,7 @@ def run_workflow(page, screens):
     expect_text("Promotion control is missing")
     button("Budget Planning").click()
     expect_text("Assessment unavailable")
-    expect(page.get_by_text("Combined modeled change", exact=False)).to_have_count(0)
+    expect(result).to_have_count(0)
     button("Open Channel Analysis").click()
     _, (divergences, rhat, ess) = fit("Replacement synthetic CSV")
     if divergences != 0 or rhat > 1.01 or ess < 400:
@@ -122,7 +137,7 @@ def run_workflow(page, screens):
     if divergences != 0 or rhat > 1.01 or ess < 400:
         expect_text("Model caution")
         expect_text("resolve the diagnostic issues")
-        expect(page.get_by_text("Combined modeled change", exact=False)).to_have_count(0)
+        expect(result).to_have_count(0)
         capture("model-caution")
     else:
         expect_text("No allocation change")
@@ -134,7 +149,7 @@ def run_workflow(page, screens):
     expect_text("Add the required columns:")
     button("Budget Planning").click()
     expect_text("Assessment unavailable")
-    expect(page.get_by_text("Combined modeled change", exact=False)).to_have_count(0)
+    expect(result).to_have_count(0)
     print("PASS: paired outputs, risk, reset, retained fit and valid/invalid replacement", flush=True)
 
 

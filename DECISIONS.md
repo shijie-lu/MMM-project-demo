@@ -111,3 +111,10 @@ Append material decisions only; reference earlier IDs when superseding. Do not s
 - Decision / trade-off: show each component mean over the sum of modeled component means when all displayed estimates and interval endpoints are nonnegative and the total is finite and positive. Otherwise show signed amounts with intervals. A component whose central interval extends below zero triggers the table even when its mean is positive.
 - Evidence: a real synthetic upload produced a negative promotion contribution and showed the signed table. The built-in fit and the upload with no promotion control showed a single share bar. Targeted tests cover invalid and zero totals and intervals that cross zero. [WP-02 acceptance](docs/wp-02-acceptance.md)
 - Revisit if future model components interact, use a non-additive link, or require a different representation for signed estimates.
+
+## D015 — Keep monetary display precision separate from the planning decision
+- Date / status / responsible role: 2026-12-06 · Implemented in WP-03, pending Product Lead review · Codex, following D013 and FT-011–013.
+- Problem / alternatives: cent-formatted intervals can look as if they touch zero even when the raw interval excludes it. Formatting every result at greater precision would reduce readability.
+- Decision / trade-off: use cent-formatted monetary results and plot the raw mean, endpoints and zero in a shared domain. For a truly all-zero result, the chart uses a fixed axis around zero. If an endpoint rounds to zero and the interval excludes zero, explain that decision direction uses unrounded endpoints.
+- Evidence: targeted tests cover both sides of the boundary and the all-zero case. A one-cent comparison is part of the Chrome acceptance workflow. [WP-03 acceptance](docs/wp-03-acceptance.md)
+- Revisit if display currency precision or the uncertainty interval changes.

@@ -24,3 +24,7 @@ The report puts the source, date range, data readiness and sampling outcome abov
 The public material shows attribution reports from a particular release. The private application, official theme tokens and exact MMM navigation placement were unavailable for comparison. Typography, colors, spacing and the three-page arrangement are prototype choices. The shell identifies the independent prototype and uses original controls and charts. It omits account actions, integrations and report selectors outside the demo scope.
 
 [Desktop screenshots of the implemented flows](docs/screenshots/)
+
+## Budget Planning
+
+The numeric four-week budget and proposed search share sit above the Baseline and Proposed allocations. The bars use the same channel colors as the Data page and display actual cent-rounded shares. Range warnings sit above the modeled paid-media revenue change. A single chart shows the paired mean and central 90% interval against zero. Decision Insights gives the conclusion, its basis and the next step. Channel results, verification guidance and scenario assumptions remain available in expanders.
