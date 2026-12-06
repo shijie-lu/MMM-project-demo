@@ -1,25 +1,46 @@
-# Archived future research — NOT ACTIVE
+# v1.3 — deferred handoff (NOT ACTIVE)
 
-Owner decision 2026-12-06: do not open v1.3. v1.2 is the final interview deliverable. The historical proposal below is retained for reference only; all priorities and implementation gates are inactive until explicitly reauthorized. No development is approved.
+Owner decision D020, 2026-12-06: stop development at accepted v1.2. This document is prepared for possible future use, not a release commitment. **No implementation, PR, or experiment is authorized until Owner explicitly reopens scope.**
 
----
+## Starting point
 
-# MVP v1.3 — planned scope (Owner agreed, implementation gated)
+- Application baseline [98f424c](https://github.com/shijie-lu/MMM-project-demo/commit/98f424cefe8ab972f1914314d959598e82dff860); start from latest committed main, confirm application parity.
+- Read [AGENTS](../AGENTS.md), [STATUS](../STATUS.md), [PRD](../PRD.md), [technical reference](technical-reference.md), [decision log](../DECISIONS.md), [strategy](../PRODUCT-STRATEGY.md) and [final evidence](mvp-v1.2-owner-polish-acceptance.md).
+- v1.2 already estimates geometric adstock and logistic saturation. No need to add these mechanisms or merchant inputs merely to visualize them.
+- Last reported baseline: 49 tests, four sequential Chrome workflows; seven original [fixtures](../tests/fixtures/owner-csv/README.md). Re-run baseline on future kickoff; do not assume old results prove new work.
 
-Date: 2026-12-06. This planning record follows the public Attribuly MMM positioning comparison (https://attribuly.com/zh-CN/features/mmm/). Public claims are not verified internal implementation. Start v1.3 planning only after v1.2 integrated technical and Owner acceptance; read latest main and revalidate feasibility. No authorization to change v1.2.
+## Candidate backlog (historical priorities; all inactive)
 
-| ID | Priority | Planned scope |
+| ID | Priority | Question / candidate |
 | --- | --- | --- |
-| V13-001 | P1 | Merchant-facing saturation/response curve by channel: show diminishing marginal returns and explain budget trade-offs using actual fitted posterior parameters. |
-| V13-002 | P2 | Merchant-facing adstock/carryover visualization: explain how effects persist across weeks, using the existing fitted decay and normalized four-lag weights, with uncertainty. |
-| V13-003 | P3 | Evaluate advanced model configuration for expert users only; default automatic estimation remains. No parameter editing implementation until separate Owner approval of design, semantics and risk. |
-| V13-004 | Separate assessment | Automatic budget optimization: evaluate objective, constraints, reliability and incremental value independently; not authorized for implementation. |
+| V13-001 | P1 | Saturation response curve: where do additional spend dollars yield diminishing modeled returns? |
+| V13-002 | P2 | Adstock visualization: how does modeled exposure carry across weeks? |
+| V13-003 | P3 evaluation only | Expert model configuration; automatic estimation remains default. Separate approval for editing. |
+| V13-004 | Separate assessment | Automatic budget optimization: objective, constraints, risk and evidence before implementation. |
 
-## Design / acceptance gates for V13-001 and V13-002
+Public comparison: [Attribuly MMM](https://attribuly.com/zh-CN/features/mmm/); public claims do not verify internal implementation. Broader cross-model AI, monitoring, experimentation and profit hypotheses are in [strategy](../PRODUCT-STRATEGY.md), not this candidate release.
 
-- Intuitive, trust-calibrated, relevant, actionable, risk-aware; minimize cognitive burden. Prefer simple visuals and concise explanations; no raw parameters by default. Decide placement and detailed UX at v1.3 kickoff, not now.
-- Existing model already fits geometric adstock and logistic saturation. Reuse posterior samples, scaling and existing verified response implementation where suitable; no model refactor or new dependencies assumed. Do not imply a Hill curve or hard saturation threshold is implemented.
-- Define response curve's x-axis, USD units, period and carryover scenario explicitly. Distinguish effective ad exposure from raw spend; do not mislabel conditional revenue as observed or causal. Compute uncertainty across paired posterior samples; label extrapolation beyond supported historical inputs, and avoid unsupported precision or certainty. Do not imply individually in-range spend establishes joint support.
-- Show adstock as normalized exposure weights or clearly labeled relative lag weights, not actual revenue percentages. Respect current week plus previous three weeks and clarify truncation. Show uncertainty and distinguish carryover from causal evidence.
-- Respect active fit fingerprint, source invalidation, diagnostic gates and existing risk rules; no stale or fabricated values. Test against fitted contributions and existing scenario calculations with actual synthetic runs. No positive recommendations from weak evidence.
-- Reassess engineering effort and acceptance criteria before implementation; do not reopen v1.2. Advanced configuration and optimizer require independent scope approval.
+## Technical entry points (existing, not new interfaces)
+
+| Area | Reuse / inspect |
+| --- | --- |
+| model_fit.py | fit_model(), diagnostics(), fingerprint(), CHANNELS, LAGS, SAMPLER |
+| analysis_report.py | model_report(), summarize(), interval(), quality_caution(); original-scale and draw alignment |
+| planning.py | Response.week(), Response.total(), verified_response(), compare(); historical replay and paired draw IDs |
+| channel_view.py | Model Quality, contribution and assumption presentation; candidate placement to be decided |
+| budget_view.py / decision_insights.py | Existing budget state, risk gates and decision priority; preserve them |
+| app.py / readiness.py | Active source, fit invalidation, admission findings; no stale/private shared results |
+
+## Design and validation gates
+
+- First establish merchant question, placement, units, data support and uncertainty requirements. Keep UI intuitive, trust-calibrated, relevant, actionable and risk-aware. Avoid raw model parameters by default.
+- Response curve: define raw spend vs effective ad exposure, time period, carryover/history scenario and USD scale explicitly. Use real fitted posterior parameters, normalization/scales and verified response implementation; calculate uncertainty per draw. Mark extrapolation and joint-support limitations. Do not imply a Hill curve, a precise hard saturation threshold, observed revenue or causal return.
+- Adstock: show normalized exposure weights or labeled relative lag weights, not revenue percentages; four lags (current + previous three), uncertainty and truncation. Earlier spend is assumed zero in historical fit; future planning carries observed prehistory.
+- Respect sampling gates, active fit fingerprint, range policy, reset/invalidation, exact arithmetic and dependency pins. Do not manufacture values or strong action advice from weak evidence. No new dependencies or model refactor assumed; assess if required before approval.
+- On approval, record explicit design/AC and work packages, baseline SHA and risks. Implement on reviewable branch, preserve existing test behaviors, add targeted posterior/replay and edge-case tests, run real synthetic browser flows sequentially, document actual evidence and limitations, Product Lead then Owner acceptance. Do not merge own PR.
+
+## Open decisions before kickoff
+
+Placement, response-curve spend/horizon semantics, uncertainty and support display, diagnostic failure behavior, business utility and cognitive load, effort/risk, release scope. Advanced settings and optimizer require independent assessment; no production execution.
+
+[Original archived proposal](https://github.com/shijie-lu/MMM-project-demo/blob/16e5bc81add7eccab7a1d39e0df0313c71262664/docs/mvp-v1.3-planning.md) · [D020](../DECISIONS.md#d020--end-development-at-v12-and-defer-v13).
