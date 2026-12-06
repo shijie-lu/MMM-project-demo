@@ -12,7 +12,7 @@ This is an independent interview prototype, not an official Attribuly product. T
 4. Implementation and validation.
 5. Demo and delivery.
 
-See STATUS.md for the current handoff and AGENTS.md for collaboration rules.
+See [STATUS.md](STATUS.md) for the current handoff, [AGENTS.md](AGENTS.md) for collaboration rules, and the [v1.2 integration report](docs/mvp-v1.2-acceptance.md) for the final engineering checks and screenshots.
 
 ## Run the merchant interface
 
@@ -40,7 +40,7 @@ Use comma-separated UTF-8 (a BOM is accepted), exact column names and plain nume
 
 Readiness warnings cover 52–77 weeks of history, missing promotion data, spend with a population standard deviation below 5% of its mean, and absolute Pearson correlation of at least 0.85 between channels. These are prototype heuristics. Passing them cannot establish causal effects or separate channels with confounded spending patterns. For accepted data, the Data page averages five display scores. A dimension with any caution scores 50 and otherwise scores 90. A rejected upload shows blockers first and suppresses all scores. See [Data Readiness](docs/data-readiness.md) for the checks and [WP-01 browser evidence](docs/wp-01-acceptance.md) for reproduction.
 
-**Repeat the final acceptance workflow.** Start the app on port 8512 and use Google Chrome with a separate test environment. The script uses one real fit to check the synthetic journey, planning edits, navigation and replacement with an invalid CSV. The command below saves fresh evidence separately from the historical screenshots. Set `MMM_APP_URL` for a different local port.
+**Rehearse the one-fit demo.** Start the app on port 8512 and use Google Chrome with a separate test environment. The script uses one real fit to check the synthetic journey, planning edits, navigation and replacement with an invalid CSV. The command below saves fresh evidence separately from the historical screenshots. Set `MMM_APP_URL` for a different local port.
 
 ```sh
 python3.12 -m venv .spike-cache/browser
@@ -48,7 +48,7 @@ python3.12 -m venv .spike-cache/browser
 MMM_SMOKE_SCREENSHOTS=.spike-cache/browser-smoke .spike-cache/browser/bin/python tools/browser_smoke.py --planning
 ```
 
-Run the same script without `--planning` to also fit three synthetic uploads and exercise both signed and unsigned revenue breakdowns. See [STATUS.md](STATUS.md) for acceptance results and [DEMO-GUIDE.md](DEMO-GUIDE.md) for the live walkthrough.
+Run the same script without `--planning` to also fit three synthetic uploads and exercise both signed and unsigned revenue breakdowns. Run the four acceptance workflows sequentially using the [integration report](docs/mvp-v1.2-acceptance.md). See [DEMO-GUIDE.md](DEMO-GUIDE.md) for the live walkthrough.
 
 ## Compare four-week allocations
 

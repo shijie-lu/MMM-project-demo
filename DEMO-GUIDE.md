@@ -12,8 +12,8 @@ Demonstrate product judgment, independent delivery with AI, and a realistic unde
 6. 30 sec: Engineering delivery. Show private GitHub history, PRs, tests, product docs and agent handoff; explain personal ownership of decisions, ChatGPT product/research support, and Codex implementation honestly. No claim that the user personally wrote all code.
 
 ## Demo checklist
-- Confirm final accepted commit, clean checkout and reproducible pinned environment.
-- Start the app and rehearse the one-fit flow in README.md. Use the existing upload captures for the CSV walkthrough.
+- Confirm the commit accepted for the demo, a clean checkout and the pinned environment. The v1.2 engineering report is ready for Product Lead and Owner review.
+- Start the app and rehearse the one-fit flow in README.md. Use the [final v1.2 engineering captures](docs/mvp-v1.2-acceptance.md#desktop-visual-review) for the ready, cautious and blocked CSV walkthrough.
 - Use actual screenshots and latest verified metrics, no placeholder numbers.
 - If fit fails, show clearly dated previously captured synthetic evidence, not fake live results.
 - Have concise architecture, assumptions, model quality and known limitations ready.

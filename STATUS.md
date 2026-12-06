@@ -1,7 +1,7 @@
 # Project status
 
 ## Current phase
-MVP v1.1 accepted and merged. Feature scope frozen; interview preparation and CEO demo rehearsal.
+MVP v1.1 is the accepted baseline. All three v1.2 work packages have merged and final engineering verification passed. Product Lead review of the final acceptance PR and Owner product acceptance are pending.
 
 Post-MVP product strategy and session handoff: [PRODUCT-STRATEGY.md](PRODUCT-STRATEGY.md). The seven opportunities are exploratory hypotheses, not an approved production roadmap. Limited demo implementations of opportunities #2 and #3 are now accepted in v1.1.
 
@@ -134,3 +134,11 @@ Owner approved UI/UX refinement with functional parity following page-by-page de
 - Implemented FT-010, FT-011, FT-012 and remaining Budget Planning formatting from FT-013. The numeric inputs still drive the existing allocation and comparison. Validation, fitting, planning calculations, decision rules and dependency pins match the base.
 - Baseline `pip check` and all 41 tests passed. Branch `pip check`, all 45 tests and the separate four-test targeted run passed with zero skips. Full smoke, planning-only smoke, readiness and Decision Insights passed in Chrome, with model-bearing workflows run in series. On one shared real synthetic fit, seven cases matched the baseline exactly at raw precision across both allocations, range flags, posterior summaries and decisions.
 - [Acceptance results, reproducible commands and screenshots](docs/wp-03-acceptance.md). No remaining execution blocker. The next action is Product Lead review of WP-03, followed by separately authorized final integration and acceptance.
+
+
+## MVP v1.2 final integration · 2026-12-06
+
+- Started from merged `origin/main` at `1f79e7f0918f092ffc3b970dc1f66f408db62dea` after Product Lead approval of PRs #10–#12. Verified all 11 approved items. Final code changes cover only readiness typography, badge alignment, the blocked glyph and credible interval styling.
+- The accepted v1.1 model fitting, validator, planning calculations, classifier and dependency pins matched byte for byte. On one shared real synthetic fit, all pre-existing report fields and the raw outputs of seven planning scenarios matched exactly.
+- `pip check` and all 45 tests passed with zero skips. Readiness, planning-only smoke, Decision Insights and full smoke passed sequentially in installed Chrome. Desktop visual review covered all pages and relevant warnings.
+- [Final integration report, commands and 16 screenshots](docs/mvp-v1.2-acceptance.md). No open engineering blocker in the tested desktop environment. Merchant usability, real-data predictive performance, causal lift and realized profit remain unverified. Next is Product Lead review of the acceptance PR and Owner product acceptance.

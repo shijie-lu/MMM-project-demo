@@ -66,16 +66,16 @@ def interval_chart(delta):
         title=None, tickCount=5, grid=False,
     )
     zero = alt.Chart(alt.Data(values=[{"zero": 0}])).mark_rule(
-        strokeDash=[4, 3], color="#617286", strokeWidth=2,
+        strokeDash=[4, 3], color="#273449", strokeWidth=2.5,
     ).encode(x=alt.X("zero:Q", scale=scale))
     values = alt.Chart(alt.Data(values=[{
         "mean": mean, "low": low, "high": high, "row": "Change", "result": revenue_interval(delta),
     }]))
-    band = values.mark_rule(color="#237554", strokeWidth=4).encode(
+    band = values.mark_rule(color="#64748b", strokeWidth=4).encode(
         x=alt.X("low:Q", scale=scale, axis=axis),
         x2="high:Q", y=row,
     )
-    point = values.mark_point(filled=True, size=100, color="#176746", stroke="white", strokeWidth=1).encode(
+    point = values.mark_point(filled=True, size=100, color="#334155", stroke="white", strokeWidth=1).encode(
         x=alt.X("mean:Q", scale=scale), y=row,
         tooltip=alt.Tooltip("result:N", title="Mean and central 90% interval"),
     )
