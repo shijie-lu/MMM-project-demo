@@ -104,3 +104,10 @@ Append material decisions only; reference earlier IDs when superseding. Do not s
 - Decision: approve eleven bounded UI items, remove merchant-facing historical fitting chart while preserving engineering evidence, retain three-state admission and separate sampling gates, use display-only heuristic readiness scores and existing posterior summaries, keep numeric budget input to avoid dual-state risk. See [v1.2 scope](docs/mvp-v1.2-fine-tuning.md). No model, dependency, validator or scenario logic changes.
 - Evidence: Owner feedback and design review, not real merchant testing. No new implementation evidence yet.
 - Revisit after integrated technical and Owner product acceptance, or if any proposed UI change requires core changes.
+
+
+## D014 — Plan merchant-facing response and carryover explanation for v1.3
+- Date / status / responsible role: 2026-12-06 · Owner agreed planned scope; ChatGPT design lead; implementation pending later acceptance gate.
+- Decision: P1 saturation response visualization and P2 adstock visualization; raw parameters not default, expert configuration evaluation-only and automatic optimization separate assessment. Reuse existing fitted mechanisms and disclose uncertainty and support. See [v1.3 planning](docs/mvp-v1.3-planning.md).
+- Evidence: existing model_fit.py and planning.py implement both mechanisms; public Attribuly positioning comparison and Owner design discussion, not internal product verification or merchant validation.
+- Revisit after v1.2 acceptance; define detailed design and validate engineering feasibility before implementation.
