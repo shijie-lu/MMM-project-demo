@@ -43,11 +43,16 @@ def main():
             uploader.set_input_files({"name": name, "mimeType": "text/csv", "buffer": content})
 
         score = assessment.locator('[aria-label^="Readiness score"]')
-        dimensions = assessment.get_by_text(re.compile(r"^(Meets checks · 90|Caution · 50|Blocked|Caution|Unavailable)$"))
+        dimensions = assessment.get_by_text(re.compile(r"^(Meets checks · 90|Caution · 50|Blocked|Caution|Not assessed)$"))
 
         def capture(status, filename):
             expect(assessment.get_by_text(status, exact=True)).to_be_visible()
-            expect(assessment.get_by_text("Estimating causal impact", exact=False)).to_be_visible()
+            caveat = assessment.get_by_text("Estimating causal impact", exact=False)
+            if status == "Not Ready for Modeling":
+                expect(caveat).to_have_count(0)
+                expect(assessment.get_by_text("How to fix", exact=True).first).to_be_visible()
+            else:
+                expect(caveat).to_be_visible()
             expect(dimensions).to_have_count(5)
             viewport = page.viewport_size
             main = page.get_by_role("main")
@@ -97,7 +102,7 @@ def main():
         expect(model).to_have_count(0)
         expect(score).to_have_count(0)
         expect(assessment.get_by_role("img", name="Modeling blocked")).to_be_visible()
-        expect(dimensions).to_have_text(["Unavailable", "Blocked", "Unavailable", "Unavailable", "Unavailable"])
+        expect(dimensions).to_have_text(["Not assessed", "Blocked", "Not assessed", "Not assessed", "Not assessed"])
         capture("Not Ready for Modeling", "03-not-ready.png")
 
         mixed = caution_csv(sample).replace(b",1000,2000", b",-1000,2000", 1)
@@ -107,6 +112,22 @@ def main():
         )
         expect(assessment.get_by_text("contains negative amounts", exact=False)).to_be_visible()
         expect(score).to_have_count(0)
+
+        rows = list(csv.DictReader(io.StringIO(sample.decode())))
+        without_social = io.StringIO()
+        writer = csv.DictWriter(without_social, fieldnames=["date", "revenue", "search_spend", "promo"],
+                                extrasaction="ignore")
+        writer.writeheader()
+        writer.writerows(rows)
+        upload("06-missing-social-spend.csv", without_social.getvalue().encode())
+        expect(assessment.get_by_text("Required columns are missing (social_spend).", exact=False)).to_be_visible()
+        expect(assessment.get_by_text("Add the required columns: social_spend.", exact=False)).to_be_visible()
+        capture("Not Ready for Modeling", "06-missing-social-spend.png")
+        upload("07-under-52-weeks.csv", b"\n".join(sample.splitlines()[:52]))
+        expect(assessment.get_by_text("Only 51 distinct dated weeks found.", exact=False)).to_be_visible()
+        expect(assessment.get_by_text("Supply at least 52 consecutive weeks.", exact=False)).to_be_visible()
+        expect(model).to_have_count(0)
+        capture("Not Ready for Modeling", "07-under-52-weeks.png")
 
         upload("synthetic-recovered.csv", sample)
         expect(assessment.get_by_text("Ready for Modeling", exact=True)).to_be_visible()

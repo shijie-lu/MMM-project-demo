@@ -1,7 +1,7 @@
 # Project status
 
 ## Current phase
-MVP v1.1 is the accepted baseline. All three v1.2 work packages have merged and final engineering verification passed. Product Lead review of the final acceptance PR and Owner product acceptance are pending.
+MVP v1.1 is the accepted baseline. All three v1.2 work packages have merged and final engineering verification passed. Product Lead approved the integration PR. The bounded Owner polish is ready for Product Lead review, with Owner re-acceptance pending.
 
 Post-MVP product strategy and session handoff: [PRODUCT-STRATEGY.md](PRODUCT-STRATEGY.md). The seven opportunities are exploratory hypotheses, not an approved production roadmap. Limited demo implementations of opportunities #2 and #3 are now accepted in v1.1.
 
@@ -151,3 +151,10 @@ Owner approved UI/UX refinement with functional parity following page-by-page de
 
 ## Owner CSV fixture archive · 2026-12-06
 - The seven original synthetic Owner acceptance CSVs are archived in [tests/fixtures/owner-csv](tests/fixtures/owner-csv/README.md), with byte-for-byte Git blob verification and intended checks. Reuse them for the Owner polish acceptance; compare planning gates to actual diagnostics. No application code changed or new tests run.
+
+## MVP v1.2 Owner polish verification · 2026-12-06
+
+- Started from `origin/main` at `568625a14360d5558e4d82f4bfadf501fcdf6821`. Implemented OA-001, OA-002, OA-004–009 and the approved precision-safe OA-003 fallback. The conditional OA-007 change uses the existing synchronous spinner.
+- The pinned Streamlit number input rejected grouped formatting and its native stepper used the rounded share text. Editable fields retain safe precision. Adjacent readouts supply grouped USD and one-decimal share, while ± buttons use the existing authoritative keys with decimal steps and clamping. The requested in-field resting format remains for Product Lead review.
+- Baseline `pip check` and all 45 tests passed. Final `pip check` and all 49 tests passed with zero skips. All four Chrome workflows passed sequentially with equivalent synthetic inputs. Main advanced to `5c0c0f4` with the original CSV archive. After incorporating it, all 49 tests passed again and Chrome verified all seven original CSVs sequentially. Original CSV 02 and 03 completed fits, then correctly blocked planning based on their actual diagnostics. A separate Chrome harness verified sanitized sampler failure, real retry and the missing-diagnostic gate. One shared real fit produced exact parity for the existing report fields and all seven planning comparisons. Frozen core files and pins match accepted v1.1 and integrated v1.2.
+- [Acceptance report, commands and screenshots](docs/mvp-v1.2-owner-polish-acceptance.md). Next is Product Lead review of the polish PR and the OA-003 fallback, then Owner re-experience and explicit re-acceptance.

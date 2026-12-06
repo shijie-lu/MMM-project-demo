@@ -126,3 +126,9 @@ Append material decisions only; reference earlier IDs when superseding. Do not s
 - Decision: eight P1 refinements and conditional loading improvement per [Owner polish specification](docs/mvp-v1.2-owner-polish.md). Semantic grouping, concise status/error/action/assumption explanations, signed table readability, interval labels and symmetric input steps. Refines D013/D015 presentation requirements only: prefer one-decimal share resting display but exact input/reset precision takes precedence; escalate unsupported controls. No model, validator, diagnostic gate, decision classifier, dependency or arithmetic changes.
 - Evidence: Owner synthetic walkthrough and screenshots, not independent real merchant validation. Integrated engineering acceptance remains historical evidence; rerun after polish.
 - Revisit on final Product Lead and Owner acceptance or if requested display/input behavior requires broader changes.
+
+## D017 — Keep exact planning fields with formatted readouts
+- Date / status / responsible role: 2026-12-06 · Implemented for Product Lead review · Codex, applying the precision priority in D016.
+- Evidence: the pinned Streamlit number input rejected grouped formatting. Native Chrome stepped from rounded display text when a one-decimal share format was applied. A no-op blur preserved the precise value in the probe.
+- Decision / trade-off: retain native precision-safe fields and show grouped USD and one-decimal shares beside them. Standard Streamlit buttons update only the committed widget keys using decimal steps and clamp at bounds. This meets the step requirement while the editable fields retain their precision-friendly format.
+- Revisit if a later supported native widget offers independent resting and editing formats with precision-safe stepping, or the Owner authorizes a broader control design. [Owner polish evidence](docs/mvp-v1.2-owner-polish-acceptance.md)

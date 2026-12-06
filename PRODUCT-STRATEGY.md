@@ -92,7 +92,7 @@ The accepted v1.1 demo is frozen; do not reopen it to implement additional ideas
 
 ## 8. Session handoff
 
-The three v1.2 UI work packages have merged. Review the [final integration evidence](docs/mvp-v1.2-acceptance.md) with the Product Lead and confirm Owner product acceptance before treating v1.2 as accepted. The opportunities in this memo remain separate from the v1.2 demo.
+The three v1.2 UI work packages have merged. Product Lead approved the [integration evidence](docs/mvp-v1.2-acceptance.md). Review the [bounded Owner polish](docs/mvp-v1.2-owner-polish-acceptance.md) with the Product Lead and confirm Owner re-acceptance before treating v1.2 as frozen. The opportunities in this memo remain separate from the v1.2 demo.
 
 Read PRD.md, STATUS.md, DECISIONS.md, RESEARCH.md, DEMO-GUIDE.md and this memo from the repository. Act as Product Lead and interview coach. Continue product walkthrough, MMM first principles and business value, design/decision review, strategy discussion, CEO demo rehearsal and mock interview. Use concise, practical coaching and challenge assumptions. No feature development or modification of the accepted MVP unless explicitly requested.
 

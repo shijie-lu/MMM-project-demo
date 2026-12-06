@@ -5,7 +5,7 @@ from types import SimpleNamespace
 import pandas as pd
 from streamlit.testing.v1 import AppTest
 
-from channel_view import breakdown_shares, estimate_text, rounded_diagnostics_hide_caution
+from channel_view import breakdown_shares, estimate_text, rounded_diagnostics_hide_caution, sampling_findings
 from model_fit import fingerprint
 
 
@@ -59,7 +59,15 @@ class ChannelViewTests(unittest.TestCase):
         self.assertTrue(any("Ready for Modeling" in item.value for item in app.markdown))
         self.assertTrue(any("Needs review" in item.value for item in app.markdown))
         self.assertFalse(any("Passed sampling checks" in item.value for item in app.markdown))
-        self.assertIn("Budget Planning blocks comparisons", app.warning[0].value)
+        self.assertIn("Budget Planning unavailable", app.warning[0].value)
         self.assertEqual([item.value for item in app.metric if item.label in (
             "Divergences", "Max R-hat", "Min bulk ESS")], ["Unavailable"] * 3)
         self.assertFalse(app.get("arrow_vega_lite_chart"))
+
+    def test_diagnostic_findings_identify_only_failing_or_missing_fields(self):
+        self.assertEqual(sampling_findings({
+            "divergences": 3, "max_parameter_rhat": 1.01, "min_parameter_bulk_ess": 399.99,
+        }), ["Divergences 3", "Min bulk ESS 399.99"])
+        self.assertEqual(sampling_findings({
+            "divergences": 0, "max_parameter_rhat": 1.01001, "min_parameter_bulk_ess": None,
+        }), ["Max R-hat 1.0100", "Min bulk ESS unavailable"])

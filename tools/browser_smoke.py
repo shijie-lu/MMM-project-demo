@@ -4,6 +4,7 @@ import csv
 import io
 import os
 import sys
+from decimal import Decimal
 from time import perf_counter
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
@@ -83,12 +84,38 @@ with sync_playwright() as pw:
     shot("07-model-quality", entire_report=True)
     details_toggle.click()
     diagnostic_toggle.click()
+    for name in ("Model Assumptions", "Advanced Model Settings"):
+        page.get_by_text(name, exact=True).click()
+    expect(page.get_by_text("zero prehistory", exact=False)).to_be_visible()
+    expect(page.get_by_text("constant captures background revenue", exact=False)).to_be_visible()
+    shot("14-model-assumptions", entire_report=True)
     button("Budget Planning").click()
     expect(page.get_by_text("Compare budget scenarios", exact=True)).to_be_visible()
     expect(page.get_by_text("Both allocations match.", exact=False)).to_be_visible()
     input_share = page.get_by_role("spinbutton", name="Proposed search share (%)")
     budget = page.get_by_role("spinbutton", name="Four-week budget (USD)")
     initial_budget, initial_share = budget.input_value(), input_share.input_value()
+    budget.focus()
+    budget.blur()
+    input_share.focus()
+    input_share.blur()
+    expect(page.get_by_text("Both allocations match.", exact=False)).to_be_visible()
+    expect(budget).to_have_value(initial_budget)
+    expect(input_share).to_have_value(initial_share)
+
+    def step_and_return(field, initial, step, places, unit):
+        button(f"+ {unit}").click()
+        expect(field).to_have_value(f"{Decimal(initial) + step:.{places}f}")
+        button(f"− {unit}").click()
+        expect(field).to_have_value(initial)
+        button(f"− {unit}").click()
+        expect(field).to_have_value(f"{Decimal(initial) - step:.{places}f}")
+        button(f"+ {unit}").click()
+        expect(field).to_have_value(initial)
+
+    step_and_return(budget, initial_budget, 100, 2, "$100")
+    step_and_return(input_share, initial_share, 5, 4, "5 pp")
+    expect(page.get_by_text("Both allocations match.", exact=False)).to_be_visible()
     input_share.fill("100")
     input_share.press("Enter")
     expect(page.get_by_text("Proposed plan: Social weekly spend is outside", exact=False)).to_be_visible()
@@ -147,6 +174,27 @@ with sync_playwright() as pw:
     expect(page.get_by_text("Social · $0.01 · 100.0%")).to_be_visible()
     expect(result.get_by_text("unrounded endpoints", exact=False)).to_be_visible()
     shot("13-cent-rounding", entire_report=True)
+    step_and_return(input_share, "52.3456", 5, 4, "5 pp")
+    budget.fill("9999999.99")
+    budget.press("Enter")
+    button("+ $100").click()
+    expect(budget).to_have_value("10000000.00")
+    expect(button("+ $100")).to_be_disabled()
+    input_share.fill("98.1234")
+    input_share.press("Enter")
+    button("+ 5 pp").click()
+    expect(input_share).to_have_value("100.0000")
+    input_share.fill("2.1234")
+    input_share.press("Enter")
+    button("− 5 pp").click()
+    expect(input_share).to_have_value("0.0000")
+    budget.fill("0.01")
+    budget.press("Enter")
+    button("− $100").click()
+    expect(budget).to_have_value("0.00")
+    expect(button("− $100")).to_be_disabled()
+    shot("15-bounds", entire_report=True)
+    print("PASS: native editable precision, no-op focus/blur, symmetric steps and clamping", flush=True)
     button("Reset to baseline").click()
     expect(budget).to_have_value(initial_budget)
     expect(input_share).to_have_value(initial_share)
@@ -206,6 +254,12 @@ with sync_playwright() as pw:
     if divergent or rhat > 1.01 or ess < 400:
         expect(caution).to_be_visible()
     shot("08-uploaded-analysis", entire_report=True)
+    button("Budget Planning").click()
+    if divergent or rhat > 1.01 or ess < 400:
+        expect(page.get_by_text("Budget Planning unavailable.", exact=False)).to_be_visible()
+        expect(result).to_have_count(0)
+    else:
+        expect(result).to_be_visible()
     button("Data").click()
 
     # Lower synthetic revenue in promo weeks so the signed-control display is exercised.
@@ -221,9 +275,10 @@ with sync_playwright() as pw:
     })
     button("Channel Analysis").click()
     fit("78-week uploaded CSV with negative modeled promo contribution")
-    control = page.get_by_role("row").filter(has_text="Promotions").get_by_role("cell").last
-    expect(control).to_contain_text("−$")
-    assert control.locator(".katex").count() == 0
+    control = page.get_by_role("row").filter(has_text="Promotions").get_by_role("cell")
+    expect(control.nth(1).locator("strong")).to_contain_text("−$")
+    expect(control.last).to_contain_text("−$")
+    assert control.last.locator(".katex").count() == 0
     expect(page.get_by_test_id("stVegaLiteChart")).to_have_count(0)
     shot("11-signed-breakdown", entire_report=True)
     button("Data").click()

@@ -1,9 +1,12 @@
 """Budget Planning presentation for the active fit and numeric inputs."""
 
+from decimal import Decimal
+
 import altair as alt
 import streamlit as st
 
 from analysis_report import quality_caution
+from channel_view import planning_unavailable
 from data_view import CHANNEL_COLORS, format_value, safe_ratio
 from decision_insights import assess, valid_delta
 from model_fit import CHANNELS, fingerprint
@@ -53,34 +56,58 @@ def allocation_view(label, plan):
             st.caption("A zero budget has no spend shares.")
 
 
+def chart_currency(value):
+    if value != 0 and dollars(value) == "$0.00":
+        return "Between −$0.01 and $0.00" if value < 0 else "Between $0.00 and $0.01"
+    return dollars(value)
+
+
 def interval_chart(delta):
     mean, low, high = delta
-    left, right = min(0, mean, low), max(0, mean, high)
-    # Keep an axis for the all-zero case and position all other marks using raw values.
-    domain = [left, right] if left != right else [-1, 1]
+    margin = max(map(abs, delta)) * 0.08
+    left, right = min(0, mean, low) - margin, max(0, mean, high) + margin
+    # Both regions remain visible for one-sided intervals. No result is displaced.
+    domain = [left, right] if left < right else [-1, 1]
     scale = alt.Scale(domain=domain, nice=False, padding=12)
-    row = alt.Y("row:N", axis=None)
-    axis = alt.Axis(
-        format=".3~g" if max(abs(left), abs(right)) < 1 else "~s",
+    range_axis = alt.Axis(
+        format=".3~g" if max(map(abs, delta)) < 1 else "~s",
         labelExpr="datum.value === 0 ? '0' : datum.label",
         title=None, tickCount=5, grid=False,
     )
+    regions = alt.Chart(alt.Data(values=[
+        {"start": domain[0], "end": 0, "color": "#fae9e9"},
+        {"start": 0, "end": domain[1], "color": "#e6f1e9"},
+    ])).mark_rect().encode(
+        x=alt.X("start:Q", scale=scale), x2="end:Q",
+        y=alt.value(33), y2=alt.value(80), color=alt.Color("color:N", scale=None),
+    )
     zero = alt.Chart(alt.Data(values=[{"zero": 0}])).mark_rule(
         strokeDash=[4, 3], color="#273449", strokeWidth=2.5,
-    ).encode(x=alt.X("zero:Q", scale=scale))
+    ).encode(x=alt.X("zero:Q", scale=scale), y=alt.value(29), y2=alt.value(84))
     values = alt.Chart(alt.Data(values=[{
-        "mean": mean, "low": low, "high": high, "row": "Change", "result": revenue_interval(delta),
+        "mean": mean, "low": low, "high": high, "result": revenue_interval(delta),
     }]))
-    band = values.mark_rule(color="#64748b", strokeWidth=4).encode(
-        x=alt.X("low:Q", scale=scale, axis=axis),
-        x2="high:Q", y=row,
+    interval = values.mark_rule(color="#64748b", strokeWidth=4).encode(
+        x=alt.X("low:Q", scale=scale, axis=range_axis), x2="high:Q", y=alt.value(57),
     )
     point = values.mark_point(filled=True, size=100, color="#334155", stroke="white", strokeWidth=1).encode(
-        x=alt.X("mean:Q", scale=scale), y=row,
+        x=alt.X("mean:Q", scale=scale), y=alt.value(57),
         tooltip=alt.Tooltip("result:N", title="Mean and central 90% interval"),
     )
-    return (zero + band + point).properties(
-        height=90, description="Mean and central 90% interval of the modeled change. The dashed reference marks zero.",
+    # Separate vertical lanes prevent coincident amounts from hiding one another.
+    endpoints = [("Endpoints", low, 95)] if low == high else [("Lower", low, 95), ("Upper", high, 117)]
+    labels = []
+    for name, position, lane in [("Mean", mean, 16), *endpoints]:
+        fraction = (position - domain[0]) / (domain[1] - domain[0])
+        align = "left" if fraction < 0.3 else "right" if fraction > 0.7 else "center"
+        labels.append(alt.Chart(alt.Data(values=[{
+            "position": position, "label": f"{name} · {chart_currency(position)}",
+        }])).mark_text(align=align, color="#334155", fontSize=12).encode(
+            x=alt.X("position:Q", scale=scale), y=alt.value(lane), text="label:N",
+        ))
+    return (regions + zero + interval + point + alt.layer(*labels)).properties(
+        height=155, description="Central 90% interval and mean change in USD. "
+        "The shaded regions indicate direction and the dashed line marks zero.",
     )
 
 
@@ -95,19 +122,22 @@ def plan_labels(text):
 
 def decision_insights(delta=None, *, identical=False, model_caution=False, risks=()):
     decision = assess(delta, identical=identical, model_caution=model_caution, extrapolation=bool(risks))
-    st.subheader("Decision Insights")
-    st.markdown(f"**{plan_labels(decision.summary)}**")
-    st.write(decision.interval)
-    if delta is None:
-        st.caption("Spend-range risk requires a verified comparison.")
-    st.markdown(f"**Next step** · {plan_labels(decision.next_step)}")
-    with st.expander("Verification Guidance"):
-        st.write("Check allocations, tracking, promotions and other business changes before acting. "
-                 "Once a comparison is usable, consider a randomized market test of the two plans "
-                 "with comparable budgets. Set the business outcome (such as contribution profit), "
-                 "minimum meaningful effect, duration and downside limits before starting. "
-                 "Allow for carryover and judge the result using measured outcomes and uncertainty. "
-                 "A before-and-after sales comparison alone cannot establish causal lift.")
+    with st.container(border=True, key="decision_insights"):
+        st.subheader("Decision Insights")
+        st.markdown(f"**Conclusion** · {plan_labels(decision.summary)}")
+        st.markdown(f"**Why** · {decision.interval}")
+        if delta is None:
+            st.caption("Spend-range risk requires a verified comparison.")
+        st.markdown(f"**Next step** · {plan_labels(decision.next_step)}")
+        with st.expander("Verification Guidance"):
+            st.markdown(
+                "- **Check the data.** Confirm the allocations, tracking, promotions and other business changes.\n"
+                "- **Evaluate when usable.** Consider a randomized market test with comparable budgets. "
+                "Define a minimum meaningful effect, duration and downside limits before starting. "
+                "Allow time for carryover.\n"
+                "- **Review business outcomes.** Use measured outcomes such as contribution profit and assess "
+                "their uncertainty. A before-and-after sales comparison alone cannot establish causal lift."
+            )
 
 
 def scenario_results(rows, baseline_spend, proposed_spend, risks):
@@ -116,7 +146,9 @@ def scenario_results(rows, baseline_spend, proposed_spend, risks):
             f"- {label} plan: {channel} weekly spend is outside its historical range."
             for label, channel in risks
         )
-        st.warning(f"{warnings}\n\nThis extrapolation has limited support.")
+        with st.container(border=True, key="scenario_risk"):
+            st.subheader("Spend-range risk")
+            st.warning(f"{warnings}\n\nThis extrapolation has limited support.")
     baseline, _, delta = rows[-1]
     mean, low, high = delta
     percent = None if baseline[0] == 0 else 100 * mean / baseline[0]
@@ -131,7 +163,12 @@ def scenario_results(rows, baseline_spend, proposed_spend, risks):
         with interval:
             st.text(f"Central 90% interval · {dollars(low)} to {dollars(high)}")
             st.altair_chart(interval_chart(delta), width="stretch")
-            st.caption("The dot marks the mean. The dashed line marks zero USD.")
+            st.markdown(
+                '<span style="background:#fae9e9;padding:.15rem .3rem">Lower modeled paid-media revenue</span> '
+                '<span style="background:#e6f1e9;padding:.15rem .3rem">Higher modeled paid-media revenue</span>',
+                unsafe_allow_html=True,
+            )
+            st.caption("Shading shows direction only. The dashed line marks zero USD.")
         if rounding_hides_direction(delta):
             st.caption("The interval’s endpoint nearest zero rounds to $0.00. "
                        "Decision Insights uses unrounded endpoints to determine direction.")
@@ -156,6 +193,27 @@ def scenario_results(rows, baseline_spend, proposed_spend, risks):
         ])
 
 
+def stepped_value(value, delta, upper):
+    """Adjust the committed widget value while retaining its decimal precision."""
+    return float(max(0, min(upper, Decimal(str(value)) + Decimal(delta))))
+
+
+def adjust_input(key, delta, upper):
+    value = st.session_state[key]
+    if value is not None:
+        st.session_state[key] = stepped_value(value, delta, upper)
+
+
+def input_steps(key, value, increment, upper, unit):
+    down, up, rest = st.columns([1, 1, 2], vertical_alignment="center")
+    down.button(f"− {unit}", key=f"{key}_down", on_click=adjust_input, args=(key, -increment, upper),
+                disabled=value is None or value <= 0, width="stretch")
+    up.button(f"+ {unit}", key=f"{key}_up", on_click=adjust_input, args=(key, increment, upper),
+              disabled=value is None or value >= upper, width="stretch")
+    formatted = dollars(value) if key == "budget" else format_value(value, decimals=1, suffix="%")
+    rest.caption(f"Current · {formatted}")
+
+
 def budget_view(report, source, navigate):
     st.title("Budget Planning")
     run = st.session_state.get("analysis")
@@ -171,29 +229,38 @@ def budget_view(report, source, navigate):
     for warning in report.warnings:
         st.warning(warning)
     if quality_caution(run["report"].quality):
-        st.error("Comparison blocked. Sampling diagnostics are missing or outside the model quality thresholds.")
+        st.error("Comparison blocked. " + planning_unavailable(run["report"].quality))
         decision_insights(model_caution=True)
         return
     st.caption("Sampling diagnostics passed.")
     history = data[CHANNELS].to_numpy()
     default, split, fallback = defaults(history)
-    st.subheader("Compare budget scenarios")
-    basis = "full history because the last four weeks had zero spend" if fallback else "last four observed weeks"
-    st.write(f"Baseline uses the {basis} for its split. Both plans spread the same budget evenly over four weeks.")
-
     def reset():
         st.session_state.share = split
         st.session_state.budget = default if default <= LIMIT else None
 
-    budget_column, share_column = st.columns(2)
-    budget = budget_column.number_input(
-        "Four-week budget (USD)", 0., float(LIMIT), default if default <= LIMIT else None,
-        step=0.01, key="budget", help="Demo maximum $10 million. Enter whole cents.",
-    )
-    share = share_column.number_input(
-        "Proposed search share (%)", 0., 100., split, step=1., format="%.4f", key="share",
-    )
-    st.button("Reset to baseline", on_click=reset)
+    with st.container(border=True, key="allocation_inputs"):
+        st.subheader("Compare budget scenarios")
+        basis = "full history because the last four weeks had zero spend" if fallback else "last four observed weeks"
+        st.write(f"Baseline uses the {basis} for its split. Both plans spread the same budget evenly over four weeks.")
+        # The native steppers read formatted text and disable rather than clamp near a bound.
+        st.html("""<style>
+          .st-key-allocation_inputs [data-testid="stNumberInputStepUp"],
+          .st-key-allocation_inputs [data-testid="stNumberInputStepDown"] { display: none; }
+        </style>""")
+        budget_column, share_column = st.columns(2)
+        with budget_column:
+            budget = st.number_input(
+                "Four-week budget (USD)", 0., float(LIMIT), default if default <= LIMIT else None,
+                step=0.01, format="%.2f", key="budget", help="Demo maximum $10 million. Enter whole cents.",
+            )
+            input_steps("budget", budget, 100, LIMIT, "$100")
+        with share_column:
+            share = st.number_input(
+                "Proposed search share (%)", 0., 100., split, step=1., format="%.4f", key="share",
+            )
+            input_steps("share", share, 5, 100, "5 pp")
+        st.button("Reset to baseline", on_click=reset)
     if budget is None:
         st.info("Enter a four-week budget within the demo limit.")
         decision_insights()

@@ -129,7 +129,7 @@ def run_workflow(page, screens):
     _, (divergences, rhat, ess) = fit("Replacement synthetic CSV")
     if divergences != 0 or rhat > 1.01 or ess < 400:
         expect_text("Model quality needs review.")
-        expect_text("Budget Planning blocks comparisons for this fit.")
+        expect_text("Budget Planning unavailable.")
         expect_text("Ready with Cautions")
         heading("Channel Analysis").evaluate("(el) => el.scrollIntoView({block: 'start'})")
         page.screenshot(path=screens / "channel-analysis-caution.png", animations="disabled")
