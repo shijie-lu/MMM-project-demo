@@ -15,10 +15,14 @@ Owner decision D020, 2026-12-06: stop development at accepted v1.2. This documen
 | --- | --- | --- |
 | V13-001 | P1 | Saturation response curve: where do additional spend dollars yield diminishing modeled returns? |
 | V13-002 | P2 | Adstock visualization: how does modeled exposure carry across weeks? |
-| V13-003 | P3 evaluation only | Expert model configuration; automatic estimation remains default. Separate approval for editing. |
+| V13-003 | Priority TBD | Configurable advanced model settings (Owner-requested candidate for v1.3); automatic estimation and safe defaults remain standard. |
 | V13-004 | Separate assessment | Automatic budget optimization: objective, constraints, risk and evidence before implementation. |
 
 Public comparison: [Attribuly MMM](https://attribuly.com/zh-CN/features/mmm/); public claims do not verify internal implementation. Broader cross-model AI, monitoring, experimentation and profit hypotheses are in the long-term strategy section below, not this potential release.
+
+### Configurable model settings (V13-003)
+
+Owner requested adding editable settings to the v1.3 candidate scope on 2026-12-06. Evaluate expert-only configuration of supported adstock/saturation choices, lag length, priors and sampler settings; exact editable fields, safe ranges, defaults and priority require scope review. Preserve a simple automatic default path. Validate inputs, provide reset to defaults, invalidate the active fit and downstream results on committed configuration changes, require a new explicit fit, and retain diagnostic gates. No implementation authorized.
 
 ## Technical entry points (existing, not new interfaces)
 
@@ -94,8 +98,11 @@ Owner requested recording these ideas on 2026-12-06. The accepted v1.2 runtime r
 | V129-002 | Marginal iROAS | P1 |
 | V129-003 | Saturation response curve | P1 |
 | V129-004 | Adstock decay visualization | P2 |
-| V129-005 | Advanced model configuration | P3, deferred |
+| V129-005 | Advanced model configuration | Deferred to v1.3 (V13-003) |
+| V129-006 | Consolidate Model Settings & Assumptions | P2 |
 
 Product rationale: move from manual scenario comparison toward model-conditional budget recommendations. Evaluate expected incremental modeled paid-media revenue under fixed total budget, explicit channel constraints and a specified horizon; compare against the baseline and disclose uncertainty. Preserve sampling gates, range warnings, exact allocation arithmetic and active-fit validity. Assess joint support and downside; abstain when evidence or feasible allocations are insufficient. Do not equate a model-optimal allocation with a business-optimal allocation. No automatic spend execution. Marginal iROAS needs explicit spend, perturbation, carryover and horizon semantics. Response/adstock visualizations reuse existing fitted mechanisms; no new model configuration is required for visualization.
+
+V129-006: consolidate the current read-only technical configuration and Model Assumptions into a single expandable Model Settings & Assumptions block, with assumptions/limitations below configuration. Keep material data, sampling and extrapolation warnings visible beside affected results; this is presentation-only, not editable settings or model changes.
 
 Continue collecting ideas before defining scope, effort, acceptance criteria and implementation approval. The seven long-term strategic opportunities remain separate and inactive. No runtime changes or tests are required for this documentation-only record.
