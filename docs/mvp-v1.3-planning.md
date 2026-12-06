@@ -13,10 +13,10 @@ Owner decision D020, 2026-12-06: stop development at accepted v1.2. This documen
 
 | ID | Priority | Question / candidate |
 | --- | --- | --- |
-| V13-001 | P1 | Saturation response curve: where do additional spend dollars yield diminishing modeled returns? |
-| V13-002 | P2 | Adstock visualization: how does modeled exposure carry across weeks? |
+| V13-001 | Moved to v1.2.9 | Saturation response curve (V129-003); planning only. |
+| V13-002 | Moved to v1.2.9 | Adstock visualization (V129-004); planning only. |
 | V13-003 | Priority TBD | Configurable advanced model settings (Owner-requested candidate for v1.3); automatic estimation and safe defaults remain standard. |
-| V13-004 | Separate assessment | Automatic budget optimization: objective, constraints, risk and evidence before implementation. |
+| V13-004 | Moved to v1.2.9 | Constrained budget optimization (V129-001); planning only. |
 
 Public comparison: [Attribuly MMM](https://attribuly.com/zh-CN/features/mmm/); public claims do not verify internal implementation. Broader cross-model AI, monitoring, experimentation and profit hypotheses are in the long-term strategy section below, not this potential release.
 
@@ -88,46 +88,51 @@ Who owns budgets, decision cadence, current tools and strongest unmet need? What
 
 Intuitiveness, calibrated trust, business relevance, actionability and risk awareness. Keep cognitive load low; organize by semantic blocks. Do not hide material uncertainty or introduce raw parameters by default.
 
-## v1.2.9 — product discovery backlog (planning only)
+## v1.2.9 — Complete the Decision Loop (Owner-confirmed scope; implementation not authorized)
 
-Owner requested recording these ideas on 2026-12-06. The accepted v1.2 runtime remains frozen. This backlog does not authorize implementation or activate v1.3. Candidate priorities below are preliminary, not approved delivery scope.
+Owner confirmed all six features on 2026-12-06. D020 remains effective for development; v1.2 remains frozen and v1.3 deferred. This section supersedes the earlier discovery backlog and scope proposal, and takes precedence over historical v1.3 candidate priorities for the six included features.
 
-| ID | Candidate | Proposed priority |
-| --- | --- | --- |
-| V129-001 | Constrained budget optimization | P0 |
-| V129-002 | Marginal iROAS | P1 |
-| V129-003 | Saturation response curve | P1 |
-| V129-004 | Adstock decay visualization | P2 |
-| V129-005 | Advanced model configuration | Deferred to v1.3 (V13-003) |
-| V129-006 | Consolidate Model Settings & Assumptions | P2 |
+Target: ecommerce merchant or marketing manager without specialist statistical skills. Deliver a model-conditional, explainable, risk-aware budget recommendation workflow; merchant usability, causal accuracy and realized business lift require separate pilot evidence.
 
-Product rationale: move from manual scenario comparison toward model-conditional budget recommendations. Evaluate expected incremental modeled paid-media revenue under fixed total budget, explicit channel constraints and a specified horizon; compare against the baseline and disclose uncertainty. Preserve sampling gates, range warnings, exact allocation arithmetic and active-fit validity. Assess joint support and downside; abstain when evidence or feasible allocations are insufficient. Do not equate a model-optimal allocation with a business-optimal allocation. No automatic spend execution. Marginal iROAS needs explicit spend, perturbation, carryover and horizon semantics. Response/adstock visualizations reuse existing fitted mechanisms; no new model configuration is required for visualization.
+| ID | Feature | Priority | Static complexity estimate |
+| --- | --- | --- | --- |
+| V129-001 | Constrained budget optimization | P0 | Medium-high |
+| V129-002 | Marginal iROAS | P1 | Low-medium |
+| V129-003 | Saturation response curve | P1 | Medium |
+| V129-004 | Adstock visualization | P2 | Low-medium |
+| V129-006 | Consolidate Settings & Assumptions | P2 | Very low |
+| V129-007 | Upgrade Decision Insights | P1 | Low-medium |
 
-V129-006: consolidate the current read-only technical configuration and Model Assumptions into a single expandable Model Settings & Assumptions block, with assumptions/limitations below configuration. Keep material data, sampling and extrapolation warnings visible beside affected results; this is presentation-only, not editable settings or model changes.
+All six are in scope; priority is sequencing, not permission to drop work. V129-005 editable model settings remains v1.3 (V13-003); V129-008 custom horizon and V129-009 custom baseline deferred. Keep three pages, fixed four weeks, uniform weekly spend, two channels, same total budget between plans, exact cents, recent-four-week default baseline split (existing full-history fallback), pinned model, input contract and dependencies. No LLM, profit optimization, live integration or automated execution.
 
-Continue collecting ideas before defining scope, effort, acceptance criteria and implementation approval. The seven long-term strategic opportunities remain separate and inactive. No runtime changes or tests are required for this documentation-only record.
+### Calculation and UX contract
 
-### v1.2.9 scope proposal — Complete the Decision Loop (pending Owner alignment)
+- Share one verified posterior evaluator across new analysis and planning features; reuse planning.Response, verified_response(), compare(), allocation() and outside(). Preserve USD scales, chain/draw identity, historical replay, four-week horizon, last three observed weeks' carryover, and exclusion of observation noise and post-horizon effects. Do not refit on budget edits.
+- Optimization: explicit Find Best Allocation action; optional channel min/max shares default to 0–100%; intersect user limits with both channels' observed weekly spend ranges. Check exact-cent allocations after rounding. Search regular 0.1 percentage-point grid plus feasible boundaries and exact baseline if feasible; boundary allocations use feasible integer cents. Maximize posterior mean four-week modeled paid-media revenue. Deduplicate, use deterministic ties (closest baseline split, then lower Search cents), document resolution and do not claim continuous/global business optimum. Reuse the identical candidate allocation for comparison and display. If recommendation needs more precision than the normal one-decimal field, preserve exact cents and disclose rounding rather than changing the candidate. No positive budget/empty feasible set/invalid constraints/failed diagnostics/failed replay: no recommendation; explain next step. If baseline violates historical bounds or business constraints, label clearly and avoid strong action advice. Preserve manual scenario comparison, including existing extrapolation warnings.
+- Joint support: proposed conservative additional guardrail for automatic action advice: evaluate whether candidate and baseline weekly spend pairs are inside the convex hull of observed paired weekly spends (including hull boundary, with numerical tolerance documented). Outside or unverifiable/degenerate support means withhold strong action advice; distinguish per-channel-feasible model-best candidate from supported recommendation. Hull is a coarse screen, not causal validation or proof of adequate local density. Confirm feasibility with synthetic edge cases; escalate material implementation or usability tradeoffs rather than silently relaxing this gate.
+- Marginal iROAS and saturation: Channel Analysis uses reference four-week per-channel total from latest four observed weeks, even if planning budget subsequently changes. Vary one channel total independently, hold other channel at reference, distribute evenly over four weeks with identical prehistory. Chart modeled four-week channel revenue versus four-week channel spend, central 90% posterior band, reference marker, and historical weekly range converted to four-week-equivalent spend. Nonzero revenue at zero new spend may be inherited carryover. Marginal metric: paired per-draw forward finite difference for a $1 increase in four-week channel spend divided by $1; label as local $1 increment estimate, not budget-neutral transfer or historical average; no silent backward substitution. If reference or increment lies outside supported per-channel range, mark unsupported and withhold actionable marginal interpretation. Show unavailable for invalid or failed fit. Clearly distinguish reference-specific metric from planning recommendation.
+- Adstock: show fitted normalized geometric lag weights 0–3, posterior means and central 90% intervals, sum of means = 100% within numerical tolerance. Label exposure weights, not revenue shares. No future effects beyond modeled lag window.
+- Settings: one read-only expandable Model Settings & Assumptions block; configuration first, assumptions/limitations below. Keep material readiness, sampling, support and decision warnings visible in context.
+- Budget UI: retain existing baseline/proposed bars, manual edits and reset; add explicit candidate search and apply-to-Proposed behavior without auto-deploy. Candidate state keyed to active fit, budget and constraints; invalidate on changes, never reuse stale recommendation. Manual edits clearly distinguish manual scenario from saved candidate; no silent relabeling. Show exact channel amounts, paired difference and central 90% interval, and why candidate was selected. If interval includes zero, candidate is not an actionable recommendation; if no meaningful allocation change, say so. A positive interval supports bounded evaluation only, not guaranteed lift.
+- Decision Insights: deterministic priority of invalid/blocked states, support risks, unchanged plan, uncertain or unfavorable improvement, then supported positive model comparison. Explain objective, constraints, amounts, risk and next step, including bounded evaluation with prespecified contribution-profit measure, meaningful effect, comparable spend, duration/carryover and downside limits; before/after sales alone not causal proof. Do not fabricate personalized experimental sample sizes or guarantees.
 
-Target: ecommerce merchant/marketing manager without specialist statistical skills. Complete a model-conditional, explainable, risk-aware budget decision workflow; real merchant usability and business lift still require pilot validation.
+### Work packages and acceptance
 
-| ID | Candidate | Priority | Estimated complexity | Proposed disposition |
-| --- | --- | --- | --- | --- |
-| V129-001 | Constrained budget optimization | P0 | Medium to medium-high | Include |
-| V129-002 | Marginal iROAS | P1 | Low-medium | Include |
-| V129-003 | Saturation response curve | P1 | Medium | Include |
-| V129-004 | Adstock decay visualization | P2 | Low-medium | Include |
-| V129-006 | Settings and assumptions consolidation | P2 | Very low | Include |
-| V129-007 | Upgrade actionable Decision Insights and verification guidance | P1 | Low-medium | Include |
-| V129-008 | Configurable planning horizon | TBD | Medium | Defer |
-| V129-009 | Custom baseline | TBD | Low | Defer |
+M1 shared verified response calculations and constrained search; M2 integrate six features in existing pages; M3 regression, real-fit, browser and product acceptance. No new dependency or model refactor assumed; escalate if needed.
 
-Keep fixed four-week uniform weekly spend, same total budget across plans, existing default baseline, two channels, pinned model and dependencies. Editable model settings remain v1.3. No production integrations, automated spend, profit optimization or LLM.
+| AC | Pass condition / evidence |
+| --- | --- |
+| AC01 | On valid positive budget, candidate allocations sum to exact total cents; satisfy both channel share and historical weekly bounds after rounding. Test zero, contradictory bounds, boundary-only feasible solutions, cent rounding and no feasible allocation. |
+| AC02 | Independent exhaustive reference search over the documented candidate set agrees on objective maximum within documented floating-point tolerance (proposed relative 1e-9, absolute USD 1e-6), with deterministic ties. Test interior, boundary and tied objectives. |
+| AC03 | Candidate, baseline and manual comparisons use same posterior draws and evaluator; paired mean and 5th/95th percentiles agree with independent calculation; identical allocation gives exact zero. Historical replay maintains existing tolerance. |
+| AC04 | Response chart and local $1 metric reconcile with independent same-fit calculations in USD, including carryover, zero spend and support boundary; per-draw interval calculated before summarization. Failed diagnostics/replay suppress new actionable analysis. |
+| AC05 | Lag weights match normalized posterior alpha powers; means sum to one within 1e-9; intervals finite and within [0,1]; correct lag labels. |
+| AC06 | Missing/failed diagnostics, infeasible or invalid inputs, unsupported/unknown joint support, extrapolated baseline, zero-crossing interval and nonfinite calculations cannot produce strong reallocation advice; old manual warning behavior preserved. |
+| AC07 | Browser review shows concrete recommended allocation, baseline comparison, assumptions, risk, next step and verification guidance. No separate assumptions expander; settings read-only, configuration before assumptions, warnings visible. |
+| AC08 | Re-run all 49 existing regression behaviors, pip check, four sequential Chrome flows and seven original CSV cases; add targeted tests and new real-fit/browser workflows covering six features and negative paths. Existing same-fit report and manual comparison parity preserved. Test updates for intentional UI label changes must preserve semantic assertions. |
+| AC09 | Budget/constraint edits never refit; changing data/fit invalidates downstream state; search candidate invalidates on budget/constraints changes; manual override/reset behaves predictably; exact displayed dollar totals reconcile. |
+| AC10 | Existing three-page workflow remains; proposed performance acceptance on baseline Apple M2 pinned environment: after verified response is ready, ten warm optimization runs on built-in synthetic data, median <=2 s, max <=5 s (record times, separate cold verification and fitting); no measured evidence yet. Owner walkthrough verifies discoverability and comprehension, not real merchant validation. |
 
-Technical proposal: reuse planning.Response.total(), compare(), verified_response(), allocation() and outside(). Search feasible allocations at 0.1 percentage-point resolution (at most 1001 regular grid points), include feasible boundaries and exact baseline when applicable, preserve cents and check constraints after rounding. Maximize posterior mean modeled paid-media revenue over four weeks; not a global continuous or business optimum. Candidate channel min/max shares and historical weekly spend bounds constrain search. If baseline is out of range, surface limited evidence and hold action advice even if a feasible candidate exists. Handle zero budget, empty feasible sets, ties, stale fits, invalid inputs, failed diagnostics, numerical errors and uncertainty. Retain manual comparison; distinguish model-best candidate from actionable recommendation. A paired interval including zero or material support risk precludes strong reallocation advice. Per-channel historical ranges do not guarantee joint support; evaluate joint-support safeguards before scope approval. No fit on budget edits.
+Complexity estimates are static code-review judgments, not measured engineering hours. Proposed numerical/support/performance details above are Product Lead defaults, not separately Owner-approved technical commitments; review feasibility and escalate material changes at authorized kickoff. No runtime tests or benchmarks performed for this planning record. Product Lead reviews actual evidence, Owner accepts and authorizes merge separately.
 
-Use shared verified posterior response semantics for curves and marginal returns: default reference recent four-week spend, explicitly labeled historical carryover and horizon, original USD, per-draw finite perturbation with defined increment and support checks, central 90% intervals. Show normalized lag weights and uncertainty, not revenue shares. Merge read-only settings with assumptions below; keep material warnings visible. Extend existing deterministic decision and verification guidance with specific allocations, rationale, uncertainty and bounded test proposal; no causal claims.
-
-Milestones: (1) shared response calculations, constrained search and unit checks; (2) existing three-page merchant UI integration and decision guidance; (3) integration/regression, sequential browser and Owner acceptance. No new pages assumed.
-
-Draft acceptance: feasible exact-cent allocations; best candidate at documented search resolution; paired posterior comparison; consistent response/marginal/planning semantics; real fitted lag weights; safe blocked/inconclusive/unsupported states; actionable explanation and verification guidance; preserve existing 49-test regression behaviors (rerun baseline and extend tests); no stale fit/refit on budget edit; low cognitive load. Benchmark search latency and define measurable performance and test criteria before implementation approval. Estimates are static code-review judgments, not measured effort or performance. No development authorized.
+**State: scope confirmed; planning only. No implementation authorization, no runtime change, no release commitment.**
