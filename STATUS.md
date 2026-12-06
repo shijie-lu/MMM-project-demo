@@ -127,3 +127,10 @@ Owner approved UI/UX refinement with functional parity following page-by-page de
 - Implemented FT-005 through FT-009 and Channel Analysis formatting from FT-013. Merchant results use existing verified posterior draws, show signed amounts when proportions would obscure a subtraction, and display readiness and sampling separately. The weekly fit and reconciliation remain available for engineering. Validation, fitting, planning, decision rules and pins match the base.
 - Baseline `pip check` and all 36 original tests passed. Branch `pip check` and all 41 tests passed with zero skips. Chrome full smoke, planning-only, readiness and Decision Insights passed sequentially. The initial concurrent Chrome fits timed out, with no remaining blocker after the sequential rerun. Comparing both report functions against the same real synthetic fit gave exact parity for every pre-existing field.
 - [Acceptance results, commands and screenshots](docs/wp-02-acceptance.md). Product Lead review is next. WP-03 is pending that review.
+
+## MVP v1.2 WP-03 · 2026-12-06
+
+- WP-02 passed Product Lead review and merged in PR #11. WP-03 started from `origin/main` at `7d8eab81c6ea4657a1769899932c6ae4ca6d0f22`.
+- Implemented FT-010, FT-011, FT-012 and remaining Budget Planning formatting from FT-013. The numeric inputs still drive the existing allocation and comparison. Validation, fitting, planning calculations, decision rules and dependency pins match the base.
+- Baseline `pip check` and all 41 tests passed. Branch `pip check`, all 45 tests and the separate four-test targeted run passed with zero skips. Full smoke, planning-only smoke, readiness and Decision Insights passed in Chrome, with model-bearing workflows run in series. On one shared real synthetic fit, seven cases matched the baseline exactly at raw precision across both allocations, range flags, posterior summaries and decisions.
+- [Acceptance results, reproducible commands and screenshots](docs/wp-03-acceptance.md). No remaining execution blocker. The next action is Product Lead review of WP-03, followed by separately authorized final integration and acceptance.
