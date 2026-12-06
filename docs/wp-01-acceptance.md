@@ -1,6 +1,9 @@
 # MVP v1.2 WP-01 acceptance evidence
 
-Engineering verification on 2026-12-06. Base was `origin/main` at `ed879401d0ddacd02b9db7b73aae88baea92c95a`, which contains the v1.2 specification on top of the accepted v1.1 app. WP-01 implements FT-001, FT-004 and Data-page formatting from FT-013. Product Lead review is pending.
+**Status:** Historical WP-01 evidence; Product Lead approved and PR #10 merged. Results below are from that work package. [Current status](../STATUS.md) · [Original record](https://github.com/shijie-lu/MMM-project-demo/blob/16e5bc81add7eccab7a1d39e0df0313c71262664/docs/wp-01-acceptance.md).
+
+
+Engineering verification on 2026-12-06. Base was `origin/main` at `ed879401d0ddacd02b9db7b73aae88baea92c95a`, which contains the v1.2 specification on top of the accepted v1.1 app. WP-01 implements FT-001, FT-004 and Data-page formatting from FT-013. Product Lead review was pending at the time of this run.
 
 ## Automated tests
 

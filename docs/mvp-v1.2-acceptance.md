@@ -1,6 +1,9 @@
 # MVP v1.2 final integration acceptance
 
-Engineering verification on 2026-12-06. The integration branch starts at `1f79e7f0918f092ffc3b970dc1f66f408db62dea`, which includes the Product Lead–approved work packages from PRs #10, #11 and #12. The comparison baseline is accepted v1.1 at `e84bb595d79456178fb13d88f7930c3fba9ee108`. Final Product Lead review and Owner product acceptance are pending.
+**Status:** Historical integration evidence; Product Lead approved and PR #13 merged. Owner subsequently accepted after polish and share fix; see STATUS for final state. [Current status](../STATUS.md) · [Original record](https://github.com/shijie-lu/MMM-project-demo/blob/16e5bc81add7eccab7a1d39e0df0313c71262664/docs/mvp-v1.2-acceptance.md).
+
+
+Engineering verification on 2026-12-06. The integration branch starts at `1f79e7f0918f092ffc3b970dc1f66f408db62dea`, which includes the Product Lead–approved work packages from PRs #10, #11 and #12. The comparison baseline is accepted v1.1 at `e84bb595d79456178fb13d88f7930c3fba9ee108`. At the time of this run, final Product Lead review and Owner acceptance were pending.
 
 ## Approved fine-tuning items
 
@@ -76,4 +79,4 @@ MMM_SMOKE_SCREENSHOTS=.spike-cache/v1.2-acceptance/full .spike-cache/browser/bin
 
 ## Limitations and handoff
 
-No open engineering blocker on the tested desktop environment. Fit times and diagnostics can vary. This is synthetic, desktop-only verification. Merchant usability, predictive accuracy on real data, causal lift and realized profit remain unverified. Final Product Lead review and independent Owner product acceptance remain pending.
+No open engineering blocker on the tested desktop environment. Fit times and diagnostics can vary. This is synthetic, desktop-only verification. Merchant usability, predictive accuracy on real data, causal lift and realized profit remain unverified. Final Product Lead review and Owner acceptance have since passed; see current STATUS.

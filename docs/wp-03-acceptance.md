@@ -1,6 +1,9 @@
 # MVP v1.2 WP-03 acceptance evidence
 
-Engineering verification on 2026-12-06. WP-03 starts from `7d8eab81c6ea4657a1769899932c6ae4ca6d0f22`, the merged WP-02 baseline. It implements FT-010, FT-011, FT-012 and the remaining applicable FT-013 presentation changes. Product Lead review is pending.
+**Status:** Historical WP-03 evidence; Product Lead approved and PR #12 merged. Results below are from that work package. [Current status](../STATUS.md) · [Original record](https://github.com/shijie-lu/MMM-project-demo/blob/16e5bc81add7eccab7a1d39e0df0313c71262664/docs/wp-03-acceptance.md).
+
+
+Engineering verification on 2026-12-06. WP-03 starts from `7d8eab81c6ea4657a1769899932c6ae4ca6d0f22`, the merged WP-02 baseline. It implements FT-010, FT-011, FT-012 and the remaining applicable FT-013 presentation changes. Product Lead review was pending at the time of this run.
 
 ## Automated checks
 

@@ -1,109 +1,49 @@
-# MMM product strategy — post-MVP memo
+# MMM product strategy — future hypotheses
 
-Date: 2026-12-05  
-Status: exploratory product hypotheses; customer validation pending. Limited demo implementations of #2 (explainability and verification guidance) and #3 (readiness) accepted in MVP v1.1; all other opportunities remain unimplemented.  
-Context: Attribuly AI Product Manager interview assignment. This is the candidate's product exploration, not an approved Attribuly roadmap. The accepted MVP scope remains frozen. See PRD.md, STATUS.md, DECISIONS.md, RESEARCH.md and DEMO-GUIDE.md for the actual project baseline.
+Current deliverable: accepted v1.2, frozen. v1.3 is deferred (D020). This is an independent product exploration, not an approved Attribuly roadmap. See [PRD](PRD.md), [status](STATUS.md), [research](RESEARCH.md), [delivery](docs/final-delivery.md).
 
-## 1. Executive summary and first principles
+## Objective and evidence
 
-Merchants do not fundamentally need MMM; they need better marketing capital allocation and ultimately more contribution profit. The question is where the next dollar creates the greatest additional profit, not which channel receives the most historical attribution credit.
+Merchants need better marketing capital allocation and ultimately more contribution profit, not MMM for its own sake. The counterfactual is unobservable. Attribution describes journeys and credit; controlled experiments provide stronger local causal evidence; MMM uses aggregate variation, assumptions and priors to estimate response and uncertainty. They complement one another.
 
-The counterfactual (what would have happened under a different marketing strategy) is unobservable. Conventional attribution describes observed journeys and allocates credit, but does not by itself establish incrementality. Well-designed randomized experiments provide stronger causal evidence but are costly, local and difficult to run continuously across all channels and spend levels. MMM uses aggregate historical variation, assumptions and prior information to estimate response curves, carryover, saturation, baseline and uncertainty. It is a pragmatic complement to experiments and attribution, not inherently the optimal solution.
+Historical average modeled iROAS is not marginal iROAS. With fixed budget, equal margins, suitable concavity and no binding constraints, an interior optimum equalizes marginal returns; with flexible budget, optimize expected incremental contribution profit net of spend. Real objectives also depend on margins, inventory, cash and downside.
 
-Average iROAS describes historical average incremental revenue per advertising dollar; marginal iROAS describes the incremental return to additional spend. At a fixed budget with equal contribution margins and no additional constraints, an interior optimum equalizes marginal returns across active channels under suitable concavity assumptions. With flexible spend, optimize expected incremental contribution profit net of marketing cost, not simply ROAS. Real objectives must reflect margins, inventory, cash and risk.
+Confounding, endogenous spend, omitted variables, collinearity, regime changes and model/priors can produce different decompositions even with good historical fit. Sampling diagnostics and posterior intervals are conditional evidence, not causal proof. Cross-model agreement is corroboration, not independent proof. Avoid leakage and before/after sales as sole causal evidence.
 
-## 2. Fundamental limitations
+| Validation layer | Evidence needed |
+| --- | --- |
+| Technical | Correct ingestion, calculations, diagnostics, reproducibility, workflow; demonstrated on synthetic v1.2 |
+| Model | Time holdouts, sensitivity, reasonable response, independent experiment calibration where available |
+| Business | Compare MMM-assisted policy with relevant business-as-usual under comparable conditions; prespecify objective, budget, minimum meaningful effect, power, duration, spillover and downside; randomize where feasible, otherwise disclose weaker assumptions |
 
-- Omitted variables, confounding, endogenous spend decisions, correlated channels and insufficient independent variation can make causal effects poorly identified.
-- The weather forecasting analogy captures uncertainty and complex dynamics, but MMM lacks comparably stable physical laws. The financial quantitative-model analogy better captures non-stationarity and regime change. Unlike a passive forecaster, a merchant can intervene in its own marketing system to generate evidence.
-- Different decompositions can fit the same historical revenue while giving materially different recommendations. Priors and posterior intervals are conditional on model assumptions; convergence, R-hat, no divergences and good fit do not establish causal validity.
-- Time-based holdouts can test prediction under observed spend; synthetic recovery can test known simulated effects; historical replay can verify calculation consistency. None directly establishes the realized return of a budget allocation never executed. Avoid leakage and do not use the model's own counterfactual prediction as proof of its value.
-- A simple before/after comparison is confounded by demand, competition, promotions, creative and other changes. Cross-model agreement is corroboration, not independent causal proof, especially when inputs or biases overlap.
+North star: independently validated incremental contribution profit from assisted decisions, net of relevant costs. Supporting metrics: decision time, adoption, retention, willingness to pay, risk, execution success and measured lift. Predicted lift is not realized lift.
 
-## 3. Product acceptance and evidence
+## Seven opportunities (not approved)
 
-The product need not find a global optimum or guarantee each cycle improves. It should demonstrate that its decision policy outperforms a relevant existing policy over time, net of implementation and experimentation costs, within acceptable downside risk. The benchmark is the original strategy under comparable conditions, not the previous period's raw sales.
+| # | Direction | Product hypothesis and guardrail |
+| --- | --- | --- |
+| 1 | AI Decision & Execution | Reconcile MMM, attribution and other analyses across definitions, horizons and evidence; explain disagreements rather than average incompatible estimates. Constrained optimization and merchant-approved one-click execution only with authorized APIs, caps, preview, audit, rollback where supported and failure handling. |
+| 2 | Explainability & Verification | Explain recommendation, uncertainty, assumptions, downside and verification; abstain when weak. v1.2 implements limited decision guidance, not validation or response-curve UI. |
+| 3 | Data Readiness | Detect data coverage, variation, collinearity, controls and measurement problems; guide corrections or alternative analyses. v1.2 implements bounded weekly input checks and score; broader integration/outlier/measurement checks deferred. |
+| 4 | Model Health | Monitor out-of-sample errors, drift, data quality, range and sensitivity; suspend risky advice. Retraining cannot remove missing confounders. |
+| 5 | Active Learning | Bounded designed experiments for expected decision value; balance exploration/exploitation, cost, power, carryover and downside; feed independent results back. Not guaranteed gradient descent. |
+| 6 | Business-aware optimization | Use margins, inventory, SKU, LTV, cash, returns and fulfillment where reliable; validate objective, not revenue/ROAS alone. |
+| 7 | Cross-merchant evidence | Authorized comparable cohorts for benchmarking, outlier review, hierarchical partial pooling and prior learning; held-out merchant transfer tests, avoid leakage and negative transfer; stratified policy experiments for business value. Peers alone do not establish a control group. |
 
-Three levels:
-1. Technical: correct ingestion, calculations, diagnostics, reproducibility and stable workflows. The accepted synthetic MVP demonstrates this level and some model diagnostics; it does not establish merchant-level causal or commercial validity.
-2. Model: time-based holdouts, reasonable response curves, sensitivity to assumptions and priors, uncertainty disclosure, calibration against independent experiments where available.
-3. Business: compare MMM-assisted decisions against business-as-usual using randomized geo/market or merchant-level policy tests where feasible. Predefine outcome, budget constraints, eligibility, minimum commercially meaningful effect, sample size/power, duration, spillover risks and guardrails. Estimate effects and uncertainty; no guarantee for every merchant. If randomization is infeasible, matched comparisons or quasi-experiments can provide weaker evidence with explicit assumptions.
+Potential data moat: authorized pooled evidence and independently measured outcomes improve decisions and adoption, contingent on data rights, confidentiality, privacy, consent and validated generalization. No raw merchant data sharing.
 
-North star: validated incremental contribution profit attributable to product-assisted decisions, net of relevant costs. Supporting metrics: decision time, adoption, execution success, retention, willingness to pay, risk and experimental lift. Predicted lift is not realized lift.
+Conceptual architecture: ingestion/readiness + authorized peer evidence → MMM/attribution/other models → AI decision agent and constrained decision engine → explainable recommendation → approval/execution → measurement and model feedback. Risk controls throughout. Historical priorities: readiness/explainability first; cross-model decision and monitoring next; learning/profit optimization later; cross-merchant feasibility in parallel. **All inactive beyond delivered v1.2; priorities require customer discovery.**
 
-## 4. Seven product opportunities
+## Discovery questions
 
-These are strategic hypotheses, not approved production features. Limited demo implementations of #2 and #3 were accepted in v1.1; see the implementation note below.
+Who owns budgets, decision cadence, current tools and strongest unmet need? What data, integrations, experiments and peer-data permissions exist? How should MMM fit attribution? What outcomes, risk and evidence justify adoption and price? Is the goal insight, recommendation, execution or a validated learning loop?
 
-### 1. AI Decision & Execution (candidate-originated)
-Compare MMM, attribution and other available Attribuly analyses horizontally through an AI Agent. Reconcile metric definitions, time horizons, evidence quality and disagreements instead of averaging incompatible estimates. Produce an explainable next-period budget plan and one-click deployment after merchant approval. Use deterministic constrained optimization and authorized execution APIs; enforce spend caps, previews, audit logs, rollback where supported and failure handling. Value: shorter analysis-to-action workflow.
+## Design principles
 
-### 2. Explainability & Verification
-Explain why a recommendation differs from current spend, supporting and conflicting evidence, expected incremental outcome, uncertainty, assumptions, risks and how to test it. Example: a channel may be near saturation even though its average ROAS is high. Show downside and abstain when evidence is weak. Build trust before use with credible case studies, during use with bounded changes and approval, and after use with independent outcome measurement. Explanation alone is not proof.
+Intuitiveness, calibrated trust, business relevance, actionability and risk awareness. Keep cognitive load low; organize by semantic blocks. Do not hide material uncertainty or introduce raw parameters by default.
 
-### 3. Data Readiness Assessment
-Assess history length, completeness, channel variation and collinearity, controls, outliers, measurement consistency and suitability before fitting. Explain what is missing and how to improve readiness. Automate data integration where authorized. Route unsuitable merchants to simpler analytics or experiments rather than forcing MMM. Thresholds require validation.
+## Future handoff
 
-### 4. Model Health Monitoring
-Monitor out-of-sample residuals, data quality, spend extrapolation, drift and parameter sensitivity. Distinguish data problems from regime changes; predictive error is a warning, not a causal diagnosis. Reassess or recalibrate as appropriate; suspend risky execution when evidence deteriorates. Retraining alone cannot fix missing confounders.
+Read [inactive v1.3 plan](docs/mvp-v1.3-planning.md) if Owner explicitly reopens it. It preserves saturation/adstock visualization and evaluation-only advanced configuration/optimizer. No current implementation authorization. For the final interview use [demo guide](DEMO-GUIDE.md); distinguish working demo from future hypotheses.
 
-### 5. Active Learning & Experimentation
-Use bounded, gradual budget adjustments and designed experiments to learn response curves and validate important decisions. Balance exploitation of expected profit with exploration for information value; choose experiments by expected decision value, cost and risk. Small changes are not automatically informative or causal; design controls, power and timing around carryover. Feed independent evidence back into the model. This is analogous to iterative optimization, not guaranteed gradient descent on a stationary objective.
-
-### 6. Business-Aware Optimization
-Include contribution margins, SKU availability, inventory, cash constraints, LTV, returns, fulfilment and merchant goals where reliable data exist. Optimize expected business profit subject to practical constraints rather than maximizing revenue or ROAS in isolation. Validate the chosen objective with customers.
-
-### 7. Cross-Merchant Benchmarking & Validation (candidate-originated)
-Use authorized, comparable merchant data for three distinct purposes:
-- Benchmark model estimates against similar merchants by category, scale, geography, season and channel mix. Investigate outliers rather than treating the peer median as truth.
-- Explore hierarchical Bayesian partial pooling and empirically informed priors to improve sparse-data estimates; test transferability on held-out merchants, avoid leakage and negative transfer. This cannot create causal identification from absent evidence.
-- Test product value across merchants: stratified random assignment to MMM-assisted versus existing decision policy, with prespecified profit metrics and follow-up. If only observational data are available, disclose selection bias and limitations. Comparable merchants alone are not a control experiment.
-
-A potential data moat arises from accumulated authorized data and independent experimental results improving decisions and attracting more merchants. This is contingent on data rights, privacy, commercial confidentiality, comparability and demonstrated generalization. Use access controls, aggregation and appropriate consent; do not expose another merchant's raw data.
-
-## 5. Architecture and prioritization
-
-Data ingestion/readiness + authorized peer evidence -> MMM / attribution / other models -> AI decision agent and constrained decision engine -> explainable recommendation -> merchant approval and deployment -> measurement, experimentation and model feedback. Monitoring and risk controls span the entire pipeline.
-
-Preliminary priorities (not validated estimates):
-- P0: #2 explainability/verification and #3 readiness.
-- P1: #1 cross-model decision/execution and #4 health monitoring. Stage execution behind safety and permissions.
-- P2: #5 active learning and #6 business-aware optimization.
-- Strategic: #7 cross-merchant evidence; investigate feasibility early, implement in stages.
-
-The accepted v1.1 demo is frozen; do not reopen it to implement additional ideas. First establish customer problem and fit: who owns budget allocation, how often decisions occur, what existing tools or agencies already do, whether sufficient data and budget variation exist, and what incremental value justifies adoption and price. Priorities may change after discovery.
-
-## 6. Questions for the CEO
-
-- Which merchant segment has the strongest unmet cross-channel allocation problem? What are current workflows and decision cadence?
-- What actual data, integrations, experimental tools and cross-merchant permissions are available?
-- What is the intended MMM scope and relationship to existing attribution and other products?
-- What evidence would convince customers and the company that MMM improves decisions? What business metric and risk tolerance matter?
-- Is the near-term goal insight, recommendation, execution or a validated learning loop? What deployment and commercial constraints apply?
-
-## 7. Interview cheat sheet
-
-- Why MMM: counterfactual problem; experiments strong but costly; historical modeling scales under assumptions.
-- Why not trust fit alone: prediction is not causation; priors, confounding, drift and identifiability.
-- Acceptance: outperform business-as-usual in expected long-term contribution profit, not every period or theoretical global optimum.
-- Three discussion anchors: cross-model AI decision and one-click execution; explainability and independent validation; cross-merchant benchmarking, pooling and policy experiments.
-- Strategic thesis: don't build a better MMM alone; build a better marketing decision system.
-- Separate demonstrated synthetic MVP capabilities from unvalidated future product hypotheses.
-
-## 8. Session handoff
-
-The three v1.2 UI work packages have merged. Product Lead approved the [integration evidence](docs/mvp-v1.2-acceptance.md). Review the [bounded Owner polish](docs/mvp-v1.2-owner-polish-acceptance.md) with the Product Lead and confirm Owner re-acceptance before treating v1.2 as frozen. The opportunities in this memo remain separate from the v1.2 demo.
-
-Read PRD.md, STATUS.md, DECISIONS.md, RESEARCH.md, DEMO-GUIDE.md and this memo from the repository. Act as Product Lead and interview coach. Continue product walkthrough, MMM first principles and business value, design/decision review, strategy discussion, CEO demo rehearsal and mock interview. Use concise, practical coaching and challenge assumptions. No feature development or modification of the accepted MVP unless explicitly requested.
-
-## 9. Accepted v1.1 demonstration update · 2026-12-05
-
-The candidate authorized two narrowly scoped extensions to the previously accepted v1.0: #3 Data Readiness Assessment (PR #6) and #2 Decision Explainability with verification guidance only (PR #7). Both are merged and the demo is frozen again. See [integration acceptance](docs/mvp-v1.1-acceptance.md) and STATUS.md. Codex reported 32 passing tests and integrated Chrome verification on synthetic data. The broader strategic opportunities, actual experimentation and commercial validation remain hypotheses. No AI agent, automatic deployment or cross-merchant model has been implemented.
-
-
-## v1.2 final freeze handoff · 2026-12-06
-Owner accepted the v1.2 demo after final polish and one-decimal share verification. Accepted application baseline: `98f424cefe8ab972f1914314d959598e82dff860`. See STATUS.md for current acceptance record. This supersedes the pending re-acceptance language in section 8. No additional development is authorized. Pending PR #9 records future v1.3 saturation/adstock visualization planning; reconcile against current main before merge. Interview preparation may resume at Owner direction.
-
-
-## Final delivery direction · 2026-12-06
-Owner directs finish-up at v1.2, not v1.3 planning or development. This supersedes the previous next-stage handoff. Future ideas are preserved as [inactive research](docs/mvp-v1.3-planning.md); original PR #9 is superseded. Merchant information principles remain: intuitiveness, calibrated trust, business relevance, actionability and risk awareness, with low cognitive burden. Interview discussion may use these ideas as hypotheses, not implemented capabilities. See [final delivery guide](docs/final-delivery.md).
+[Original full strategy and interview discussion record](https://github.com/shijie-lu/MMM-project-demo/blob/16e5bc81add7eccab7a1d39e0df0313c71262664/PRODUCT-STRATEGY.md).

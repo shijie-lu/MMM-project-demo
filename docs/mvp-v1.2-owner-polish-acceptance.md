@@ -1,6 +1,9 @@
 # MVP v1.2 Owner polish acceptance
 
-Engineering verification on 2026-12-06 from `568625a14360d5558e4d82f4bfadf501fcdf6821`. The bounded [Owner scope](mvp-v1.2-owner-polish.md) follows merged v1.2 engineering acceptance. Product Lead review and explicit Owner re-acceptance remain pending.
+**Status:** Historical PR #16 evidence; Product Lead approved and merged. PR #17 subsequently resolved the share-only OA-003 issue; one-decimal share is now accepted, budget fallback remains. Owner accepted v1.2. [Current status](../STATUS.md) · [Original record](https://github.com/shijie-lu/MMM-project-demo/blob/16e5bc81add7eccab7a1d39e0df0313c71262664/docs/mvp-v1.2-owner-polish-acceptance.md).
+
+
+Engineering verification on 2026-12-06 from `568625a14360d5558e4d82f4bfadf501fcdf6821`. The bounded [Owner scope](mvp-v1.2-owner-polish.md) follows merged v1.2 engineering acceptance. At the time of this run, Product Lead review and Owner re-acceptance were pending.
 
 ## Approved items
 
@@ -88,4 +91,4 @@ MMM_SMOKE_SCREENSHOTS=.spike-cache/owner-polish/full .spike-cache/browser/bin/py
 
 ## Limitations and handoff
 
-The OA-003 editable resting format is the open presentation decision. The fallback keeps exact state and cent arithmetic. Sampling diagnostics and fit time can vary. Acceptance evidence is synthetic and the visual review covers desktop Chrome at 1440 px. Merchant usability, real-data predictive accuracy, causal lift and realized profit remain unverified. Product Lead review and Owner re-acceptance are next.
+The OA-003 editable resting format was the open presentation decision at this stage; PR #17 later resolved the share display. The fallback keeps exact state and cent arithmetic. Sampling diagnostics and fit time can vary. Acceptance evidence is synthetic and the visual review covers desktop Chrome at 1440 px. Merchant usability, real-data predictive accuracy, causal lift and realized profit remain unverified. Product Lead review and Owner re-acceptance have since passed.

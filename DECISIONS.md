@@ -1,19 +1,21 @@
 # Product & Engineering Decision Log
 
+**Current status:** v1.2 accepted and frozen (D019); v1.3 deferred (D020). Entries preserve their original decision-time status, not open tasks. D013–D018 were implemented and accepted; D018 supersedes only the share portion of D017. See [STATUS](STATUS.md) for current evidence and [pre-cleanup chronology](https://github.com/shijie-lu/MMM-project-demo/blob/16e5bc81add7eccab7a1d39e0df0313c71262664/STATUS.md) for historical evidence cited below.
+
 Purpose: record why material decisions were made, alternatives, trade-offs, evidence and revisit triggers. This is an objective project record, not a private interview memo. Dates below indicate initial log entry (2026-12-05), not necessarily original decision date. Evidence from Codex's local runs is reported evidence unless independently reproduced.
 
 ## D001 — Reuse PyMC-Marketing
 - Origin: CEO's requested PyMC direction, as reported by Owner; ChatGPT proposed PyMC-Marketing.
 - Problem / alternatives: implement MMM ourselves, use another framework such as Meridian, or reuse PyMC-Marketing.
 - Decision / trade-off: reuse PyMC-Marketing to focus on product workflow and established model components; accept library/version constraints and the need to understand statistical assumptions.
-- Evidence: M1 real four-chain fit on synthetic data, pinned environment; [PR #1](../../pull/1), README, STATUS.
+- Evidence: M1 real four-chain fit on synthetic data, pinned environment; [PR #1](https://github.com/shijie-lu/MMM-project-demo/pull/1), README, STATUS.
 - Revisit if supported APIs, performance, calibration or production constraints become inadequate.
 
 ## D002 — Streamlit for prototype
 - Origin: ChatGPT proposal within Owner's Python/Codex workflow.
 - Alternatives: custom frontend/API or Streamlit.
 - Decision / trade-off: use Streamlit for a fast local end-to-end Python demo; accept UI flexibility and production architecture limitations.
-- Evidence: M2 local app and reported Chrome smoke tests; [PR #2](../../pull/2).
+- Evidence: M2 local app and reported Chrome smoke tests; [PR #2](https://github.com/shijie-lu/MMM-project-demo/pull/2).
 - Revisit after merchant pilot or when existing product integration requires a different architecture.
 
 ## D003 — Validate technical feasibility before UI

@@ -1,24 +1,22 @@
 # Agent working agreement
 
-- Owner: user. Product/research lead: ChatGPT. Implementation: Codex. GitHub is the shared source of truth.
-- Minimize owner cognitive load. Make reversible decisions independently; escalate material scope, cost, security, or business tradeoffs.
-- Read README.md and STATUS.md before work. Update STATUS.md after each task, including tests, blockers, decisions and next action.
-- Do not invent research findings or model outputs. Clearly label synthetic data. Never imply observational MMM proves causality.
-- Proposed stack: Python, PyMC-Marketing, Streamlit; verify compatibility and pin dependencies before implementation.
-- Keep MVP small; no production integrations or automated ad spend changes without approval.
-- Use branches and reviewable commits for implementation. Never overwrite unrelated local work or commit secrets.
-- Include reproducible run instructions and tests. Report actual test outcomes, not assumed success.
-- Do not begin feature implementation until product scope and acceptance criteria are recorded.
+Owner = user; ChatGPT = product/research lead and reviewer; Codex = implementation and testing. GitHub committed main is the shared source of truth, not uncommitted local files.
 
-## Commit provenance
-- ChatGPT-authored changes: prefix every commit subject with `[ChatGPT]` (including review/merge commits created by ChatGPT). Example: `[ChatGPT] Define Milestone 3 acceptance criteria`.
-- Codex-authored changes: prefix every commit subject with `[Codex]`. Prefix PR titles with `[Codex]` as well. Example: `[Codex] Implement CSV data validation`.
-- Owner-authored manual changes may use `[Owner]` or no prefix.
-- These prefixes identify the responsible workflow, not a separately authenticated identity. Keep existing GitHub account attribution and do not rewrite earlier commits or change global Git identity. When squashing a Codex PR through ChatGPT, use `[ChatGPT] Merge [Codex] ...` to preserve both roles.
-- Read the latest AGENTS.md from main at the beginning of every new task and apply these rules to subsequent commits; do not overwrite active uncommitted work.
+## Start and scope
 
-## Decision log maintenance
-- DECISIONS.md records material product and engineering decisions, alternatives, trade-offs, evidence and revisit conditions. Read it when relevant before a task.
-- ChatGPT records product/scope decisions and checks the log at milestone review. Codex records substantive engineering trade-offs, blockers and resolutions discovered during implementation in the feature branch before opening a PR. Owner is not expected to maintain the log manually.
-- Append only meaningful entries using the template; assign unique IDs against latest main and reconcile concurrent edits without losing entries. Distinguish Owner direction, ChatGPT proposals and Codex implementation evidence. Mark planned or unverified outcomes honestly. Ordinary bug fixes and routine tasks belong in PRs/STATUS.md instead.
-- If a decision changes, add a superseding entry referencing the previous ID. Keep private interview preparation separate.
+- Read latest AGENTS, README and STATUS before each task. v1.2 is accepted/frozen; v1.3 is deferred. No feature work without explicit Owner approval, recorded scope and acceptance criteria.
+- Minimize Owner cognitive load. Make reversible decisions independently; escalate material scope, cost, security or business tradeoffs.
+- Keep prototype small. No production integration or automated spend without approval. Do not invent evidence or imply observational MMM proves causality. Label synthetic data.
+- Preserve pinned Python/PyMC-Marketing/Streamlit environment, verify compatibility before changing dependencies. Keep private data/secrets out of Git and shared caches.
+
+## Implementation and review
+
+Use branches and reviewable commits/PRs; never overwrite unrelated work. Codex runs reproducible checks, reports actual results/limitations, updates STATUS and relevant docs; ChatGPT reviews scope/evidence before merge. Do not claim independent execution unless done. Owner confirms product acceptance. See [technical reference](docs/technical-reference.md) and [inactive v1.3 handoff](docs/mvp-v1.3-planning.md).
+
+## Provenance and decisions
+
+- Prefix ChatGPT commits (including merges) with `[ChatGPT]`; Codex commits and PR titles with `[Codex]`; Owner manual work may use `[Owner]` or no prefix. Squashing a Codex PR through ChatGPT: `[ChatGPT] Merge [Codex] ...`.
+- Prefixes identify workflow, not separately authenticated identities. Preserve existing GitHub attribution; do not rewrite commits or global Git identity.
+- DECISIONS.md is append-only for material choices: unique IDs against latest main, alternatives, tradeoffs, actual evidence and revisit triggers. Superseding choices cite older IDs; reconcile concurrent entries without losing history. ChatGPT records product decisions; Codex records substantive engineering tradeoffs before PR. Routine fixes belong in PR/STATUS; Owner need not maintain logs. Keep private interview preparation separate.
+
+[Original working agreement](https://github.com/shijie-lu/MMM-project-demo/blob/16e5bc81add7eccab7a1d39e0df0313c71262664/AGENTS.md).

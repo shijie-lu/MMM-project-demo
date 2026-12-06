@@ -12,4 +12,4 @@ These are the original seven synthetic files used by the Owner on 2026-12-06, no
 | 06_blocked_missing_column.csv | 78 | Missing social_spend; blocked |
 | 07_blocked_duplicate_week.csv | 79 | Duplicate weekly record; blocked |
 
-Expected readiness checks are based on the existing validator. Sampling results and runtime may vary; planning must follow the actual diagnostics, not a hard-coded expected fit outcome. These fixtures support the [Owner polish specification](../../../docs/mvp-v1.2-owner-polish.md). No new fitting or regression tests were run as part of uploading the files.
+Expected readiness checks are based on the existing validator. Sampling results and runtime may vary; planning must follow the actual diagnostics, not a hard-coded expected fit outcome. These fixtures support the [Owner polish specification](../../../docs/mvp-v1.2-owner-polish.md). The archive itself did not rerun tests. All seven originals were later exercised in PR #16; see [Owner polish acceptance](../../../docs/mvp-v1.2-owner-polish-acceptance.md) for observed diagnostics and outcomes. Do not require identical future fit times or diagnostics.

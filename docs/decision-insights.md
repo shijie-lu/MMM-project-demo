@@ -15,39 +15,6 @@ Spend-range flags are evaluated for each channel in both plans. For a distinct c
 
 The result card shows the mean change and central 90% interval against zero. Its dollar amounts use cents. If an interval excludes zero but a displayed endpoint rounds to $0.00, a note explains that the decision uses unrounded values. Decision Insights gives the conclusion, why, and the next step. The interval describes parameter uncertainty conditional on the model and excludes observation noise. Spend inside observed channel ranges can still be poorly supported as a joint allocation. The estimates address modeled paid-media revenue within the four-week horizon. Total sales, contribution profit, realized incrementality and causal lift need separate evidence. The guidance suggests a bounded, independently measured comparison when feasible. No experimentation or deployment is performed.
 
-## Reproduce the checks
+## Verification
 
-Use the pinned environment from the [README](../README.md). Start the app at port 8514, then run the Chrome workflow from the repository root in a separate shell.
-
-```sh
-python -m unittest discover -s tests -v
-python -m streamlit run app.py --server.address 127.0.0.1 --server.port 8514
-```
-
-```sh
-python spike.py --data-only synthetic_weekly.csv
-python3.12 -m venv .spike-cache/browser
-.spike-cache/browser/bin/python -m pip install playwright==1.65.3
-MMM_DECISION_SCREENSHOTS=.spike-cache/wp-03/decision .spike-cache/browser/bin/python tools/browser_decision_insights.py
-```
-
-The browser check requires Google Chrome. It runs the pinned model twice, using the built-in synthetic example and an uploaded synthetic 56-week replacement that omits promotions and scales revenue by 1.15. The second fit's diagnostic outcome can vary by environment. Set `MMM_APP_URL` to change the app URL or `MMM_DECISION_SCREENSHOTS` to redirect the captures.
-
-See [WP-03 acceptance and newer screenshots](wp-03-acceptance.md).
-
-## Acceptance evidence · 2026-12-05
-
-The pinned environment passed all 28 tests, including 5 focused interpretation tests and the Streamlit quality-gate and invalidation assertions. The existing one-fit Chrome planning smoke test also passed. Historical replay in that run matched the fitted model to a maximum absolute difference of $1.36 × 10⁻¹².
-
-The real 78-week synthetic browser fit had 0 divergences, maximum R-hat 1.0080 and minimum bulk ESS 921.3. Both plans used a $7,102.85 budget for the comparisons below.
-
-| Proposed search share | Decision summary | Mean paired change and central 90% interval |
-| --- | --- | --- |
-| Reset to baseline | No allocation change | $0 ($0 to $0) |
-| 100% | [Inconclusive](screenshots/decision-insights/inconclusive.png) | −$502 (−$1,028 to +$35) |
-| 0% | [Plan A favored by model](screenshots/decision-insights/plan-a-favored.png) | −$5,634 (−$6,266 to −$4,989) |
-| 80% | [Plan B favored by model](screenshots/decision-insights/plan-b-favored.png) | +$636 (+$388 to +$881) |
-
-At $100,000, Chrome checked the [warnings for both plans](screenshots/decision-insights/both-plans-extrapolate.png) and the recommendation to hold off. Navigation preserved the active fit. Both a valid synthetic replacement before refitting and an invalid replacement cleared the previous comparison and displayed Assessment unavailable.
-
-The 56-week synthetic replacement fit had 0 divergences, maximum R-hat 1.0232 and minimum bulk ESS 197.3. Chrome verified that [Model caution](screenshots/decision-insights/model-caution.png) replaced the scenario estimates and directed the user to review sampling diagnostics. These synthetic runs verify the workflow and conditional interpretation. Merchant usability and causal calibration remain untested.
+Use current sequential Chrome commands in [README](../README.md). [WP-03 evidence](wp-03-acceptance.md) and [Owner polish evidence](mvp-v1.2-owner-polish-acceptance.md) contain scenario checks, raw-precision parity and screenshots. The earlier v1.1 numbers and screenshots remain in [original document](https://github.com/shijie-lu/MMM-project-demo/blob/16e5bc81add7eccab7a1d39e0df0313c71262664/docs/decision-insights.md); those are historical fits, not expected live results.

@@ -1,5 +1,8 @@
 # MVP v1.1 integration acceptance
 
+**Status:** Historical v1.1 integration report; accepted and superseded by v1.2. Results below are from that run. [Current status](../STATUS.md) · [Original record](https://github.com/shijie-lu/MMM-project-demo/blob/16e5bc81add7eccab7a1d39e0df0313c71262664/docs/mvp-v1.1-acceptance.md).
+
+
 Verified on December 5, 2026, in Chrome on the Apple M2 Mac with the pinned Python 3.12 environment. The integration merge at `1f7d7e8` includes Data Readiness from `origin/main` at `e785474` and Decision Explainability from PR #7. The merge completed without conflicts.
 
 ## Automated and browser checks
@@ -27,4 +30,4 @@ Verified on December 5, 2026, in Chrome on the Apple M2 Mac with the pinned Pyth
 
 Both modules use the existing page hierarchy and warning styles. Readiness addresses input quality, Model quality addresses sampling, and extrapolation addresses the proposed spend ranges. The explanatory copy was readable in the 1440 × 1200 desktop captures. Shared sampling and range checks continued to drive the existing outputs and the new decision text. No integration fixes were needed.
 
-Synthetic runs verify the workflow and conditional model interpretation. Sampling diagnostics can vary by environment. Merchant usability, predictive accuracy on real data, realized profit and causal lift remain unverified. The branch is ready for the Product Lead’s final merge review.
+Synthetic runs verify the workflow and conditional model interpretation. Sampling diagnostics can vary by environment. Merchant usability, predictive accuracy on real data, realized profit and causal lift remain unverified. The branch was ready for review at the time of this run.
