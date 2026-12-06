@@ -97,3 +97,10 @@ Read PRD.md, STATUS.md, DECISIONS.md, RESEARCH.md, DEMO-GUIDE.md and this memo f
 ## 9. Accepted v1.1 demonstration update · 2026-12-05
 
 The candidate authorized two narrowly scoped extensions to the previously accepted v1.0: #3 Data Readiness Assessment (PR #6) and #2 Decision Explainability with verification guidance only (PR #7). Both are merged and the demo is frozen again. See [integration acceptance](docs/mvp-v1.1-acceptance.md) and STATUS.md. Codex reported 32 passing tests and integrated Chrome verification on synthetic data. The broader strategic opportunities, actual experimentation and commercial validation remain hypotheses. No AI agent, automatic deployment or cross-merchant model has been implemented.
+
+
+## 10. Merchant-facing information principles and v1.3 review trigger · 2026-12-06
+
+Owner emphasizes intuitive presentation and merchant trust. Product Lead proposes five review criteria: intuitiveness (easy to understand), trustworthiness (transparent evidence and appropriately calibrated trust), relevance (serves a merchant business question), actionability (clear next step where appropriate), and risk awareness (material uncertainty and limitations remain visible). Use progressive disclosure for technical details; do not manufacture certainty or add information simply because it is available.
+
+**Deferred candidate — v1.3 planning reminder:** Before defining MVP v1.3 scope, remind Owner to evaluate a merchant-facing saturation/response curve for explaining diminishing marginal returns and budget trade-offs. The existing model already estimates geometric adstock decay and logistic saturation parameters; this candidate concerns presentation, not adding those mechanisms. Evaluate usefulness, cognitive load, posterior uncertainty, spend support, carryover assumptions, and honest labeling before approving implementation. Raw adstock/saturation parameters and adstock curve remain deferred. This is a review trigger, not a release commitment or authorization to implement. Do not reopen frozen v1.2 scope; complete its functional-parity acceptance first. See docs/mvp-v1.2-fine-tuning.md for active scope.
