@@ -135,4 +135,4 @@ M1 shared verified response calculations and constrained search; M2 integrate si
 
 Complexity estimates are static code-review judgments, not measured engineering hours. Proposed numerical/support/performance details above are Product Lead defaults, not separately Owner-approved technical commitments; review feasibility and escalate material changes at authorized kickoff. No runtime tests or benchmarks performed for this planning record. Product Lead reviews actual evidence, Owner accepts and authorizes merge separately.
 
-**State: development authorized on feature/v1.2.9, M1 first. Stop for review before M2. No runtime changes at kickoff, no release or merge approval.**
+**State: M1 approved by the Product Lead at `fee6fb5`. M2 is ready for Product Lead review on feature/v1.2.9. M3 release validation and Owner acceptance remain pending.** See [STATUS](../STATUS.md) and [M2 engineering acceptance](acceptance.md#v129-m2-engineering-acceptance).

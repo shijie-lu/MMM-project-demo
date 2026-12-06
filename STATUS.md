@@ -9,6 +9,10 @@
 
 ## v1.2.9 M1 handoff
 
-M1 engineering work is ready for Product Lead review. The clean development checkout started at `3557ff0` and matched the accepted v1.2 runtime. Baseline pip check and all 49 tests passed. The completed M1 suite passed all 61 tests. The synthetic real-fit benchmark met both warm latency targets, and seven same-fit manual comparisons matched the accepted evaluator exactly.
+The Product Lead approved M1 at `fee6fb5` on 2026-12-06, as confirmed by the Owner. The clean development checkout started at `3557ff0` and matched the accepted v1.2 runtime. Baseline pip check and all 49 tests passed. The completed M1 suite passed all 61 tests. The synthetic real-fit benchmark met both warm latency targets, and seven same-fit manual comparisons matched the accepted evaluator exactly.
 
-M1 delivers the shared response evaluator, marginal iROAS, saturation and adstock summaries, and constrained exact-cent search with joint-support screening. See the [M1 engineering acceptance report](docs/acceptance.md#v129-m1-engineering-acceptance) and [technical reference](docs/technical-reference.md#v129-m1-calculation-layer). Product Lead review is the next gate. M2 interface and lifecycle integration and M3 release validation remain pending.
+M1 delivers the shared response evaluator, marginal iROAS, saturation and adstock summaries, and constrained exact-cent search with joint-support screening. See the [M1 engineering acceptance report](docs/acceptance.md#v129-m1-engineering-acceptance) and [technical reference](docs/technical-reference.md#v129-m1-calculation-layer). That review authorized M2 product integration.
+
+## v1.2.9 M2 handoff
+
+M2 integrates all six approved features into the existing pages. It uses the M1 verified evaluator, keeps applied candidate cents separate from the editable share, and withholds action advice when support or uncertainty gates fail. All 68 tests passed with zero skips. See the [M2 engineering acceptance report](docs/acceptance.md#v129-m2-engineering-acceptance) for the actual sequential Chrome results and screenshots. Product Lead review is the next gate. M3 release validation and Owner acceptance remain pending.

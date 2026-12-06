@@ -19,7 +19,7 @@ def valid_delta(delta):
         return False
 
 
-def assess(delta=None, *, identical=False, model_caution=False, extrapolation=False):
+def assess(delta=None, *, identical=False, model_caution=False, extrapolation=False, support_risk=False):
     if model_caution:
         return Decision(
             "Model caution",
@@ -53,12 +53,15 @@ def assess(delta=None, *, identical=False, model_caution=False, extrapolation=Fa
             "over four weeks under the fitted model and scenario assumptions."
         )
         next_step = (
-            f"Use Plan {favored} as a candidate for a bounded evaluation against the other plan. "
-            "Review margin, cash and downside before changing spend."
+            "Keep the baseline for now and gather independent evidence before proposing a change."
+            if favored == "A" else
+            "Use Proposed as a candidate for a bounded evaluation against Baseline. Review margin, cash and downside."
         )
     if extrapolation and not identical:
         next_step = (
             "Keep spend decisions on hold. Adjust the scenario to bring both plans within historical weekly ranges "
             "where feasible, then reassess."
         )
+    if support_risk:
+        next_step = "Keep spend decisions on hold. Resolve the historical support limits before considering a reallocation."
     return Decision(summary, interval, next_step)

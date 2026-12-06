@@ -10,6 +10,7 @@ import streamlit as st
 from analysis_report import model_report, quality_caution
 from data_view import format_value
 from model_fit import fingerprint, fit_model
+from response_view import response_view
 
 
 CHANNEL_NAMES = {"search_spend": "Paid search", "social_spend": "Paid social"}
@@ -163,7 +164,7 @@ def render_report(report):
                 st.metric(label, format_value(estimate[0], **options) if estimate is not None else "Unavailable")
                 bounds = interval_text(estimate, **options).replace("$", r"\$")
                 st.caption(f"90% interval · {bounds}")
-        st.caption("Modeled iROAS is historical modeled contribution per dollar of observed included ad spend, conditional on the inputs and model assumptions. Marginal return and experimentally verified incrementality require separate evidence.")
+        st.caption("Modeled iROAS is historical modeled contribution per dollar of observed included ad spend, conditional on the inputs and model assumptions. The forward-looking marginal estimate below uses a separate four-week reference.")
 
     with st.container(border=True):
         st.subheader("Channel contribution")
@@ -185,26 +186,28 @@ def render_report(report):
                 ),
             } for row in report.channels])
 
-    with st.container(border=True):
+    with st.container(border=True, key="modeled_breakdown"):
         modeled_breakdown(report)
-    with st.expander("Model Assumptions"):
+
+
+def model_settings():
+    with st.expander("Model Settings & Assumptions"):
         st.markdown(
-            "- **Carryover.** Spend can affect revenue in the current week and the next three weeks. "
-            "Its modeled effect declines over time.\n"
-            "- **Diminishing returns.** Additional spend can have a smaller modeled effect as spending increases.\n"
-            "- **Baseline.** A constant captures background revenue and can absorb other revenue drivers. "
-            "It does not measure organic revenue.\n"
-            "- **Promotions.** When supplied, weekly promotion values account for a separate business factor "
-            "that can increase or decrease modeled revenue."
-        )
-    with st.expander("Advanced Model Settings"):
-        st.markdown(
+            "**Read-only configuration**\n\n"
             "- **Sampler.** PyMC-Marketing 1.5.0 with four sequential NUTS chains, 500 tuning steps and "
             "500 retained draws per chain, target acceptance 0.90 and seed 812.\n"
-            "- **Transformations.** Normalized four-week geometric adstock with zero prehistory, then logistic saturation.\n"
-            "- **Likelihood.** Identity link and Gaussian observation noise. The optional historical promotion control "
-            "has a signed linear contribution. The report intervals exclude observation noise. "
-            "The README describes the pinned priors."
+            "- **Transformations.** Normalized four-week geometric adstock with zero historical prehistory, "
+            "then logistic saturation.\n"
+            "- **Likelihood.** Identity link with Gaussian observation noise. The optional historical "
+            "promotion control has a signed linear contribution. The README describes the pinned priors.\n\n"
+            "**Assumptions and limits**\n\n"
+            "- **Carryover.** Spend can affect revenue in the current week and the next three weeks. "
+            "The four-week scenarios start from observed carryover and end after week four.\n"
+            "- **Diminishing returns.** As modeled exposure rises, an extra dollar can contribute less revenue.\n"
+            "- **Baseline.** A constant captures background revenue and can absorb other revenue drivers. "
+            "It cannot isolate organic revenue.\n"
+            "- **Uncertainty.** The central 90% intervals reflect fitted parameter uncertainty. "
+            "Observation noise, causal lift and realized profit require separate evidence."
         )
 
 
@@ -229,6 +232,11 @@ def channel_analysis(report, source, navigate):
         st.caption(f"Analysis completed in {run['seconds']:.2f} s")
         model_quality(report, run["report"].quality)
         render_report(run["report"])
+        if quality_caution(run["report"].quality):
+            st.warning("Marginal iROAS, saturation and adstock are unavailable until sampling diagnostics pass.")
+        else:
+            response_view(run, data)
+        model_settings()
         return
     model_quality(report, attempted=run is not None)
     if run:

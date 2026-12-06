@@ -120,4 +120,31 @@ The built-in **synthetic** fit had 0 divergences, max R-hat 1.0050 and min bulk 
 
 The engineering choices and limits are described in [D023](../DECISIONS.md#d023--search-the-exact-cent-grid-and-screen-both-plans-for-joint-support) and the [calculation reference](technical-reference.md#v129-m1-calculation-layer). The search covers the specified discrete points. The hull does not measure local evidence density or establish causal effects. Identical amounts count as no allocation change. The approved scope gives no separate minimum dollar or percentage threshold.
 
-M2 UI and state behavior (AC07 and AC09) and M3 sequential Chrome, original CSV and release verification (remaining AC08 and AC10 evidence) are pending. Evidence is from synthetic data on the pinned Mac environment. Product Lead review and Owner acceptance remain separate gates.
+At M1 handoff, UI and state behavior, sequential Chrome and release verification remained pending. The M2 report below records the integration evidence. Owner acceptance remains a separate gate.
+
+## v1.2.9 M2 engineering acceptance
+
+**Ready for Product Lead review.** M1 was approved at `fee6fb5`. M2 integrates the six approved features in Data, Channel Analysis and Budget Planning on `feature/v1.2.9`. The model, data validator, dependency pins and four-week planning contract retain the accepted behavior.
+
+| Check | Observed evidence |
+| --- | --- |
+| Pinned regression suite | 68 passed, zero skips. This includes all 61 M1 behaviors and seven new integration tests. `pip check` and `git diff --check` passed. |
+| Channel response, adstock and settings | A real built-in synthetic fit showed Search marginal iROAS of 1.55x (central 90% interval 1.46x to 1.64x) at $3,160.95. Switching to Social updated the curve and lag weights and showed its $3,941.90 reference. Charts expose accessible labels and the settings expander has no editable controls. |
+| Search and exact cents | The final built-in synthetic fit took 9.08 s. The default search reviewed 803 allocations. It selected $4,822.84 Search and $2,280.01 Social at $7,102.85 total, with a paired modeled change of +$841.23 (central 90% interval $667.77 to $1,016.20). A 55.13% Search cap produced $3,915.80 and $3,187.05. Proposed retained these exact cents with a displayed share of 55.1%, including after navigation and a no-op focus/blur. |
+| Provenance and invalidation | Manual share edit returned Proposed to a manual comparison with the saved candidate still visible. Budget and constraint edits invalidated the candidate. Tests also exercised reset, replacing the source, replacing the fit with the same data fingerprint, infeasible limits and a zero budget. Browser navigation and budget edits reused a single fit within each source. |
+| Decision gates | A 60% Search minimum made the baseline infeasible and withheld action advice even with a positive interval. A 20% manual Search share passed each channel's spend range and failed joint support, so action remained on hold. An 80% manual Search share stayed supported and showed bounded-evaluation guidance. In the Decision Insights Chrome flow, the replacement fit had 86 divergences, max R-hat 1.1591 and min bulk ESS 17.24, and planning was blocked. The Channel Analysis test also verifies suppression of the new response views for failed diagnostics. |
+| Browser regressions | Readiness, planning-only smoke, Decision Insights and full smoke ran sequentially in Chrome 158.0.8127.108 on Apple M2. They covered valid and invalid data, warning states, exact manual steps and reset, paired intervals and the signed promotion display. |
+
+### Desktop Chrome evidence
+
+- [Search marginal iROAS, saturation and extrapolation](screenshots/v1.2.9-m2/01-search-response.png)
+- [Social adstock lag weights](screenshots/v1.2.9-m2/02-social-adstock.png)
+- [Read-only Model Settings & Assumptions](screenshots/v1.2.9-m2/03-model-settings.png)
+- [Supported model-best candidate](screenshots/v1.2.9-m2/04-supported-candidate.png)
+- [Decision Insights and verification guidance](screenshots/v1.2.9-m2/05-decision-insights.png)
+- [Action withheld when Baseline violates constraints](screenshots/v1.2.9-m2/06-baseline-outside-constraints.png)
+- [Proposed displays exact applied cents](screenshots/v1.2.9-m2/07-proposed-exact-cents.png)
+
+Run `python -m unittest discover -s tests -v` in the pinned app environment and `python tools/browser_v129_m2.py` in the Playwright environment with the app running. See [README](../README.md) for the four browser regression commands. The [M1 calculation reference](technical-reference.md#v129-m1-calculation-layer) records the grid and hull tolerance. [D024](../DECISIONS.md#d024--keep-the-applied-allocation-with-the-fit-and-store-its-cents-separately) records the state and precision decisions.
+
+All M2 evidence uses synthetic inputs and desktop Chrome. Fit diagnostics and posterior outputs can vary between runs. Joint support is a coarse historical screen. Real merchant utility, causal lift, production behavior and release verification with the seven archived Owner CSV cases remain outside this M2 acceptance.

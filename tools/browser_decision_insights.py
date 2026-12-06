@@ -107,7 +107,7 @@ def run_workflow(page, screens):
     button("Upload a CSV").click()
 
     # Short synthetic history to exercise the existing diagnostic gate.
-    with Path("synthetic_weekly.csv").open() as fixture:
+    with (Path(__file__).resolve().parents[1] / "tests/fixtures/owner-csv/01_ready_78_weeks.csv").open() as fixture:
         rows = list(csv.DictReader(fixture))[:56]
     payload = io.StringIO()
     writer = csv.DictWriter(

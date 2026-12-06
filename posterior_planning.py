@@ -131,6 +131,12 @@ class VerifiedPlanning:
             response, error = verified_response(model, data)
         return cls(response, history, _JointSupport(history), error)
 
+    def compare(self, baseline, proposed):
+        return compare(self._response, self._history, baseline, proposed)
+
+    def joint_support(self, plan):
+        return self._support.classify(plan)
+
     def adstock_weights(self):
         """Central 90% intervals and means indexed by channel and lag (0–3)."""
         return {

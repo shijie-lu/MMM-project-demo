@@ -52,7 +52,7 @@ def main():
                 if index == "04":
                     mean = page.get_by_role("row").filter(has_text="Promotions").get_by_role("cell").nth(1)
                     expect(mean.locator("strong")).to_contain_text("−$")
-                    expect(page.get_by_test_id("stVegaLiteChart")).to_have_count(0)
+                    expect(page.locator(".st-key-modeled_breakdown").get_by_test_id("stVegaLiteChart")).to_have_count(0)
                 passed = quality.get_by_text("Passed sampling checks", exact=True).is_visible()
                 if not passed:
                     expect(quality.get_by_text("Needs review", exact=True)).to_be_visible()
