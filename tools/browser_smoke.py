@@ -2,6 +2,7 @@
 
 import csv
 import io
+import re
 import os
 import sys
 from decimal import Decimal
@@ -95,6 +96,8 @@ with sync_playwright() as pw:
     input_share = page.get_by_role("spinbutton", name="Proposed search share (%)")
     budget = page.get_by_role("spinbutton", name="Four-week budget (USD)")
     initial_budget, initial_share = budget.input_value(), input_share.input_value()
+    expect(input_share).to_have_value(re.compile(r"^[0-9]+\.[0-9]$"))
+    expect(page.get_by_text(f"Current · {initial_share}%", exact=True)).to_have_count(0)
     budget.focus()
     budget.blur()
     input_share.focus()
@@ -114,7 +117,7 @@ with sync_playwright() as pw:
         expect(field).to_have_value(initial)
 
     step_and_return(budget, initial_budget, 100, 2, "$100")
-    step_and_return(input_share, initial_share, 5, 4, "5 pp")
+    step_and_return(input_share, initial_share, 5, 1, "5 pp")
     expect(page.get_by_text("Both allocations match.", exact=False)).to_be_visible()
     input_share.fill("100")
     input_share.press("Enter")
@@ -169,25 +172,28 @@ with sync_playwright() as pw:
     budget.press("Enter")
     input_share.fill("52.3456")
     input_share.press("Enter")
-    expect(input_share).to_have_value("52.3456")
+    expect(input_share).to_have_value("52.3")
+    input_share.fill("52.1")
+    input_share.press("Enter")
+    expect(input_share).to_have_value("52.1")
     expect(page.get_by_text("Search · $0.01 · 100.0%")).to_be_visible()
     expect(page.get_by_text("Social · $0.01 · 100.0%")).to_be_visible()
     expect(result.get_by_text("unrounded endpoints", exact=False)).to_be_visible()
     shot("13-cent-rounding", entire_report=True)
-    step_and_return(input_share, "52.3456", 5, 4, "5 pp")
+    step_and_return(input_share, "52.1", 5, 1, "5 pp")
     budget.fill("9999999.99")
     budget.press("Enter")
     button("+ $100").click()
     expect(budget).to_have_value("10000000.00")
     expect(button("+ $100")).to_be_disabled()
-    input_share.fill("98.1234")
+    input_share.fill("98.1")
     input_share.press("Enter")
     button("+ 5 pp").click()
-    expect(input_share).to_have_value("100.0000")
-    input_share.fill("2.1234")
+    expect(input_share).to_have_value("100.0")
+    input_share.fill("2.1")
     input_share.press("Enter")
     button("− 5 pp").click()
-    expect(input_share).to_have_value("0.0000")
+    expect(input_share).to_have_value("0.0")
     budget.fill("0.01")
     budget.press("Enter")
     button("− $100").click()

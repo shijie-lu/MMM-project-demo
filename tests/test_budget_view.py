@@ -124,9 +124,14 @@ class BudgetViewTests(unittest.TestCase):
             "model": None, "report": SimpleNamespace(quality=quality), "response": (None, 0),
         }
         zero = (0, 0, 0)
-        with patch("budget_view.compare", return_value=[(zero, zero, zero)] * 3):
+        with patch("budget_view.compare", return_value=[(zero, zero, zero)] * 3) as compare:
             click("Budget Planning")
             self.assertEqual(app.session_state["share"], share)
+            self.assertEqual(app.number_input(key="share").format, "%.1f")
+            self.assertNotEqual(share, round(share, 1))
+            app.run()
+            self.assertEqual(app.session_state["share"], share)
+            self.assertEqual(compare.call_args.args[3].tolist(), allocation(budget, share).tolist())
             click("+ 5 pp")
             self.assertEqual(app.session_state["share"], stepped_value(share, 5, 100))
             click("− 5 pp")
@@ -134,8 +139,12 @@ class BudgetViewTests(unittest.TestCase):
             click("+ $100")
             self.assertEqual(app.session_state["budget"], stepped_value(budget, 100, 10_000_000))
             app.number_input(key="share").set_value(52.3456).run()
-            self.assertEqual(app.session_state["share"], 52.3456)
+            self.assertEqual(app.session_state["share"], 52.3)
+            self.assertEqual(compare.call_args.args[3].tolist(), allocation(app.session_state["budget"], 52.3).tolist())
+            app.number_input(key="share").set_value(52.1).run()
+            self.assertEqual(app.session_state["share"], 52.1)
             click("Reset to baseline")
             self.assertEqual(app.session_state["share"], share)
             self.assertEqual(app.session_state["budget"], budget)
+            self.assertEqual(compare.call_args.args[3].tolist(), allocation(budget, share).tolist())
             self.assertFalse(app.exception)
