@@ -83,3 +83,19 @@ Who owns budgets, decision cadence, current tools and strongest unmet need? What
 ## Design principles
 
 Intuitiveness, calibrated trust, business relevance, actionability and risk awareness. Keep cognitive load low; organize by semantic blocks. Do not hide material uncertainty or introduce raw parameters by default.
+
+## v1.2.9 — product discovery backlog (planning only)
+
+Owner requested recording these ideas on 2026-12-06. The accepted v1.2 runtime remains frozen. This backlog does not authorize implementation or activate v1.3. Candidate priorities below are preliminary, not approved delivery scope.
+
+| ID | Candidate | Proposed priority |
+| --- | --- | --- |
+| V129-001 | Constrained budget optimization | P0 |
+| V129-002 | Marginal iROAS | P1 |
+| V129-003 | Saturation response curve | P1 |
+| V129-004 | Adstock decay visualization | P2 |
+| V129-005 | Advanced model configuration | P3, deferred |
+
+Product rationale: move from manual scenario comparison toward model-conditional budget recommendations. Evaluate expected incremental modeled paid-media revenue under fixed total budget, explicit channel constraints and a specified horizon; compare against the baseline and disclose uncertainty. Preserve sampling gates, range warnings, exact allocation arithmetic and active-fit validity. Assess joint support and downside; abstain when evidence or feasible allocations are insufficient. Do not equate a model-optimal allocation with a business-optimal allocation. No automatic spend execution. Marginal iROAS needs explicit spend, perturbation, carryover and horizon semantics. Response/adstock visualizations reuse existing fitted mechanisms; no new model configuration is required for visualization.
+
+Continue collecting ideas before defining scope, effort, acceptance criteria and implementation approval. The seven long-term strategic opportunities remain separate and inactive. No runtime changes or tests are required for this documentation-only record.
