@@ -17,12 +17,17 @@ Owner decision D020, 2026-12-06: stop development at accepted v1.2. This documen
 | V13-002 | Moved to v1.2.9 | Adstock visualization (V129-004); planning only. |
 | V13-003 | Priority TBD | Configurable advanced model settings (Owner-requested candidate for v1.3); automatic estimation and safe defaults remain standard. |
 | V13-004 | Moved to v1.2.9 | Constrained budget optimization (V129-001); planning only. |
+| V13-005 | Priority TBD | Refine Marginal iROAS / saturation and Adstock visualization UX (Owner-requested); existing calculations unchanged. |
 
 Public comparison: [Attribuly MMM](https://attribuly.com/zh-CN/features/mmm/); public claims do not verify internal implementation. Broader cross-model AI, monitoring, experimentation and profit hypotheses are in the long-term strategy section below, not this potential release.
 
 ### Configurable model settings (V13-003)
 
 Owner requested adding editable settings to the v1.3 candidate scope on 2026-12-06. Evaluate expert-only configuration of supported adstock/saturation choices, lag length, priors and sampler settings; exact editable fields, safe ranges, defaults and priority require scope review. Preserve a simple automatic default path. Validate inputs, provide reset to defaults, invalidate the active fit and downstream results on committed configuration changes, require a new explicit fit, and retain diagnostic gates. No implementation authorized.
+
+### Channel response and Adstock UX refinement (V13-005)
+
+Owner requested deferring UI optimization of the existing Marginal iROAS and saturation block and Adstock block to v1.3 on 2026-12-06. Review information hierarchy, channel comparison and selection, chart readability, reference-spend and uncertainty presentation, and plain-language interpretation of lag weights. These are discovery questions, not approved layout changes. Preserve the verified posterior calculations, units, risk warnings, historical support semantics and exposure-versus-revenue distinction unless a separate model change is approved. Exact design, priority and acceptance criteria to be agreed at v1.3 planning. No implementation authorized; do not add this work to v1.2.9 Owner acceptance polish.
 
 ## Technical entry points (existing, not new interfaces)
 
