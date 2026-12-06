@@ -103,3 +103,7 @@ The candidate authorized two narrowly scoped extensions to the previously accept
 
 ## v1.2 final freeze handoff · 2026-12-06
 Owner accepted the v1.2 demo after final polish and one-decimal share verification. Accepted application baseline: `98f424cefe8ab972f1914314d959598e82dff860`. See STATUS.md for current acceptance record. This supersedes the pending re-acceptance language in section 8. No additional development is authorized. Pending PR #9 records future v1.3 saturation/adstock visualization planning; reconcile against current main before merge. Interview preparation may resume at Owner direction.
+
+
+## Final delivery direction · 2026-12-06
+Owner directs finish-up at v1.2, not v1.3 planning or development. This supersedes the previous next-stage handoff. Future ideas are preserved as [inactive research](docs/mvp-v1.3-planning.md); original PR #9 is superseded. Merchant information principles remain: intuitiveness, calibrated trust, business relevance, actionability and risk awareness, with low cognitive burden. Interview discussion may use these ideas as hypotheses, not implemented capabilities. See [final delivery guide](docs/final-delivery.md).

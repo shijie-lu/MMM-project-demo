@@ -144,3 +144,9 @@ Append material decisions only; reference earlier IDs when superseding. Do not s
 - Decision: accept application baseline `98f424cefe8ab972f1914314d959598e82dff860` after bounded UI refinement and Owner polish. D018 share formatting supersedes the share portion of D017. Keep budget native precision fallback. No further UI or feature work absent new Owner direction.
 - Evidence: PRs #13, #16, #17, engineering reports, seven original synthetic cases and Codex fresh Chrome verification of 44.5 on port 8512. Earlier display discrepancy not reproduced; root cause unknown. Product Lead static review, not independent execution.
 - Revisit only for material defects or separately approved future scope. Real merchant and production validation remain pending.
+
+
+## D020 — End development at v1.2 and defer v1.3
+- Date/status/role: 2026-12-06 · Owner directed; final delivery.
+- Decision: retain D019 accepted baseline, do not open v1.3. Archive saturation/adstock visualization, advanced configuration and optimizer as inactive future research; supersede earlier planned scope and pending PR #9, without deleting its history. No additional feature development.
+- Evidence: accepted synthetic demo and Owner LGTM, not commercial validation. Revisit only on explicit Owner authorization.
