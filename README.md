@@ -1,6 +1,6 @@
 # MMM Project Demo — v1.2
 
-**Accepted and frozen · 2026-12-06.** An independent merchant-facing Marketing Mix Modeling project jointly developed by the Owner and ChatGPT, with Codex supporting implementation and testing. Final application commit: [98f424c](https://github.com/shijie-lu/MMM-project-demo/commit/98f424cefe8ab972f1914314d959598e82dff860). v1.3 is deferred; no development is active.
+**Accepted and frozen · 2026-12-06.** An independent merchant-facing Marketing Mix Modeling project jointly developed by the Owner and ChatGPT, with Codex supporting implementation and testing. Final application commit: [98f424c](https://github.com/shijie-lu/MMM-project-demo/commit/98f424cefe8ab972f1914314d959598e82dff860). v1.3 is deferred. This development branch tracks authorized v1.2.9 M1; main remains accepted v1.2. See STATUS and the planning document.
 
 ## Start locally
 
@@ -59,5 +59,5 @@ Final reported evidence: 49 passing regression tests, four Chrome workflows, sev
 - [DECISIONS](DECISIONS.md): material product and engineering choices.
 - [Technical reference](docs/technical-reference.md): model, data rules and decision logic.
 - [Acceptance](docs/acceptance.md): test evidence and reproducible demo.
-- [Future planning](docs/mvp-v1.3-planning.md): inactive backlog and handoff.
+- [Planning](docs/mvp-v1.3-planning.md): v1.2.9 scope and deferred v1.3 handoff.
 - [Fixtures](tests/fixtures/owner-csv/README.md): seven synthetic CSV cases.
