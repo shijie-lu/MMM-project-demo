@@ -89,13 +89,20 @@ def readiness_view(report: Readiness):
                     f'<div role="img" aria-label="Readiness score {score} out of 100" style="width:5rem;height:5rem;border-radius:50%;padding:.4rem;'
                     f'background:conic-gradient({color} {score}%, #d8e1dc 0);">'
                     '<div style="display:grid;place-items:center;width:100%;height:100%;'
-                    'border-radius:50%;background:#fff;color:#192b25;font-weight:700;">'
+                    'border-radius:50%;background:#fff;color:#192b25;font-size:1.65rem;'
+                    'line-height:1;font-weight:700;font-variant-numeric:tabular-nums;">'
                     f'{score}</div></div>'
                 )
                 st.caption("Heuristic score")
             else:
-                st.html('<p style="color:#9b2727;font-size:2.75rem;line-height:1" '
-                        'role="img" aria-label="Modeling blocked">⛔</p>')
+                st.html(
+                    '<div role="img" aria-label="Modeling blocked" '
+                    'style="width:5rem;height:5rem;display:grid;place-items:center">'
+                    '<div style="display:grid;place-items:center;width:3rem;height:3rem;border-radius:50%;'
+                    'border:2px solid #a12629;background:#fff0f0">'
+                    '<div style="width:1.45rem;height:.25rem;border-radius:.15rem;background:#a12629"></div>'
+                    '</div></div>'
+                )
         with summary:
             if status == "Not Ready":
                 st.error("Not Ready for Modeling")
@@ -118,9 +125,14 @@ def readiness_view(report: Readiness):
             st.info("Rows were sorted by date for this report. Weekly values were preserved.")
 
         st.markdown("**Readiness dimensions**")
+        st.html("""<style>
+            @media (min-width: 1200px) {
+                .st-key-readiness_assessment .readiness-dimension-label { min-height: 2.75rem; line-height: 1.3; }
+            }
+        </style>""")
         for column, check in zip(st.columns(len(Check)), Check, strict=True):
             with column:
-                st.markdown(f"**{check}**")
+                st.html(f'<div class="readiness-dimension-label"><strong>{check}</strong></div>')
                 if check in scores:
                     value = scores[check]
                     indicator, color = ("Meets checks", "green") if value == 90 else ("Caution", "orange")
