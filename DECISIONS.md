@@ -132,3 +132,8 @@ Append material decisions only; reference earlier IDs when superseding. Do not s
 - Evidence: the pinned Streamlit number input rejected grouped formatting. Native Chrome stepped from rounded display text when a one-decimal share format was applied. A no-op blur preserved the precise value in the probe.
 - Decision / trade-off: retain native precision-safe fields and show grouped USD and one-decimal shares beside them. Standard Streamlit buttons update only the committed widget keys using decimal steps and clamp at bounds. This meets the step requirement while the editable fields retain their precision-friendly format.
 - Revisit if a later supported native widget offers independent resting and editing formats with precision-safe stepping, or the Owner authorizes a broader control design. [Owner polish evidence](docs/mvp-v1.2-owner-polish-acceptance.md)
+
+## D018 — Format proposed search share without rounding the baseline
+
+- Owner requested one-decimal display and entry for proposed search share, refining the share-only portion of D017.
+- The native field formats the share to one decimal. Committed edits round to one decimal. Reset and the existing ±5 percentage-point buttons still use the full stored value. The budget input and readout use the prior behavior.

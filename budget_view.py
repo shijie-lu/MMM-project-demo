@@ -204,14 +204,19 @@ def adjust_input(key, delta, upper):
         st.session_state[key] = stepped_value(value, delta, upper)
 
 
+def round_entered_share():
+    # Display formatting, step buttons, and reset never round the committed split.
+    st.session_state.share = round(st.session_state.share, 1)
+
+
 def input_steps(key, value, increment, upper, unit):
     down, up, rest = st.columns([1, 1, 2], vertical_alignment="center")
     down.button(f"− {unit}", key=f"{key}_down", on_click=adjust_input, args=(key, -increment, upper),
                 disabled=value is None or value <= 0, width="stretch")
     up.button(f"+ {unit}", key=f"{key}_up", on_click=adjust_input, args=(key, increment, upper),
               disabled=value is None or value >= upper, width="stretch")
-    formatted = dollars(value) if key == "budget" else format_value(value, decimals=1, suffix="%")
-    rest.caption(f"Current · {formatted}")
+    if key == "budget":
+        rest.caption(f"Current · {dollars(value)}")
 
 
 def budget_view(report, source, navigate):
@@ -257,7 +262,8 @@ def budget_view(report, source, navigate):
             input_steps("budget", budget, 100, LIMIT, "$100")
         with share_column:
             share = st.number_input(
-                "Proposed search share (%)", 0., 100., split, step=1., format="%.4f", key="share",
+                "Proposed search share (%)", 0., 100., split, step=0.1, format="%.1f", key="share",
+                on_change=round_entered_share,
             )
             input_steps("share", share, 5, 100, "5 pp")
         st.button("Reset to baseline", on_click=reset)
