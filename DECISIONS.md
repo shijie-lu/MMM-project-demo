@@ -118,3 +118,11 @@ Append material decisions only; reference earlier IDs when superseding. Do not s
 - Decision / trade-off: use cent-formatted monetary results and plot the raw mean, endpoints and zero in a shared domain. For a truly all-zero result, the chart uses a fixed axis around zero. If an endpoint rounds to zero and the interval excludes zero, explain that decision direction uses unrounded endpoints.
 - Evidence: targeted tests cover both sides of the boundary and the all-zero case. A one-cent comparison is part of the Chrome acceptance workflow. [WP-03 acceptance](docs/wp-03-acceptance.md)
 - Revisit if display currency precision or the uncertainty interval changes.
+
+
+## D016 — Bounded Owner acceptance UI polish
+- Date / status / responsible role: 2026-12-06 · Owner authorized; ChatGPT scope; implementation pending.
+- Problem / alternatives: freeze integrated v1.2 as-is, broaden modeling capability, or address observed merchant-facing UX friction with limited presentation changes.
+- Decision: eight P1 refinements and conditional loading improvement per [Owner polish specification](docs/mvp-v1.2-owner-polish.md). Semantic grouping, concise status/error/action/assumption explanations, signed table readability, interval labels and symmetric input steps. Refines D013/D015 presentation requirements only: prefer one-decimal share resting display but exact input/reset precision takes precedence; escalate unsupported controls. No model, validator, diagnostic gate, decision classifier, dependency or arithmetic changes.
+- Evidence: Owner synthetic walkthrough and screenshots, not independent real merchant validation. Integrated engineering acceptance remains historical evidence; rerun after polish.
+- Revisit on final Product Lead and Owner acceptance or if requested display/input behavior requires broader changes.
