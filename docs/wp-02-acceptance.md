@@ -1,6 +1,9 @@
 # MVP v1.2 WP-02 acceptance evidence
 
-Engineering verification on 2026-12-06. The branch starts at `51809fee918e3d7285917ed7e54b5fcee3a5299c`, the merged WP-01 baseline. WP-02 covers FT-005 through FT-009 and Channel Analysis formatting from FT-013. Product Lead review is pending.
+**Status:** Historical WP-02 evidence; Product Lead approved and PR #11 merged. Results below are from that work package. [Current status](../STATUS.md) · [Original record](https://github.com/shijie-lu/MMM-project-demo/blob/16e5bc81add7eccab7a1d39e0df0313c71262664/docs/wp-02-acceptance.md).
+
+
+Engineering verification on 2026-12-06. The branch starts at `51809fee918e3d7285917ed7e54b5fcee3a5299c`, the merged WP-01 baseline. WP-02 covers FT-005 through FT-009 and Channel Analysis formatting from FT-013. Product Lead review was pending at the time of this run.
 
 ## Automated checks
 
