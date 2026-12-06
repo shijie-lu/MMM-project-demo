@@ -76,8 +76,7 @@ class _JointSupport:
         return "inside" if np.all(distances <= HULL_TOLERANCE) else "outside"
 
 
-def _search_cents(total, baseline, budget, history, share_bounds):
-    """Intersect share and historical limits in integer four-week cents."""
+def _share_limits(share_bounds):
     try:
         (search_min, search_max), (social_min, social_max) = share_bounds
         limits = [(Decimal(str(lo)), Decimal(str(hi)))
@@ -85,11 +84,25 @@ def _search_cents(total, baseline, budget, history, share_bounds):
     except (TypeError, ValueError, InvalidOperation) as exc:
         raise ValueError("Enter a minimum and maximum share for each channel.") from exc
 
-    lower, upper = [], []
-    for (min_share, max_share), low, high in zip(limits, history.min(axis=0), history.max(axis=0)):
-        if not (min_share.is_finite() and max_share.is_finite()
-                and 0 <= min_share <= max_share <= 100):
+    for minimum, maximum in limits:
+        if not (minimum.is_finite() and maximum.is_finite() and 0 <= minimum <= maximum <= 100):
             raise ValueError("Enter ordered share limits from 0% to 100% for each channel.")
+    return limits
+
+
+def within_share_bounds(plan, share_bounds):
+    """Check the exact shares of a positive, cent-rounded plan."""
+    cents = [round(amount * 100) for amount in plan]
+    total = sum(cents)
+    return all(low * total <= 100 * amount <= high * total
+               for amount, (low, high) in zip(cents, _share_limits(share_bounds), strict=True))
+
+
+def _search_cents(total, baseline, budget, history, share_bounds):
+    """Intersect share and historical limits in integer four-week cents."""
+    lower, upper = [], []
+    limits = _share_limits(share_bounds)
+    for (min_share, max_share), low, high in zip(limits, history.min(axis=0), history.max(axis=0)):
         minimum = max(total * min_share / 100, Decimal(str(low)) * (100 * WEEKS))
         maximum = min(total * max_share / 100, Decimal(str(high)) * (100 * WEEKS))
         lower.append(int(minimum.to_integral_value(rounding=ROUND_CEILING)))

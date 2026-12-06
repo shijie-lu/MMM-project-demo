@@ -93,12 +93,14 @@ class ProductIntegrationTests(TestCase):
         self.edit("search_max", 80.)
         self.click("Find Best Allocation")
         self.assertTrue(self.contains("warning", "minimum shares"))
-        self.assertTrue(self.contains("markdown", "No allocation change"))
+        self.assertTrue(self.contains("markdown", "Reallocation on hold"))
+        self.assertTrue(self.contains("markdown", "Both allocations match"))
         self.edit("search_max", 100.)
         self.edit("social_min", 70.)
         self.click("Find Best Allocation")
         self.assertTrue(self.contains("warning", "No allocation meets"))
-        self.assertTrue(self.contains("markdown", "No allocation change"))
+        self.assertTrue(self.contains("markdown", "Reallocation on hold"))
+        self.assertTrue(self.contains("markdown", "Both allocations match"))
         self.edit("budget", 0.)
         self.assertTrue(next(b for b in self.app.button if b.label == "Find Best Allocation").disabled)
 
@@ -110,6 +112,15 @@ class ProductIntegrationTests(TestCase):
         self.assertFalse(self.app.success)
         self.click("Apply to Proposed")
         self.assertTrue(self.contains("markdown", "Keep spend decisions on hold"))
+        self.assertFalse(self.contains("markdown", "candidate for a bounded evaluation"))
+
+    def test_manual_search_limit_breach_keeps_comparison_and_blocks_advice(self):
+        self.click("Budget Planning")
+        self.edit("search_max", 55.13)
+        self.edit("share", 55.2)
+        self.assertTrue(self.contains("warning", "Proposed falls outside the search limits for share"))
+        self.assertTrue(self.contains("markdown", "Reallocation on hold"))
+        self.assertTrue(self.contains("markdown", "higher modeled paid-media revenue"))
         self.assertFalse(self.contains("markdown", "candidate for a bounded evaluation"))
 
     def test_joint_support_controls_manual_advice(self):

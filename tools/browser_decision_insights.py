@@ -61,9 +61,10 @@ def run_workflow(page, screens):
 
     result = page.locator(".st-key-scenario_result")
 
-    def scenario(share, summary):
+    def scenario(share, summary, evidence):
         edit("Proposed search share (%)", share)
         expect_text(summary)
+        expect_text(evidence)
         details = page.get_by_text("Channel results", exact=True)
         details.click()
         paired = page.get_by_role("row").filter(has_text="Combined").get_by_role("cell").last
@@ -81,15 +82,14 @@ def run_workflow(page, screens):
     button("Budget Planning").click()
     expect_text("No allocation change")
     capture("identical-allocation")
-    scenario(100, "Inconclusive")
+    scenario(100, "Reallocation on hold", "direction of change is uncertain")
     expect_text("Proposed plan: Social weekly spend is outside")
     expect_text("Keep spend decisions on hold.")
     capture("inconclusive")
-    scenario(0, "Baseline favored by model")
+    scenario(0, "Reallocation on hold", "indicates lower modeled paid-media revenue")
     expect_text("Keep spend decisions on hold.")
     capture("baseline-favored")
-    scenario(80, "Proposed favored by model")
-    expect_text("candidate for a bounded evaluation")
+    scenario(80, "Proposed favored by model", "candidate for a bounded evaluation")
     page.get_by_text("Verification Guidance", exact=True).click()
     expect_text("minimum meaningful effect")
     capture("proposed-favored")

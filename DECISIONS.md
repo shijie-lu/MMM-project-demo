@@ -181,3 +181,11 @@ Append material decisions only; reference earlier IDs when superseding. Do not s
 - Decision — Keep the search result in the active fit, indexed by budget and both channels’ limits. Apply copies the exact allocation into Proposed and preserves its paired comparison. The share control displays one decimal and can still be edited. A committed share edit switches Proposed to manual and keeps the saved candidate for comparison or reapplication. Budget or limit changes clear the candidate and restore the baseline split if it was applied. Navigation within the same source and fit preserves current inputs. Source or fit replacement clears them.
 - Tradeoff and evidence — Manual comparisons remain available outside search limits and show their range and joint-support risks. A model-best allocation is visible even when an action is withheld. The application tests assert exact cents, provenance and invalidation. See [M2 acceptance](docs/acceptance.md#v129-m2-engineering-acceptance).
 - Revisit if there are more channels, saved plans across sessions, or a request to edit exact per-channel spend.
+
+## D025 — Give the hold decision precedence over modeled direction
+
+- Date / status / role — 2026-12-06, included in the release candidate for Product Lead review, Codex. Refines D024 action guidance.
+- Problem — M2 could headline a model-favored plan while the next-step text advised holding. A manual scenario could also receive bounded-evaluation guidance despite violating entered search limits.
+- Decision — For a valid paired comparison, make a breached historical or configured limit the primary conclusion. Keep modeled direction and paired results visible as evidence. Evaluate both cent-rounded plans against share limits using the optimizer's limit validation. Manual comparisons remain available at any split.
+- Evidence — Regression and real Chrome checks cover individually in-range but jointly unsupported spends, a positive manual scenario outside entered limits, and a model-best candidate with an infeasible Baseline. See [M3 release validation](docs/acceptance.md#v129-m3-release-validation).
+- Revisit if the Owner walkthrough finds merchants still interpret a numerical comparison as permission to reallocate.

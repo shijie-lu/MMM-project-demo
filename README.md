@@ -1,6 +1,6 @@
-# MMM Project Demo — v1.2
+# MMM Project Demo — v1.2.9 release candidate
 
-**Accepted and frozen · 2026-12-06.** An independent merchant-facing Marketing Mix Modeling project jointly developed by the Owner and ChatGPT, with Codex supporting implementation and testing. Final application commit: [98f424c](https://github.com/shijie-lu/MMM-project-demo/commit/98f424cefe8ab972f1914314d959598e82dff860). v1.3 is deferred. This branch contains the v1.2.9 M2 product integration for Product Lead review. Main remains accepted v1.2.
+An independent merchant-facing Marketing Mix Modeling project jointly developed by the Owner and ChatGPT, with Codex supporting implementation and testing. The accepted v1.2 application baseline is [98f424c](https://github.com/shijie-lu/MMM-project-demo/commit/98f424cefe8ab972f1914314d959598e82dff860). v1.3 is deferred. This branch contains the v1.2.9 release candidate for Product Lead review and Owner Acceptance. Main remains frozen at v1.2, accepted 2026-12-06.
 
 ## Start locally
 
@@ -46,14 +46,15 @@ MMM_READINESS_SCREENSHOTS=.spike-cache/final/readiness .spike-cache/browser/bin/
 MMM_SMOKE_SCREENSHOTS=.spike-cache/final/planning .spike-cache/browser/bin/python tools/browser_smoke.py --planning
 MMM_DECISION_SCREENSHOTS=.spike-cache/final/decision .spike-cache/browser/bin/python tools/browser_decision_insights.py
 MMM_SMOKE_SCREENSHOTS=.spike-cache/final/full .spike-cache/browser/bin/python tools/browser_smoke.py
+MMM_M2_SCREENSHOTS=.spike-cache/final/integration .spike-cache/browser/bin/python tools/browser_v129_m2.py
 .spike-cache/browser/bin/python tools/browser_owner_csv.py
 ```
 
-Final reported evidence: 49 passing regression tests, four Chrome workflows, seven original CSV checks at PR #16 and exact same-fit parity. [STATUS](STATUS.md) records limitations; no real merchant, causal or production validation claim.
+See the [release validation report](docs/acceptance.md#v129-m3-release-validation) for the regression results, original Owner CSVs, screenshots and limitations.
 
 ### v1.2.9 verification
 
-Use the pinned environment above and run `python -m tools.benchmark_v129` from the repository root. The benchmark fits the built-in synthetic sample, times cold response verification separately, and measures ten warm searches with the default budget and constraints. Run `python tools/browser_v129_m2.py` with the Playwright environment and app URL above for the new integration workflow. See the [M1 benchmark](docs/acceptance.md#v129-m1-engineering-acceptance) and [M2 verification](docs/acceptance.md#v129-m2-engineering-acceptance) for results.
+Use the pinned environment above and run `python -m tools.benchmark_v129` from the repository root. The benchmark fits the built-in synthetic sample, times cold response verification separately, and measures ten warm searches with the default budget and constraints. See the [M3 benchmark and acceptance matrix](docs/acceptance.md#v129-m3-release-validation) for the release candidate results.
 
 ## Documentation
 

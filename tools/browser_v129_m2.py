@@ -92,6 +92,10 @@ def run_workflow(page, screens):
     edit("Proposed search share (%)", "55.2")
     expect(text("Proposed is a manual scenario.")).to_be_visible()
     expect(candidate.get_by_text("Model-best candidate", exact=True)).to_be_visible()
+    expect(text("Proposed falls outside the search limits for share")).to_be_visible()
+    expect(insights.get_by_text("Reallocation on hold", exact=False)).to_be_visible()
+    expect(insights.get_by_text("candidate for a bounded evaluation", exact=False)).to_have_count(0)
+    capture(insights, "08-manual-share-limit-hold")
     edit("Four-week budget (USD)", "7200")
     expect(candidate.get_by_text("Model-best candidate", exact=True)).to_have_count(0)
     button("Reset to baseline").click()
@@ -100,6 +104,8 @@ def run_workflow(page, screens):
     expect(text("Proposed is outside historical joint support")).to_be_visible()
     expect(page.locator(".st-key-scenario_risk")).to_have_count(0)
     expect(insights.get_by_text("Keep spend decisions on hold", exact=False)).to_be_visible()
+    expect(insights.get_by_text("Reallocation on hold", exact=False)).to_be_visible()
+    capture(insights, "09-joint-support-hold")
     print("20% Search: individually in range, outside joint support; action withheld", flush=True)
 
     if not page.get_by_role("spinbutton", name="Search minimum share (%)").is_visible():

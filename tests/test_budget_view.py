@@ -83,7 +83,7 @@ class BudgetViewTests(unittest.TestCase):
         self.assertEqual(app.metric[0].value, "$0.01")
         self.assertTrue(any("Relative to Baseline · Unavailable" in item.value for item in app.caption))
         self.assertTrue(any("unrounded endpoints" in item.value for item in app.caption))
-        self.assertTrue(any("Proposed favored by model" in item.value for item in app.markdown))
+        self.assertTrue(any("Reallocation on hold" in item.value for item in app.markdown))
         self.assertTrue(any("Keep spend decisions on hold" in item.value for item in app.markdown))
         self.assertIn("Proposed plan: Search weekly spend", app.warning[0].value)
 

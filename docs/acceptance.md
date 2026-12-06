@@ -148,3 +148,64 @@ At M1 handoff, UI and state behavior, sequential Chrome and release verification
 Run `python -m unittest discover -s tests -v` in the pinned app environment and `python tools/browser_v129_m2.py` in the Playwright environment with the app running. See [README](../README.md) for the four browser regression commands. The [M1 calculation reference](technical-reference.md#v129-m1-calculation-layer) records the grid and hull tolerance. [D024](../DECISIONS.md#d024--keep-the-applied-allocation-with-the-fit-and-store-its-cents-separately) records the state and precision decisions.
 
 All M2 evidence uses synthetic inputs and desktop Chrome. Fit diagnostics and posterior outputs can vary between runs. Joint support is a coarse historical screen. Real merchant utility, causal lift, production behavior and release verification with the seven archived Owner CSV cases remain outside this M2 acceptance.
+
+## v1.2.9 M3 release validation
+
+**Release candidate for Product Lead review and Owner Acceptance.** M3 began from clean branch head `29be80f`, which recorded review of M2 at `412d78e`. The model, validator, dependency pins and historical analysis report matched accepted v1.2. The seven archived synthetic CSVs matched the Git archive byte for byte.
+
+M3 fixed two acceptance defects in [D025](../DECISIONS.md#d025--give-the-hold-decision-precedence-over-modeled-direction). Decision Insights now leads with **Reallocation on hold** and explains the applicable risk before showing modeled direction. Manual scenarios still show valid numerical comparisons outside search limits, while action guidance requires both actual allocations to meet those limits.
+
+### AC01–AC10 acceptance matrix
+
+| AC | Engineering result | Evidence |
+| --- | --- | --- |
+| AC01 | Pass | Exact-cent totals and rounded share and weekly spend bounds verified. The suite covers zero or invalid budget, contradictory limits, no feasible allocation, fractional historical bounds and single-cent boundaries. Chrome applied $3,915.80 Search + $3,187.05 Social = $7,102.85 under a 55.13% cap, while the share displayed 55.1%. |
+| AC02 | Pass | An independent exhaustive reference checked the interior, boundary and tie cases in the suite and all 803 feasible candidates on one real synthetic fit. It matched the winning cents and objective exactly on the real fit, within the $1e-6 absolute and 1e-9 relative objective tolerances. |
+| AC03 | Pass | The same-draw independent calculation agreed with paired means and interval endpoints. Identical plans returned exact zeros. Seven manual scenarios gave exact parity with accepted v1.2 on the same fit. The historical replay difference was $1.36e-12. |
+| AC04 | Pass | Independent real-fit and fixture checks reconciled four-week USD curve and forward-$1 summaries, including zero-new-spend carryover and the historical support boundary. The largest real-fit differences were $3.64e-12 for the curve and 3.46e-12 for marginal iROAS. Failed or missing diagnostics and replay failures suppressed new response outputs and planning. |
+| AC05 | Pass | Independently normalized posterior alpha powers agreed exactly at lags 0–3 on the same fit. Means summed to one within 1e-9, interval endpoints stayed in [0,1], and Chrome showed the lag labels and intervals. |
+| AC06 | Pass | Invalid, infeasible, out-of-range, joint-unsupported, unknown, nonfinite, and zero-touching/crossing cases withheld action guidance. In real Chrome, 20% Search was in each channel range but outside joint support, and a 55.2% manual split under the 55.13% cap held action despite a positive interval. A 60% Search minimum made Baseline ineligible and withheld action on the model-best candidate. |
+| AC07 | Pass | Chrome and screenshot review verified exact allocations, paired uncertainty, limits, risk-first wording, bounded verification guidance and one read-only settings expander with configuration first. Material warnings were visible on the page. |
+| AC08 | Pass | 70 tests passed with zero skips, including the 49 v1.2 regression behaviors. Pip check, five sequential Chrome workflows and all seven original CSV cases passed. Selector adjustments preserved chart, state and interval assertions. |
+| AC09 | Pass | Chrome verified one-decimal no-op focus/blur, applied cents, manual override, budget and constraint invalidation, reset, navigation without refit and replacement by an invalid source. AppTest covered replacing a fit with the same fingerprint and resetting inputs, bounds edits while a candidate was applied, and invalid/zero budgets. |
+| AC10 | Engineering pass. Owner walkthrough pending. | The three pages remained usable in the desktop engineering walkthrough. The ten warm searches met both timing targets on Apple M2. The Owner walkthrough below remains the discoverability and comprehension gate. |
+
+### Reproduction and review
+
+Run `python -m unittest discover -s tests -v`, `python -m pip check`, and `python -m tools.benchmark_v129` in the pinned app environment. Run the Chrome and archived CSV commands in [README](../README.md) sequentially with the app running. The browser version was Chrome 158.0.8127.108. The Streamlit agent API returned ready, and the server logs showed no new application error, chart override or deprecation.
+
+In the merchant workflow review, the Data page made upload recovery visible, Channel Analysis distinguished the historical summary from the local $1 estimate, and Budget Planning kept manual and model-best plans distinguishable through edits. Screenshot review found the hold explanation needed to name the risk before the modeled direction. The final Decision Insights does so. No further material defect was found in the tested desktop path.
+
+### Owner walkthrough
+
+1. In Data, load the synthetic example and review readiness. In Channel Analysis, run the fit and compare Search and Social response, the local $1 estimate, adstock, and read-only settings.
+2. In Budget Planning, find the default candidate and read the exact split, interval and verification guidance. Set Search maximum to 55.13%, search again, and apply the result.
+3. Check that Proposed retains $3,915.80 for Search with 55.1% displayed. Enter 55.2% manually and confirm that you can still compare the plan while the hold takes precedence. Reset the baseline, then replace the data source and confirm the prior result is gone.
+
+Evidence is synthetic and desktop-only. The convex hull can include sparse combinations. Posterior fits and their recommendations can vary. This validation does not establish causal lift, realized profit, production behavior or discoverability with real merchants. The standalone type checker remained unavailable and was not a release gate.
+
+### Warm optimization benchmark
+
+On Apple M2 with Python 3.12.6, PyMC-Marketing 1.5.0 and Streamlit 1.68.0, the final warm median was **0.312 s** and the maximum **0.334 s**, below the 2 s and 5 s targets. The ten runs in seconds were 0.3189, 0.3343, 0.3173, 0.3092, 0.3098, 0.3103, 0.3131, 0.3206, 0.3113 and 0.3095. The fit took 8.367 s with a populated compiler cache. Historical replay and hull preparation took 0.0117 s. Each search checked 803 feasible allocations at $7,102.85, selecting $4,822.84 Search and $2,280.01 Social.
+
+### Original archived CSVs
+
+Each file was uploaded in its original form. Passing fits exercised channel response, adstock, optimization and exact apply. Sampling failures left search disabled. Input blockers stopped before fitting.
+
+| Original synthetic CSV | Integrated outcome |
+| --- | --- |
+| 01 · Ready, 78 weeks | Fit passed. 0 divergences, max R-hat 1.0050, min bulk ESS 1,046.81. Candidate applied. Mean modeled change $841.23, central 90% interval $667.77 to $1,016.20. |
+| 02 · Cautions, 60 weeks | Ready with Cautions. 101 divergences, max R-hat 1.0089, min bulk ESS 511.54. Planning and search blocked. |
+| 03 · No promo, 56 weeks | Ready with Cautions. 0 divergences, max R-hat 1.0163, min bulk ESS 488.76. Planning and search blocked. |
+| 04 · Negative promotion effect | Fit passed. 0 divergences, max R-hat 1.0028, min bulk ESS 874.75. The signed promotion table rendered. Candidate applied. Mean modeled change $831.70, central 90% interval $654.18 to $1,008.94. |
+| 05 · Short history | 40 distinct dated weeks. Modeling and search blocked. |
+| 06 · Missing column | Missing `social_spend`. Modeling and search blocked. |
+| 07 · Duplicate week | Duplicate dated week. Modeling and search blocked. |
+
+### Release candidate screenshots
+
+- [Data readiness blocker on original CSV 05](screenshots/v1.2.9-m3/owner-05-blocked-data.png)
+- [Saturation and marginal iROAS](screenshots/v1.2.9-m3/search-response.png) and [adstock exposure weights](screenshots/v1.2.9-m3/social-adstock.png)
+- [Supported model-best candidate](screenshots/v1.2.9-m3/supported-candidate.png) and [exact applied cents](screenshots/v1.2.9-m3/proposed-exact-cents.png)
+- [Manual comparison outside share limits](screenshots/v1.2.9-m3/manual-share-limit-hold.png) and [joint support overrides the comparison](screenshots/v1.2.9-m3/joint-support-hold.png)
+- [Sampling blocked Budget Planning on original CSV 02](screenshots/v1.2.9-m3/owner-02-planning-blocked.png) and [signed promotion summary on original CSV 04](screenshots/v1.2.9-m3/owner-04-signed-breakdown.png)

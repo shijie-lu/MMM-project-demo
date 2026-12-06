@@ -17,10 +17,13 @@ class DecisionInsightsTests(unittest.TestCase):
                 self.assertEqual(assess(delta).summary, expected)
 
     def test_identical_allocations_use_the_explicit_plan_match(self):
-        result = assess((0, 0, 0), identical=True, extrapolation=True)
-        self.assertEqual(result.summary, "No allocation change")
-        self.assertIn("change the split", result.next_step)
-        self.assertIn("historical weekly ranges", result.next_step)
+        clean = assess((0, 0, 0), identical=True)
+        self.assertEqual(clean.summary, "No allocation change")
+        self.assertIn("change the split", clean.next_step)
+        flagged = assess((0, 0, 0), identical=True, extrapolation=True)
+        self.assertEqual(flagged.summary, "Reallocation on hold")
+        self.assertIn("Both allocations match", flagged.interval)
+        self.assertIn("historical weekly ranges", flagged.next_step)
 
     def test_missing_and_invalid_results(self):
         for delta in (None, (), (1, 2), (1, 3, 2), (float("nan"), 1, 2), (1, 2, float("inf")), ("1", 0, 2)):
@@ -38,7 +41,14 @@ class DecisionInsightsTests(unittest.TestCase):
             with self.subTest(delta=delta):
                 clean = assess(delta)
                 flagged = assess(delta, extrapolation=True)
-                self.assertEqual(flagged.summary, clean.summary)
+                self.assertEqual(flagged.summary, "Reallocation on hold")
                 self.assertEqual(flagged.interval, clean.interval)
                 self.assertNotEqual(flagged.next_step, clean.next_step)
                 self.assertIn("both plans within historical weekly ranges", flagged.next_step)
+
+    def test_joint_support_takes_precedence_over_a_positive_interval(self):
+        result = assess((2, 1, 3), support_risk=True)
+        self.assertEqual(result.summary, "Reallocation on hold")
+        self.assertIn("higher modeled paid-media revenue", result.interval)
+        self.assertIn("Keep spend decisions on hold", result.next_step)
+        self.assertNotIn("bounded evaluation", result.next_step)

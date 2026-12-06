@@ -12,6 +12,7 @@ from data_view import CHANNEL_COLORS, format_value, safe_ratio
 from decision_insights import assess, valid_delta
 from model_fit import CHANNELS, fingerprint
 from planning import LIMIT, allocation, defaults, horizon, outside
+from posterior_planning import within_share_bounds
 from response_view import active_planning
 
 
@@ -129,7 +130,15 @@ def decision_insights(delta=None, *, identical=False, model_caution=False, risks
     with st.container(border=True, key="decision_insights"):
         st.subheader("Decision Insights")
         st.markdown(f"**Conclusion** · {plan_labels(decision.summary)}")
-        st.markdown(f"**Why** · {decision.interval}")
+        if delta is not None and (risks or support_risk):
+            reason = (
+                "At least one plan falls outside a historical weekly spend range."
+                if risks else "At least one plan lacks verified joint support or falls outside the search limits."
+            )
+            st.markdown(f"**Why** · {reason} See the warnings above for the affected plans.")
+            st.markdown(f"**Modeled comparison** · {decision.interval}")
+        else:
+            st.markdown(f"**Why** · {decision.interval}")
         if delta is None:
             st.caption("Spend-range risk requires a verified comparison.")
         st.markdown(f"**Next step** · {plan_labels(decision.next_step)}")
@@ -245,8 +254,8 @@ def input_steps(key, value, increment, upper, unit, split):
 
 def constraint_inputs(split):
     with st.expander("Search constraints"):
-        st.caption("Share limits apply to the search. Manual comparisons can use any split. The search also "
-                   "checks both channels’ observed weekly spend ranges.")
+        st.caption("The search checks both channels’ share limits and observed weekly spend ranges. "
+                   "Manual comparisons can show any split. Advice requires both plans to meet the limits.")
         search, social = st.columns(2)
         for column, channel, keys in zip((search, social), CHANNEL_NAMES,
                                          (LIMIT_FIELDS[:2], LIMIT_FIELDS[2:]), strict=True):
@@ -413,8 +422,18 @@ def budget_view(report, source, navigate):
         rows = applied.comparison if applied else planning.compare(baseline_spend, proposed_spend)
         support_issues = support_warnings(planning.joint_support(baseline_spend),
                                           planning.joint_support(proposed_spend), "Proposed")
-        if applied and not applied.baseline_feasible:
-            support_issues.append("Baseline falls outside the search limits for share or historical weekly spend.")
+        if budget > 0:
+            try:
+                for label, plan in (("Baseline", baseline_spend), ("Proposed", proposed_spend)):
+                    if not within_share_bounds(plan, bounds):
+                        support_issues.append(f"{label} falls outside the search limits for share.")
+            except ValueError:
+                support_issues.append("Search share limits are invalid. Set each minimum at or below its maximum.")
+        if applied and not applied.baseline_feasible and not any(label == "Baseline" for label, _ in risks):
+            # The optimizer also enforces exact historical bounds after cent rounding.
+            warning = "Baseline falls outside the search limits for share."
+            if warning not in support_issues:
+                support_issues.append("Baseline falls outside the search limits for historical weekly spend.")
         if len(rows) != len(CHANNEL_NAMES) + 1 or any(
             len(row) != 3 or not all(map(valid_delta, row)) for row in rows
         ):

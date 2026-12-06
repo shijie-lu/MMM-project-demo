@@ -1,6 +1,6 @@
 # Project status — v1.2.9 development branch
 
-**Accepted 2026-12-06.** Owner and Product Lead approved. Independent MMM project. Main remains accepted v1.2; v1.2.9 development authorized on feature/v1.2.9 (D022), M1 first. v1.3 deferred.
+**Release candidate on `feature/v1.2.9`.** Main remains frozen at v1.2, accepted by Owner and Product Lead on 2026-12-06. D022 authorized v1.2.9 development. v1.3 remains deferred.
 
 - Accepted application baseline: [98f424c](https://github.com/shijie-lu/MMM-project-demo/commit/98f424cefe8ab972f1914314d959598e82dff860). Later documentation changes do not change runtime.
 - Local app: http://127.0.0.1:8512. Codex verified the correct checkout and fresh Chrome share display `44.5` at the accepted baseline. Earlier four-decimal display did not reproduce; cause unknown. The M1 kickoff checkout matched the accepted runtime.
@@ -15,8 +15,14 @@ M1 delivers the shared response evaluator, marginal iROAS, saturation and adstoc
 
 ## v1.2.9 M2 handoff
 
-M2 integrates all six approved features into the existing pages. It uses the M1 verified evaluator, keeps applied candidate cents separate from the editable share, and withholds action advice when support or uncertainty gates fail. All 68 tests passed with zero skips. See the [M2 engineering acceptance report](docs/acceptance.md#v129-m2-engineering-acceptance) for the actual sequential Chrome results and screenshots. Product Lead review is the next gate. M3 release validation and Owner acceptance remain pending.
+M2 integrates all six approved features into the existing pages. It uses the M1 verified evaluator, keeps applied candidate cents separate from the editable share, and withholds action advice when support or uncertainty gates fail. All 68 tests passed with zero skips. See the [M2 engineering acceptance report](docs/acceptance.md#v129-m2-engineering-acceptance) for the actual sequential Chrome results and screenshots. The Product Lead approved M2 at `412d78e` before M3.
 
 ## Product Lead M2 review and M3 handoff
 
 M2 approved for M3 at `412d78e13eaa921a0822d7fe28024e4a0f5137ee` on 2026-12-06. Static review of integration code, tests, browser workflow and reported evidence; no independent runtime rerun or visual inspection of screenshot binaries. D024 accepted. Reported 68 tests and five Chrome workflows passed. Static type checker unavailable; not an existing release gate. M3 authorized under D022: rerun all regression checks and seven original Owner CSVs, benchmark warm search, verify all AC01–AC10 including blocked/unsupported/inconclusive states, exact-cent and lifecycle behavior, and check that model-favored wording cannot obscure hold-action guidance. Verify manual comparison outside search limits is clearly distinguished from actionable advice; check no-op, constraint changes and source replacement. Fix material defects within scope and rerun affected checks. No new features/dependencies. Prepare release evidence and Owner walkthrough; no merge or final release acceptance until separate approval.
+
+## v1.2.9 M3 release candidate
+
+Release validation on `feature/v1.2.9` is complete. Seventy tests, pip check, five sequential Chrome workflows, all seven original synthetic Owner CSV cases, and the ten-run warm optimization benchmark passed. Decision Insights now leads with a hold when either plan is outside the applicable limits, while retaining the modeled result for comparison. See the [release validation report](docs/acceptance.md#v129-m3-release-validation) for AC01–AC10, actual diagnostics and timing, and the Owner walkthrough.
+
+Product Lead release review and Owner Acceptance are pending. The accepted `main` remains at v1.2.
