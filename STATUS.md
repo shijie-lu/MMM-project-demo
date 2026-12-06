@@ -163,3 +163,9 @@ Owner approved UI/UX refinement with functional parity following page-by-page de
 
 - Based on merged PR #16 at `2d76ec52023bc102eb8e4ab05b33a5cbd9435eac`. The Proposed search share field displays one decimal and rounds committed manual entries to one decimal. The separate percentage readout is removed. No-op rendering, focus and blur preserve allocations, and Reset and ±5 percentage-point buttons retain full stored precision.
 - All seven targeted Budget Planning tests, `pip check`, and all 49 regression tests passed. Planning-only and full Chrome smoke, Data readiness, and Decision Insights passed sequentially. The focused PR is pending Product Lead review.
+
+
+## MVP v1.2 final freeze · 2026-12-06
+- Owner re-acceptance confirmed (LGTM). PR #17 merged at `98f424cefe8ab972f1914314d959598e82dff860`, the accepted application-code baseline. Codex verified local HEAD/origin/main, correct serving checkout, restart on port 8512 and actual fresh Chrome input `44.5` after a synthetic fit. The earlier Owner-session `44.5026` did not reproduce; root cause remains unconfirmed. Clean working tree, no code changes during verification.
+- Product Lead approved all nine Owner polish items and the final share-only fix. Codex reported 49 passing regression tests, seven targeted tests, pip check, four sequential Chrome workflows; original seven CSVs were checked in PR #16. No independent test rerun by Product Lead. All core gates and math remain frozen. No open blocker in the tested desktop environment. Merchant usability, real-data predictive accuracy, causal lift, profit and production concurrency remain unverified.
+- v1.2 is accepted and frozen. Next: Owner-directed v1.3 planning or interview preparation, not feature implementation. Reconcile pending PR #9 with current main and unique decision IDs before merging; planned saturation/adstock visualizations must receive detailed scope and acceptance before development.
