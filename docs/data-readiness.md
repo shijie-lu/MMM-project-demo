@@ -10,7 +10,7 @@ The Data page evaluates the active weekly CSV or built-in synthetic example befo
 
 On the Data page, accepted inputs display a heuristic score ring and five dimension indicators. Each dimension starts at 90 and drops to 50 if any finding cautions on that dimension. The overall integer score averages the five values. Repeated cautions in a dimension do not reduce it further. These scores describe technical input readiness. The validator's findings determine whether modeling is available.
 
-Rejected inputs show a blocked icon, blockers before cautions, and recommendations based on the findings. Scores are suppressed and any dimension without a finding is marked unavailable. Without an active source, the assessment is hidden.
+Rejected inputs show a blocked icon, blockers before cautions, and recommendations based on the findings. Errors and cautions use Problem / How to fix; the blocked view focuses on CSV recovery. Scores are suppressed and unchecked dimensions are marked Not assessed. Without an active source, the assessment is hidden.
 
 ## Checks and thresholds
 
@@ -22,25 +22,8 @@ Rejected inputs show a blocked icon, blockers before cautions, and recommendatio
 | Channel Spend Correlation | The existing absolute Pearson correlation threshold of 0.85 is inclusive. An unavailable coefficient on otherwise accepted inputs also produces a caution. High correlation in either direction can make it harder to estimate separate channel contributions. |
 | Control Variables | The demo supports a single optional numeric promotion control. Missing promotion data and a control with only one distinct value are cautions. An invalid value in a supplied promotion column is an existing blocker. |
 
-The constant-control advisory uses exact equality among validated numeric values. It adds no cutoff and does not change model inputs. The correlation availability check adds no cutoff. Existing blockers take precedence, and checks without a reliable result are marked unavailable on rejected inputs. Pearson correlation describes contemporaneous weekly spend in the two supplied channels. The checks do not measure predictive performance or establish causal impact. Causal interpretation requires additional assumptions and independent evidence, such as controlled experiments. The thresholds are demo heuristics with synthetic acceptance evidence.
+The constant-control advisory uses exact equality among validated numeric values. It adds no cutoff and does not change model inputs. The correlation availability check adds no cutoff. Existing blockers take precedence, and unchecked dimensions are marked Not assessed on rejected inputs. Pearson correlation describes contemporaneous weekly spend in the two supplied channels. The checks do not measure predictive performance or establish causal impact. Causal interpretation requires additional assumptions and independent evidence, such as controlled experiments. The thresholds are demo heuristics with synthetic acceptance evidence.
 
-## Verify locally
+## Verification
 
-Use the pinned Python environment from the [README](../README.md). The feature adds no runtime dependencies. Playwright and Chrome use the existing separate browser test setup documented there.
-
-```sh
-python -m pip check
-python -m unittest discover -s tests -v
-python -m streamlit run app.py --server.address 127.0.0.1 --server.port 8513
-```
-
-From a second shell, use the Python environment with Playwright installed.
-
-```sh
-MMM_READINESS_SCREENSHOTS=.spike-cache/wp-01/readiness python tools/browser_readiness.py
-```
-
-The Chrome test uploads the 78-week synthetic CSV, replaces it with a 60-week variant with low and perfectly correlated spend and no promotion column, then uploads a CSV missing required fields. It checks eligibility to start analysis, restores a valid CSV, and verifies that clearing the source clears the assessment.
-
-- [WP-01 screenshots and acceptance results](wp-01-acceptance.md)
-- [Historical v1.1 screenshots](screenshots/data-readiness/)
+Run the current readiness browser workflow from [README](../README.md). See [final evidence](mvp-v1.2-owner-polish-acceptance.md), [original fixtures](../tests/fixtures/owner-csv/README.md) and [WP-01 historical evidence](wp-01-acceptance.md). The earlier reproduction and screenshot links are retained in [original document](https://github.com/shijie-lu/MMM-project-demo/blob/16e5bc81add7eccab7a1d39e0df0313c71262664/docs/data-readiness.md).
