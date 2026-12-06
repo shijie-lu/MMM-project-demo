@@ -18,6 +18,7 @@ Owner decision D020, 2026-12-06: stop development at accepted v1.2. This documen
 | V13-003 | Priority TBD | Configurable advanced model settings (Owner-requested candidate for v1.3); automatic estimation and safe defaults remain standard. |
 | V13-004 | Moved to v1.2.9 | Constrained budget optimization (V129-001); planning only. |
 | V13-005 | Priority TBD | Refine Marginal iROAS / saturation and Adstock visualization UX (Owner-requested); existing calculations unchanged. |
+| V13-006 | Priority TBD | Decision Insights UX and actionable guidance refinement (Owner-requested); major redesign deferred. |
 
 Public comparison: [Attribuly MMM](https://attribuly.com/zh-CN/features/mmm/); public claims do not verify internal implementation. Broader cross-model AI, monitoring, experimentation and profit hypotheses are in the long-term strategy section below, not this potential release.
 
@@ -32,6 +33,10 @@ Owner requested deferring UI optimization of the existing Marginal iROAS and sat
 Owner also endorsed interactive reference-spend exploration: select a hypothetical four-week channel spend directly on the saturation curve (with an accessible numeric/slider alternative), dynamically update the local marginal iROAS estimate and central 90% credible interval using the same verified posterior evaluator and forward $1 increment. Default/reset to the last four observed weeks' actual channel spend; distinguish historical reference from selected scenario. Keep the other channel at its reference and preserve prehistory, horizon, and support warnings. Do not silently change Budget Planning allocations or refit. Unsupported reference or increment must not yield actionable marginal guidance. Exact interaction and acceptance criteria remain for v1.3 planning; no implementation authorized.
 
 Open UX issue (Owner observation, 2026-12-06): the saturation block label “Historical weekly range × 4” (example $86.68 to $9,960.60) is confusing. Users may mistake the four-week-equivalent bounds derived from weekly minimum/maximum spend for actual observed four-week totals or a recommended/safe range. Record the problem only; wording, visual treatment and any design solution remain undecided for v1.3. No v1.2.9 change authorized.
+
+### Decision Insights UX refinement (V13-006)
+
+Owner prefers the proposed clearer conclusion, status icon, next-step and verification-guidance hierarchy. Defer major Decision Insights UX and actionable-guidance redesign to v1.3; exact design and acceptance criteria remain open. v1.2.9 may receive minor visual status indicators and presentation polish only, without changing decision rules, risk-first precedence, support gates or verification content. Icons must not imply causal validation or guaranteed business outcomes. No v1.3 implementation authorized.
 
 ## Technical entry points (existing, not new interfaces)
 
