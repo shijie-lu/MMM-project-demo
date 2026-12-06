@@ -142,3 +142,8 @@ Owner approved UI/UX refinement with functional parity following page-by-page de
 - The accepted v1.1 model fitting, validator, planning calculations, classifier and dependency pins matched byte for byte. On one shared real synthetic fit, all pre-existing report fields and the raw outputs of seven planning scenarios matched exactly.
 - `pip check` and all 45 tests passed with zero skips. Readiness, planning-only smoke, Decision Insights and full smoke passed sequentially in installed Chrome. Desktop visual review covered all pages and relevant warnings.
 - [Final integration report, commands and 16 screenshots](docs/mvp-v1.2-acceptance.md). No open engineering blocker in the tested desktop environment. Merchant usability, real-data predictive performance, causal lift and realized profit remain unverified. Next is Product Lead review of the acceptance PR and Owner product acceptance.
+
+
+## MVP v1.2 Owner acceptance feedback · 2026-12-06
+- PR #13 merged at cdaeedb3; final integrated engineering review passed, Owner product acceptance remains pending. Owner exercised seven synthetic CSVs and authorized a bounded final polish after design alignment. CSV 02 fit took 43s and planning was blocked; CSV 03 planning likewise blocked after fitting. CSV 04 signed table and CSV 06 missing-column blocker were observed. No core defect reported.
+- [Owner polish scope and acceptance](docs/mvp-v1.2-owner-polish.md): eight P1 items and one conditional P2 loading item. Preserve precision and all existing gates; escalate unsafe control changes. No application code edited or tests run in this documentation task. Next: Codex implement only this scope after documentation merge, then Product Lead review and Owner re-acceptance. v1.3 stays deferred until v1.2 freeze.
