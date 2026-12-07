@@ -209,3 +209,32 @@ Each file was uploaded in its original form. Passing fits exercised channel resp
 - [Supported model-best candidate](screenshots/v1.2.9-m3/supported-candidate.png) and [exact applied cents](screenshots/v1.2.9-m3/proposed-exact-cents.png)
 - [Manual comparison outside share limits](screenshots/v1.2.9-m3/manual-share-limit-hold.png) and [joint support overrides the comparison](screenshots/v1.2.9-m3/joint-support-hold.png)
 - [Sampling blocked Budget Planning on original CSV 02](screenshots/v1.2.9-m3/owner-02-planning-blocked.png) and [signed promotion summary on original CSV 04](screenshots/v1.2.9-m3/owner-04-signed-breakdown.png)
+
+
+## v1.2.9 Owner walkthrough and final UI polish
+
+Owner completed the synthetic desktop walkthrough and reported five functional checks passed on 2026-12-07. These are Owner-reported observations, not a new independent Product Lead runtime test. Final UI acceptance remains pending.
+
+| Check | Owner result |
+| --- | --- |
+| Budget constraints | Pass; $7,102.85 budget, Search max 55%; reported mean change +$585.79. |
+| Candidate invalidation | Pass; changed budget to $8,000, stale applied candidate cleared, default split restored and constraints retained. |
+| Manual scenario | Pass; reoptimized/applied then edited Search to 50%, saved candidate retained and applied state cleared. |
+| Risk guardrails | Pass; manual Search 80% under 55% cap, comparison retained and hold takes precedence. |
+| Reset | Pass; default budget/split, cleared candidate, zero change; constraints retained by existing reset semantics. |
+
+### Frozen final UI polish scope (D026)
+
+| ID | Priority | Acceptance requirements |
+| --- | --- | --- |
+| OA-129-001 | P1 | Show actual posterior mean modeled paid-media baseline and proposed revenue and their central 90% intervals in primary scenario comparison, alongside paired lift and its interval. Same budget and four-week horizon clear; distinguish scenario lift from optimized candidate lift; no duplicate headline/plot labels where redundant. Keep zero reference and legible interval visualization; label modeled revenue, not total sales. |
+| OA-129-002 | P2 | Negative modeled contribution amounts in signed revenue breakdown visually red, with explicit minus sign and accessible contrast; no causal interpretation. Preserve signed fallback and values/intervals. |
+| OA-129-003 | P1 | One Revenue Contribution Analysis section: overall revenue breakdown followed by paid-media channel contribution; merge duplicate channel tables into one with ad spend, modeled revenue and interval, historical modeled iROAS and interval, paid-media share and interval. Keep distinct denominators, signed fallback, baseline caveat and uncertainty semantics. Avoid duplicate channel chart if table suffices. |
+| OA-129-004 | P2 | Remove redundant Current budget readout, retain native input and existing step controls; no precision/state changes. |
+| OA-129-005 | P1 | Group Allocation Constraints and Find Best Allocation in Budget Optimization. Constraints may be collapsed by default but discoverable and active limits visible. Before apply, show concise candidate exact amounts/shares, lift/interval, applicable risk and Apply; after apply, compact applied status rather than duplicate candidate result. Manual edit restores candidate display/reapply; invalidation unchanged. Scenario Comparison shows shared total once, baseline/proposed allocations and existing manual control. Technical search count/rounding explanation accessible without repetition. No Undo. |
+| OA-129-006 | P2 | Move prior-three-week carryover explanation to assumptions accessible from planning and replay maximum difference to technical details; keep replay verification and material risk warnings intact. |
+| OA-129-007 | P2 | Minor Decision Insights status icon and layout polish; accessible textual status retained, positive icon denotes model direction only. Preserve all existing decision wording semantics, hold-first precedence and verification guidance; major redesign deferred V13-006. |
+
+Use existing components and verified posterior summaries; no new dependency, model, calculation, diagnostic gate, optimizer objective, risk rule, data contract or new feature. Preserve exact applied cents, native input precision, lifecycle/reset, uncertainty and material warnings. Do not implement v1.3 candidates. If native UI cannot meet a presentation criterion safely, report the limitation for review rather than weakening correctness. No changes to main or merge.
+
+Re-run all 70 existing regression behaviors (add targeted UI/state tests as needed), pip check, five sequential Chrome workflows, seven original synthetic CSVs and warm search benchmark. Compare same-fit pre/post numerical outputs including candidate cents, scenario means/intervals and signed breakdown; verify default, constrained, applied/manual/reapply, invalidated, reset, unsupported, diagnostic-blocked and negative-promotion states. Capture fresh screenshots of the revised sections at desktop size, check labels/contrast/overflow and report actual commands, counts, diagnostics, timings, limitations and changed files. Product Lead static review and final Owner visual acceptance remain separate; no release or merge before explicit Owner approval.
