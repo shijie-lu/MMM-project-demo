@@ -197,3 +197,9 @@ Append material decisions only; reference earlier IDs when superseding. Do not s
 - Decision: implement only OA-129-001 through OA-129-007 in [final UI polish scope](docs/acceptance.md#frozen-final-ui-polish-scope-d026). Preserve exact-cent and lifecycle rules (D024), risk-first precedence (D025), current model, dependency pins and verified computations. No Undo, new features or v1.3 implementation. Main stays frozen.
 - Evidence: Owner live synthetic walkthrough and reported pass results; no independent runtime rerun by Product Lead. M3 remains prior engineering evidence, not evidence for unimplemented polish.
 - Revisit: final UI/engineering regression evidence, Product Lead review and explicit Owner final acceptance/merge authorization.
+
+## D027 — Accept and freeze MVP v1.2.9
+- Date/status/role: 2026-12-07 · Owner acceptance and release authorized; Product Lead approved.
+- Decision: accept runtime at 01fb175da495ccf934fb29eb12b823aa97bae344, merge the reviewed release branch to main, consolidate current documentation, and sync/verify local main. Supersedes the v1.2 runtime freeze in D019; D024–D026 remain effective. No further feature work, v1.3 remains deferred.
+- Evidence: Owner 5/5 functional checks and 7/7 visual checks, Codex final engineering report, Product Lead static review. Applied status emphasis and revenue direction/axis presentation accepted as non-blocking; no independent Product Lead test rerun.
+- Revisit only for material defects or explicitly approved scope. Real merchant, causal and production validation remain outstanding.
