@@ -189,3 +189,11 @@ Append material decisions only; reference earlier IDs when superseding. Do not s
 - Decision — For a valid paired comparison, make a breached historical or configured limit the primary conclusion. Keep modeled direction and paired results visible as evidence. Evaluate both cent-rounded plans against share limits using the optimizer's limit validation. Manual comparisons remain available at any split.
 - Evidence — Regression and real Chrome checks cover individually in-range but jointly unsupported spends, a positive manual scenario outside entered limits, and a model-best candidate with an infeasible Baseline. See [M3 release validation](docs/acceptance.md#v129-m3-release-validation).
 - Revisit if the Owner walkthrough finds merchants still interpret a numerical comparison as permission to reallocate.
+
+
+## D026 — Freeze bounded v1.2.9 final UI polish
+
+- Date/status/role: 2026-12-07 · Owner authorized continuation after walkthrough and five reported functional checks passed; Product Lead specification; implementation pending.
+- Decision: implement only OA-129-001 through OA-129-007 in [final UI polish scope](docs/acceptance.md#frozen-final-ui-polish-scope-d026). Preserve exact-cent and lifecycle rules (D024), risk-first precedence (D025), current model, dependency pins and verified computations. No Undo, new features or v1.3 implementation. Main stays frozen.
+- Evidence: Owner live synthetic walkthrough and reported pass results; no independent runtime rerun by Product Lead. M3 remains prior engineering evidence, not evidence for unimplemented polish.
+- Revisit: final UI/engineering regression evidence, Product Lead review and explicit Owner final acceptance/merge authorization.
