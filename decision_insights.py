@@ -19,7 +19,7 @@ def valid_delta(delta):
         return False
 
 
-def assess(delta=None, *, identical=False, model_caution=False, extrapolation=False):
+def assess(delta=None, *, identical=False, model_caution=False, extrapolation=False, support_risk=False):
     if model_caution:
         return Decision(
             "Model caution",
@@ -38,8 +38,6 @@ def assess(delta=None, *, identical=False, model_caution=False, extrapolation=Fa
         summary = "No allocation change"
         interval = "Both allocations match. Their modeled difference is zero in every draw."
         next_step = "Enter a positive budget if needed and change the split to compare distinct allocations."
-        if extrapolation:
-            next_step += " Bring both plans within historical weekly ranges where feasible."
     elif low <= 0 <= high:
         summary = "Inconclusive"
         interval = "The interval includes zero, so the direction of change is uncertain."
@@ -53,12 +51,15 @@ def assess(delta=None, *, identical=False, model_caution=False, extrapolation=Fa
             "over four weeks under the fitted model and scenario assumptions."
         )
         next_step = (
-            f"Use Plan {favored} as a candidate for a bounded evaluation against the other plan. "
-            "Review margin, cash and downside before changing spend."
+            "Keep the baseline for now and gather independent evidence before proposing a change."
+            if favored == "A" else
+            "Use Proposed as a candidate for a bounded evaluation against Baseline. Review margin, cash and downside."
         )
-    if extrapolation and not identical:
-        next_step = (
-            "Keep spend decisions on hold. Adjust the scenario to bring both plans within historical weekly ranges "
-            "where feasible, then reassess."
+    if extrapolation or support_risk:
+        resolution = (
+            "Bring both plans within historical weekly ranges where feasible, then review any remaining warnings."
+            if extrapolation else
+            "Review the warnings and resolve the historical support or search-limit issues before reassessing."
         )
+        return Decision("Reallocation on hold", interval, f"Keep spend decisions on hold. {resolution}")
     return Decision(summary, interval, next_step)

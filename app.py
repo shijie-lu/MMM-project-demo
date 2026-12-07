@@ -3,7 +3,7 @@
 import altair as alt
 import streamlit as st
 
-from budget_view import budget_view
+from budget_view import PLANNING_INPUTS, budget_view
 from channel_view import channel_analysis
 from data_view import CHANNEL_COLORS, data_summary, readiness_view
 from readiness import LABELS, Readiness, read_csv, validate
@@ -27,7 +27,7 @@ state.setdefault("upload_mode", False)
 
 def replace(source=None, report=None, upload=False):
     state.source, state.report, state.upload_mode = source, report, upload
-    for key in ("analysis", "scenarios"):
+    for key in ("analysis", *PLANNING_INPUTS):
         state.pop(key, None)
 
 

@@ -152,3 +152,54 @@ Append material decisions only; reference earlier IDs when superseding. Do not s
 - Date/status/role: 2026-12-06 · Owner directed; final delivery.
 - Decision: retain D019 accepted baseline, do not open v1.3. Archive saturation/adstock visualization, advanced configuration and optimizer as inactive future research; supersede earlier planned scope and pending PR #9, without deleting its history. No additional feature development.
 - Evidence: accepted synthetic demo and Owner LGTM, not commercial validation. Revisit only on explicit Owner authorization.
+
+## D021 — Owner confirms v1.2.9 planning scope
+- Date/status/role: 2026-12-06 · Owner confirmed planning scope only; Product Lead specification. D019 and D020 remain effective for runtime freeze and implementation authorization.
+- Alternatives: keep manual comparison only, expand planning flexibility, or complete the bounded recommendation workflow.
+- Decision: include constrained budget optimization, marginal iROAS, saturation response curve, adstock visualization, settings/assumptions consolidation, and upgraded Decision Insights. Retain fixed four weeks and default baseline; defer editable settings to v1.3, custom horizon and custom baseline. See [final plan](docs/mvp-v1.3-planning.md#v129--complete-the-decision-loop-owner-confirmed-scope-implementation-not-authorized).
+- Evidence: Owner walkthrough and scope selection, static code review; no implementation, runtime test, performance benchmark or commercial validation. Numerical, support and performance criteria are Product Lead proposals for kickoff review.
+- Revisit: explicit Owner implementation authorization, material feasibility or scope tradeoffs, or pilot evidence. No feature implementation or release authorized.
+
+## D022 — Authorize v1.2.9 development on a dedicated branch
+- Date/status/role: 2026-12-06 · Owner explicitly authorized development; Product Lead kickoff. Supersedes D020/D021 only for authorized v1.2.9 work. D019 accepted v1.2 runtime remains frozen on main; v1.3 remains deferred.
+- Decision: create feature/v1.2.9 from confirmed documentation head 2709baba99fadda45a79cc2257a9b8dc5eb5620c (PR #22 contains documentation only, base main fcae997). Implement M1 first under the six-feature approved plan; M2 and M3 proceed only after preceding milestone review. Preserve core model, data contract and pins; escalate material changes. Do not merge main or PR #22 without separate Owner authorization.
+- Evidence: Owner kickoff instruction, PR metadata and changed filenames. No new runtime tests, benchmarks or implementation yet; Codex must verify baseline before editing.
+- Revisit: M1 evidence review, material feasibility concerns, or Owner scope change.
+
+## D023 — Search the exact-cent grid and screen both plans for joint support
+
+- Date / status / role — 2026-12-06, implemented in M1 for Product Lead review, Codex.
+- Alternatives — Continuous optimization would need a separate search and cent-rounding policy. Restricting the objective search to the hull would conceal the distinction between the per-channel-feasible model maximum and support for taking action. A hull in raw dollar coordinates is sensitive to differences in channel scale.
+- Decision — Evaluate the specified discrete candidates in batches with the existing verified posterior kernel. Derive feasibility in integer cents and use the fitted mean as the objective. Use a two-dimensional hull of paired observed weekly spends after rescaling each axis to its observed range. Gate automatic advice on both plans with explicit unknown support for degenerate hulls. Record the candidate and its support separately.
+- Tradeoff and evidence — The grid has finite resolution, and the hull can include sparse regions. The normalized tolerance accepts numerical boundary cases and excludes effectively collinear history. Independent exhaustive tests covered the optimum, cent boundaries and ties. Synthetic triangle and collinearity cases exercised the advice gate. Ten warm searches passed the latency target. See [M1 acceptance](docs/acceptance.md#v129-m1-engineering-acceptance).
+- Revisit if Product Lead review or pilot evidence identifies material grid resolution, hull sparsity, near-collinearity or actionability concerns, or if the model or channel count changes.
+
+## D024 — Keep the applied allocation with the fit and store its cents separately
+
+- Date / status / role — 2026-12-06, integrated in M2 for Product Lead review, Codex.
+- Alternatives — Rebuild Proposed from the displayed share, which can change the allocation by several dollars. Use a separate permanent planning mode, which adds another workflow and more synchronization.
+- Decision — Keep the search result in the active fit, indexed by budget and both channels’ limits. Apply copies the exact allocation into Proposed and preserves its paired comparison. The share control displays one decimal and can still be edited. A committed share edit switches Proposed to manual and keeps the saved candidate for comparison or reapplication. Budget or limit changes clear the candidate and restore the baseline split if it was applied. Navigation within the same source and fit preserves current inputs. Source or fit replacement clears them.
+- Tradeoff and evidence — Manual comparisons remain available outside search limits and show their range and joint-support risks. A model-best allocation is visible even when an action is withheld. The application tests assert exact cents, provenance and invalidation. See [M2 acceptance](docs/acceptance.md#v129-m2-engineering-acceptance).
+- Revisit if there are more channels, saved plans across sessions, or a request to edit exact per-channel spend.
+
+## D025 — Give the hold decision precedence over modeled direction
+
+- Date / status / role — 2026-12-06, included in the release candidate for Product Lead review, Codex. Refines D024 action guidance.
+- Problem — M2 could headline a model-favored plan while the next-step text advised holding. A manual scenario could also receive bounded-evaluation guidance despite violating entered search limits.
+- Decision — For a valid paired comparison, make a breached historical or configured limit the primary conclusion. Keep modeled direction and paired results visible as evidence. Evaluate both cent-rounded plans against share limits using the optimizer's limit validation. Manual comparisons remain available at any split.
+- Evidence — Regression and real Chrome checks cover individually in-range but jointly unsupported spends, a positive manual scenario outside entered limits, and a model-best candidate with an infeasible Baseline. See [M3 release validation](docs/acceptance.md#v129-m3-release-validation).
+- Revisit if the Owner walkthrough finds merchants still interpret a numerical comparison as permission to reallocate.
+
+
+## D026 — Freeze bounded v1.2.9 final UI polish
+
+- Date/status/role: 2026-12-07 · Owner authorized continuation after walkthrough and five reported functional checks passed; Product Lead specification; implementation pending.
+- Decision: implement only OA-129-001 through OA-129-007 in [final UI polish scope](docs/acceptance.md#frozen-final-ui-polish-scope-d026). Preserve exact-cent and lifecycle rules (D024), risk-first precedence (D025), current model, dependency pins and verified computations. No Undo, new features or v1.3 implementation. Main stays frozen.
+- Evidence: Owner live synthetic walkthrough and reported pass results; no independent runtime rerun by Product Lead. M3 remains prior engineering evidence, not evidence for unimplemented polish.
+- Revisit: final UI/engineering regression evidence, Product Lead review and explicit Owner final acceptance/merge authorization.
+
+## D027 — Accept and freeze MVP v1.2.9
+- Date/status/role: 2026-12-07 · Owner acceptance and release authorized; Product Lead approved.
+- Decision: accept runtime at 01fb175da495ccf934fb29eb12b823aa97bae344, merge the reviewed release branch to main, consolidate current documentation, and sync/verify local main. Supersedes the v1.2 runtime freeze in D019; D024–D026 remain effective. No further feature work, v1.3 remains deferred.
+- Evidence: Owner 5/5 functional checks and 7/7 visual checks, Codex final engineering report, Product Lead static review. Applied status emphasis and revenue direction/axis presentation accepted as non-blocking; no independent Product Lead test rerun.
+- Revisit only for material defects or explicitly approved scope. Real merchant, causal and production validation remain outstanding.

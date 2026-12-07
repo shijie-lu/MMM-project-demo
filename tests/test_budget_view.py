@@ -29,7 +29,7 @@ class BudgetViewTests(unittest.TestCase):
         ]:
             with self.subTest(delta=delta):
                 chart = interval_chart(delta).to_dict()
-                regions, zero, band, mean, labels = chart["layer"]
+                regions, zero, band, mean = chart["layer"]
                 self.assertEqual(zero["mark"]["strokeDash"], [4, 3])
                 self.assertEqual(zero["data"]["values"], [{"zero": 0}])
                 self.assertEqual(band["data"]["values"][0]["low"], delta[1])
@@ -43,15 +43,10 @@ class BudgetViewTests(unittest.TestCase):
                 self.assertLess(actual_domain[0], 0)
                 self.assertGreater(actual_domain[1], 0)
                 self.assertEqual([r["end"] for r in regions["data"]["values"]], [0, actual_domain[1]])
-                for layer in [regions, zero, band, mean, *labels["layer"]]:
+                for layer in (regions, zero, band, mean):
                     self.assertEqual(layer["encoding"]["x"]["scale"]["domain"], actual_domain)
-                label_items = [layer["data"]["values"][0] for layer in labels["layer"]]
-                expected_positions = [delta[0], delta[1]]
-                if delta[1] != delta[2]:
-                    expected_positions.append(delta[2])
-                self.assertEqual([item["position"] for item in label_items], expected_positions)
-                lanes = [layer["encoding"]["y"]["value"] for layer in labels["layer"]]
-                self.assertEqual(len(lanes), len(set(lanes)))
+                self.assertEqual(mean["data"]["values"][0]["mean"], delta[0])
+                self.assertIn(chart_currency(delta[0]), mean["data"]["values"][0]["result"])
 
     def test_precision_and_direction_use_unrounded_endpoints(self):
         for delta in [(0.009, 0.004, 0.02), (-0.009, -0.02, -0.004)]:
@@ -80,10 +75,12 @@ class BudgetViewTests(unittest.TestCase):
 
         app = AppTest.from_function(render).run()
         self.assertFalse(app.exception)
-        self.assertEqual(app.metric[0].value, "$0.01")
+        self.assertEqual([(metric.label, metric.value) for metric in app.metric],
+                         [("Baseline mean", "$0.00"), ("Proposed mean", "$0.01"), ("Mean change", "$0.01")])
+        self.assertEqual(sum("Central 90% interval" in item.value for item in app.caption), 3)
         self.assertTrue(any("Relative to Baseline · Unavailable" in item.value for item in app.caption))
         self.assertTrue(any("unrounded endpoints" in item.value for item in app.caption))
-        self.assertTrue(any("Proposed favored by model" in item.value for item in app.markdown))
+        self.assertTrue(any("Reallocation on hold" in item.value for item in app.markdown))
         self.assertTrue(any("Keep spend decisions on hold" in item.value for item in app.markdown))
         self.assertIn("Proposed plan: Search weekly spend", app.warning[0].value)
 
@@ -103,7 +100,7 @@ class BudgetViewTests(unittest.TestCase):
     def test_step_button_and_reset_use_exact_session_values(self):
         from pathlib import Path
         from types import SimpleNamespace
-        from unittest.mock import patch
+        from unittest.mock import Mock
 
         from streamlit.testing.v1 import AppTest
 
@@ -121,30 +118,34 @@ class BudgetViewTests(unittest.TestCase):
         quality = {"divergences": 0, "max_parameter_rhat": 1, "min_parameter_bulk_ess": 500}
         app.session_state["analysis"] = {
             "key": fingerprint(data), "status": "completed", "fitted_at": "test",
-            "model": None, "report": SimpleNamespace(quality=quality), "response": (None, 0),
+            "model": None, "report": SimpleNamespace(quality=quality),
         }
         zero = (0, 0, 0)
-        with patch("budget_view.compare", return_value=[(zero, zero, zero)] * 3) as compare:
-            click("Budget Planning")
-            self.assertEqual(app.session_state["share"], share)
-            self.assertEqual(app.number_input(key="share").format, "%.1f")
-            self.assertNotEqual(share, round(share, 1))
-            app.run()
-            self.assertEqual(app.session_state["share"], share)
-            self.assertEqual(compare.call_args.args[3].tolist(), allocation(budget, share).tolist())
-            click("+ 5 pp")
-            self.assertEqual(app.session_state["share"], stepped_value(share, 5, 100))
-            click("− 5 pp")
-            self.assertEqual(app.session_state["share"], share)
-            click("+ $100")
-            self.assertEqual(app.session_state["budget"], stepped_value(budget, 100, 10_000_000))
-            app.number_input(key="share").set_value(52.3456).run()
-            self.assertEqual(app.session_state["share"], 52.3)
-            self.assertEqual(compare.call_args.args[3].tolist(), allocation(app.session_state["budget"], 52.3).tolist())
-            app.number_input(key="share").set_value(52.1).run()
-            self.assertEqual(app.session_state["share"], 52.1)
-            click("Reset to baseline")
-            self.assertEqual(app.session_state["share"], share)
-            self.assertEqual(app.session_state["budget"], budget)
-            self.assertEqual(compare.call_args.args[3].tolist(), allocation(budget, share).tolist())
-            self.assertFalse(app.exception)
+        compare = Mock(return_value=[(zero, zero, zero)] * 3)
+        app.session_state["analysis"]["verified_planning"] = SimpleNamespace(
+            compare=compare, joint_support=lambda plan: "inside",
+        )
+        app.session_state["analysis"]["verified_planning"].replay_error = 0
+        click("Budget Planning")
+        self.assertEqual(app.session_state["share"], share)
+        self.assertEqual(app.number_input(key="share").format, "%.1f")
+        self.assertNotEqual(share, round(share, 1))
+        app.run()
+        self.assertEqual(app.session_state["share"], share)
+        self.assertEqual(compare.call_args.args[1].tolist(), allocation(budget, share).tolist())
+        click("+ 5 pp")
+        self.assertEqual(app.session_state["share"], stepped_value(share, 5, 100))
+        click("− 5 pp")
+        self.assertEqual(app.session_state["share"], share)
+        click("+ $100")
+        self.assertEqual(app.session_state["budget"], stepped_value(budget, 100, 10_000_000))
+        app.number_input(key="share").set_value(52.3456).run()
+        self.assertEqual(app.session_state["share"], 52.3)
+        self.assertEqual(compare.call_args.args[1].tolist(), allocation(app.session_state["budget"], 52.3).tolist())
+        app.number_input(key="share").set_value(52.1).run()
+        self.assertEqual(app.session_state["share"], 52.1)
+        click("Reset to baseline")
+        self.assertEqual(app.session_state["share"], share)
+        self.assertEqual(app.session_state["budget"], budget)
+        self.assertEqual(compare.call_args.args[1].tolist(), allocation(budget, share).tolist())
+        self.assertFalse(app.exception)

@@ -1,6 +1,6 @@
-# MMM Project Demo — v1.2
+# MMM Project Demo — v1.2.9
 
-**Accepted and frozen · 2026-12-06.** An independent merchant-facing Marketing Mix Modeling project jointly developed by the Owner and ChatGPT, with Codex supporting implementation and testing. Final application commit: [98f424c](https://github.com/shijie-lu/MMM-project-demo/commit/98f424cefe8ab972f1914314d959598e82dff860). v1.3 is deferred; no development is active.
+An independent merchant-facing Marketing Mix Modeling project jointly developed by the Owner and ChatGPT, with Codex supporting implementation and testing. MVP v1.2.9 accepted on 2026-12-07 (application baseline [01fb175](https://github.com/shijie-lu/MMM-project-demo/commit/01fb175da495ccf934fb29eb12b823aa97bae344)). Main is the accepted release source of truth; v1.3 remains deferred.
 
 ## Start locally
 
@@ -15,7 +15,7 @@ python -m unittest discover -s tests -v
 python -m streamlit run app.py --server.address 127.0.0.1 --server.port 8512
 ```
 
-Open [the local app](http://127.0.0.1:8512). Load the synthetic example or upload a CSV → review readiness → explicitly run Channel Analysis → inspect modeled results and sampling diagnostics → compare two four-week budgets in Budget Planning. No refit on allocation edits; changing data invalidates downstream results.
+Open [the local app](http://127.0.0.1:8512). Load the synthetic example or upload a CSV → review readiness → explicitly run Channel Analysis → inspect modeled results, sampling diagnostics and channel response → compare two four-week allocations in Budget Planning. You can search using channel share limits, review the candidate’s support and uncertainty, and apply its exact cents to Proposed. No refit on allocation edits; changing data invalidates downstream results.
 
 ## Input contract
 
@@ -32,7 +32,7 @@ Download the template inside the app or use the [seven synthetic fixtures](tests
 
 ## Scope and limits
 
-Real Bayesian fitting with normalized geometric adstock and logistic saturation. See [pinned priors, sampler and synthetic generator](docs/technical-reference.md#standalone-technical-spike). Reported channel contributions and central 90% credible intervals use posterior draws. Four-week equal-budget comparison uses the last four observed weeks as default (full-history split fallback), exact cents, baseline reset and ±$100/±5 percentage-point steps. The share field shows one decimal; budget input preserves cents with a grouped readout. Poor/missing sampling diagnostics block comparisons; out-of-range spend flags override action advice. No causal guarantee, total-sales forecast, profit optimizer, live integrations or automatic ad spend execution.
+Real Bayesian fitting with normalized geometric adstock and logistic saturation. See [pinned priors, sampler and synthetic generator](docs/technical-reference.md#standalone-technical-spike). Reported channel contributions and central 90% credible intervals use posterior draws. Four-week equal-budget comparison uses the last four observed weeks as default (full-history split fallback), exact cents, baseline reset and ±$100/±5 percentage-point steps. The share field shows one decimal; budget input preserves cents without a redundant readout. Poor/missing sampling diagnostics block comparisons; out-of-range spend flags override action advice. No causal guarantee, total-sales forecast, profit optimizer, live integrations or automatic ad spend execution.
 
 ## Verify
 
@@ -46,10 +46,15 @@ MMM_READINESS_SCREENSHOTS=.spike-cache/final/readiness .spike-cache/browser/bin/
 MMM_SMOKE_SCREENSHOTS=.spike-cache/final/planning .spike-cache/browser/bin/python tools/browser_smoke.py --planning
 MMM_DECISION_SCREENSHOTS=.spike-cache/final/decision .spike-cache/browser/bin/python tools/browser_decision_insights.py
 MMM_SMOKE_SCREENSHOTS=.spike-cache/final/full .spike-cache/browser/bin/python tools/browser_smoke.py
+MMM_M2_SCREENSHOTS=.spike-cache/final/integration .spike-cache/browser/bin/python tools/browser_v129_m2.py
 .spike-cache/browser/bin/python tools/browser_owner_csv.py
 ```
 
-Final reported evidence: 49 passing regression tests, four Chrome workflows, seven original CSV checks at PR #16 and exact same-fit parity. [STATUS](STATUS.md) records limitations; no real merchant, causal or production validation claim.
+See the [release validation report](docs/acceptance.md#v129-m3-release-validation) for the regression results, original Owner CSVs, screenshots and limitations.
+
+### v1.2.9 verification
+
+Use the pinned environment above and run `python -m tools.benchmark_v129` from the repository root. The benchmark fits the built-in synthetic sample, times cold response verification separately, and measures ten warm searches with the default budget and constraints. See the [M3 benchmark and acceptance matrix](docs/acceptance.md#v129-m3-release-validation) for historical M3 results; see [final verification](docs/acceptance.md#final-ui-polish-verification) for accepted release evidence.
 
 ## Documentation
 
@@ -59,5 +64,5 @@ Final reported evidence: 49 passing regression tests, four Chrome workflows, sev
 - [DECISIONS](DECISIONS.md): material product and engineering choices.
 - [Technical reference](docs/technical-reference.md): model, data rules and decision logic.
 - [Acceptance](docs/acceptance.md): test evidence and reproducible demo.
-- [Future planning](docs/mvp-v1.3-planning.md): inactive backlog and handoff.
+- [Planning](docs/mvp-v1.3-planning.md): v1.2.9 scope and deferred v1.3 handoff.
 - [Fixtures](tests/fixtures/owner-csv/README.md): seven synthetic CSV cases.
