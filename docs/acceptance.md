@@ -281,3 +281,7 @@ The seven original synthetic files were exercised sequentially with `python tool
 - [Decision Insights hold state](screenshots/v1.2.9-final-polish/decision-hold.png) and [full positive model comparison](screenshots/v1.2.9-final-polish/positive-comparison.png)
 
 Visual review at 1440 px checked readable labels, explicit signs, textual status and card/table overflow. Evidence uses synthetic data in Chrome 158.0.8127.108. Narrow-screen layout, real merchant usability, causal lift and production operation were outside this polish check.
+
+## Final Owner acceptance and release
+
+2026-12-07: Owner completed all five functional checks and all seven D026 visual checks (OA-129-001–007), through direct feedback and screenshots. Technical Details showed historical replay maximum difference 1.36e-12 USD; positive and hold Decision Insights states verified visually. Applied status emphasis and revenue lift sign/color and chart-axis presentation accepted as minor non-blocking UX observations. Product Lead approved the reviewed runtime 01fb175; Owner authorized release (D027). No new runtime changes after final review. Local main sync and launch verification follow merge. Evidence remains synthetic desktop, not merchant or causal validation.
