@@ -1,22 +1,22 @@
 # v1.3 — deferred handoff (NOT ACTIVE)
 
-Owner decision D020, 2026-12-06: stop development at accepted v1.2. This document is prepared for possible future use, not a release commitment. **No implementation, PR, or experiment is authorized until Owner explicitly reopens scope.**
+Owner decision D027, 2026-12-07: accept and freeze v1.2.9. This document is prepared for possible future use, not a release commitment. **No implementation, PR, or experiment is authorized until Owner explicitly reopens scope.**
 
 ## Starting point
 
-- Application baseline [98f424c](https://github.com/shijie-lu/MMM-project-demo/commit/98f424cefe8ab972f1914314d959598e82dff860); start from latest committed main, confirm application parity.
+- Application baseline [01fb175](https://github.com/shijie-lu/MMM-project-demo/commit/01fb175da495ccf934fb29eb12b823aa97bae344); start from latest committed main, confirm application parity.
 - Read [AGENTS](../AGENTS.md), [STATUS](../STATUS.md), [PRD](../PRD.md), [technical reference](technical-reference.md), [decision log](../DECISIONS.md), [strategy](mvp-v1.3-planning.md#long-term-strategy--inactive-hypotheses) and [acceptance](acceptance.md).
-- v1.2 already estimates geometric adstock and logistic saturation. No need to add these mechanisms or merchant inputs merely to visualize them.
-- Last reported baseline: 49 tests, four sequential Chrome workflows; seven original [fixtures](../tests/fixtures/owner-csv/README.md). Re-run baseline on future kickoff; do not assume old results prove new work.
+- v1.2.9 already delivers geometric adstock and logistic saturation visualizations, marginal iROAS and constrained budget optimization.
+- Last reported baseline: 70 tests, five sequential Chrome workflows; seven original [fixtures](../tests/fixtures/owner-csv/README.md). Re-run baseline on future kickoff; do not assume old results prove new work.
 
 ## Candidate backlog (historical priorities; all inactive)
 
 | ID | Priority | Question / candidate |
 | --- | --- | --- |
-| V13-001 | Moved to v1.2.9 | Saturation response curve (V129-003); planning only. |
-| V13-002 | Moved to v1.2.9 | Adstock visualization (V129-004); planning only. |
+| V13-001 | Moved to v1.2.9 | Saturation response curve (V129-003); delivered. |
+| V13-002 | Moved to v1.2.9 | Adstock visualization (V129-004); delivered. |
 | V13-003 | Priority TBD | Configurable advanced model settings (Owner-requested candidate for v1.3); automatic estimation and safe defaults remain standard. |
-| V13-004 | Moved to v1.2.9 | Constrained budget optimization (V129-001); planning only. |
+| V13-004 | Moved to v1.2.9 | Constrained budget optimization (V129-001); delivered. |
 | V13-005 | Priority TBD | Refine Marginal iROAS / saturation and Adstock visualization UX (Owner-requested); existing calculations unchanged. |
 | V13-006 | Priority TBD | Decision Insights UX and actionable guidance refinement (Owner-requested); major redesign deferred. |
 
@@ -26,6 +26,8 @@ Public comparison: [Attribuly MMM](https://attribuly.com/zh-CN/features/mmm/); p
 
 Owner requested adding editable settings to the v1.3 candidate scope on 2026-12-06. Evaluate expert-only configuration of supported adstock/saturation choices, lag length, priors and sampler settings; exact editable fields, safe ranges, defaults and priority require scope review. Preserve a simple automatic default path. Validate inputs, provide reset to defaults, invalidate the active fit and downstream results on committed configuration changes, require a new explicit fit, and retain diagnostic gates. No implementation authorized.
 
+Model comparison and automatic selection are longer-term research candidates, not approved scope. Compare predictive holdouts, response plausibility and uncertainty; prediction quality alone does not establish causal accuracy. Retain Logistic by default pending evidence.
+
 ### Channel response and Adstock UX refinement (V13-005)
 
 Owner requested deferring UI optimization of the existing Marginal iROAS and saturation block and Adstock block to v1.3 on 2026-12-06. Review information hierarchy, channel comparison and selection, chart readability, reference-spend and uncertainty presentation, and plain-language interpretation of lag weights. These are discovery questions, not approved layout changes. Preserve the verified posterior calculations, units, risk warnings, historical support semantics and exposure-versus-revenue distinction unless a separate model change is approved. Exact design, priority and acceptance criteria to be agreed at v1.3 planning. No implementation authorized; do not add this work to v1.2.9 Owner acceptance polish.
@@ -33,6 +35,8 @@ Owner requested deferring UI optimization of the existing Marginal iROAS and sat
 Owner also endorsed interactive reference-spend exploration: select a hypothetical four-week channel spend directly on the saturation curve (with an accessible numeric/slider alternative), dynamically update the local marginal iROAS estimate and central 90% credible interval using the same verified posterior evaluator and forward $1 increment. Default/reset to the last four observed weeks' actual channel spend; distinguish historical reference from selected scenario. Keep the other channel at its reference and preserve prehistory, horizon, and support warnings. Do not silently change Budget Planning allocations or refit. Unsupported reference or increment must not yield actionable marginal guidance. Exact interaction and acceptance criteria remain for v1.3 planning; no implementation authorized.
 
 Open UX issue (Owner observation, 2026-12-06): the saturation block label “Historical weekly range × 4” (example $86.68 to $9,960.60) is confusing. Users may mistake the four-week-equivalent bounds derived from weekly minimum/maximum spend for actual observed four-week totals or a recommended/safe range. Record the problem only; wording, visual treatment and any design solution remain undecided for v1.3. No v1.2.9 change authorized.
+
+Additional candidate for V13-005: display fitted adstock decay posterior mean and central 90% credible interval; explain retention rather than revenue share. Evaluate minor non-blocking applied-state emphasis and revenue lift sign/color and interval-axis readability during future UX planning. No design or implementation commitment.
 
 ### Decision Insights UX refinement (V13-006)
 
@@ -149,4 +153,4 @@ M1 shared verified response calculations and constrained search; M2 integrate si
 
 Complexity estimates are static code-review judgments, not measured engineering hours. Proposed numerical/support/performance details above are Product Lead defaults, not separately Owner-approved technical commitments; review feasibility and escalate material changes at authorized kickoff. No runtime tests or benchmarks performed for this planning record. Product Lead reviews actual evidence, Owner accepts and authorizes merge separately.
 
-**State: M1 and M2 were approved at `fee6fb5` and `412d78e`. M3 release validation is complete on feature/v1.2.9. Product Lead release review and Owner Acceptance are pending.** See [STATUS](../STATUS.md) and [M3 release validation](acceptance.md#v129-m3-release-validation).
+**Historical plan: M1–M3 and final polish are complete; Owner and Product Lead accepted runtime `01fb175` on 2026-12-07 (D027).** See [STATUS](../STATUS.md) and [M3 release validation](acceptance.md#v129-m3-release-validation).
