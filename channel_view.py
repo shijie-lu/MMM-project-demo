@@ -110,20 +110,27 @@ def model_quality(readiness, quality=None, *, attempted=False):
                        "Missing diagnostics also block comparisons.")
 
 
+def signed_currency(value):
+    amount = format_value(value, prefix="$").replace("$", r"\$")
+    return f"**{amount}**" if amount.startswith("−") else amount
+
+
 def modeled_breakdown(report):
     st.subheader("Modeled revenue breakdown")
     components = {"Paid media": report.paid, **report.components}
     shares = breakdown_shares(components)
     if shares is None:
-        signed_rows = []
-        for name, values in components.items():
-            mean = format_value(values[0], prefix="$").replace("$", r"\$")
-            signed_rows.append({
-                "Modeled component": name,
-                "Mean modeled revenue": f"**{mean}**" if mean.startswith("−") else mean,
-                "Central 90% interval": interval_text(values, prefix="$").replace("$", r"\$"),
-            })
-        st.table(signed_rows)
+        with st.container(key="signed_contribution"):
+            # Only explicitly negative amounts are bold in this table.
+            st.html("""<style>.st-key-signed_contribution td strong { color: #a51b29; }</style>""")
+            st.table([
+                {
+                    "Modeled component": name,
+                    "Mean modeled revenue": signed_currency(mean),
+                    "Central 90% interval": f"{signed_currency(low)} – {signed_currency(high)}",
+                }
+                for name, (mean, low, high) in components.items()
+            ], alt="Signed modeled revenue by component with central 90% intervals")
     else:
         segments = [
             {"Component": name, "Share": shares[name], "Order": index,
@@ -167,27 +174,22 @@ def render_report(report):
         st.caption("Modeled iROAS is historical modeled contribution per dollar of observed included ad spend, conditional on the inputs and model assumptions. The forward-looking marginal estimate below uses a separate four-week reference.")
 
     with st.container(border=True):
+        st.subheader("Revenue Contribution Analysis")
+        with st.container(key="modeled_breakdown"):
+            modeled_breakdown(report)
         st.subheader("Channel contribution")
-        st.caption("Modeled estimates use the posterior mean and central 90% credible interval. Channel iROAS uses that channel’s observed spend.")
+        st.caption("All intervals are central 90% credible intervals. Historical modeled iROAS uses each "
+                   "channel’s observed ad spend. Paid-media share uses total modeled paid-media revenue within each draw.")
         st.table([{
             "Channel": CHANNEL_NAMES[row["channel"]],
             "Ad spend": format_value(row["spend"], prefix="$").replace("$", r"\$"),
-            "Modeled revenue": format_value(row["contribution"][0], prefix="$").replace("$", r"\$"),
+            "Modeled revenue (90% interval)": estimate_text(row["contribution"], prefix="$").replace("$", r"\$"),
             "Modeled iROAS (central 90% interval)": estimate_text(row["average"], suffix="x"),
-        } for row in report.channels])
-        with st.expander("Contribution intervals and paid-media share"):
-            st.caption("Share divides each channel’s modeled revenue by total modeled paid-media revenue within the same draw.")
-            st.table([{
-                "Channel": CHANNEL_NAMES[row["channel"]],
-                "Modeled revenue (central 90% interval)": estimate_text(row["contribution"], prefix="$").replace("$", r"\$"),
-                "Paid-media share (central 90% interval)": estimate_text(
-                    None if row["share"] is None else tuple(100 * value for value in row["share"]),
-                    decimals=1, suffix="%",
-                ),
-            } for row in report.channels])
-
-    with st.container(border=True, key="modeled_breakdown"):
-        modeled_breakdown(report)
+            "Paid-media share (central 90% interval)": estimate_text(
+                None if row["share"] is None else tuple(100 * value for value in row["share"]),
+                decimals=1, suffix="%",
+            ),
+        } for row in report.channels], alt="Historical paid-media spend, modeled revenue, iROAS and share by channel")
 
 
 def model_settings():

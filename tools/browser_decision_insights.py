@@ -68,8 +68,8 @@ def run_workflow(page, screens):
         details = page.get_by_text("Channel results", exact=True)
         details.click()
         paired = page.get_by_role("row").filter(has_text="Combined").get_by_role("cell").last
-        mean = result.get_by_test_id("stMetricValue").inner_text()
-        interval = result.get_by_text("Central 90% interval", exact=False).inner_text()
+        mean = result.locator(".st-key-scenario_change").get_by_test_id("stMetricValue").inner_text()
+        interval = result.locator(".st-key-scenario_change").get_by_text("Central 90% interval", exact=False).inner_text()
         bounds = interval.split(" · ")[-1].replace(" to ", " – ")
         expect(paired).to_have_text(f"{mean} ({bounds})")
         relative = result.get_by_text("Relative to Baseline", exact=False).inner_text().split(" · ")[-1]

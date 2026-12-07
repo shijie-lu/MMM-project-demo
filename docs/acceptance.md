@@ -238,3 +238,46 @@ Owner completed the synthetic desktop walkthrough and reported five functional c
 Use existing components and verified posterior summaries; no new dependency, model, calculation, diagnostic gate, optimizer objective, risk rule, data contract or new feature. Preserve exact applied cents, native input precision, lifecycle/reset, uncertainty and material warnings. Do not implement v1.3 candidates. If native UI cannot meet a presentation criterion safely, report the limitation for review rather than weakening correctness. No changes to main or merge.
 
 Re-run all 70 existing regression behaviors (add targeted UI/state tests as needed), pip check, five sequential Chrome workflows, seven original synthetic CSVs and warm search benchmark. Compare same-fit pre/post numerical outputs including candidate cents, scenario means/intervals and signed breakdown; verify default, constrained, applied/manual/reapply, invalidated, reset, unsupported, diagnostic-blocked and negative-promotion states. Capture fresh screenshots of the revised sections at desktop size, check labels/contrast/overflow and report actual commands, counts, diagnostics, timings, limitations and changed files. Product Lead static review and final Owner visual acceptance remain separate; no release or merge before explicit Owner approval.
+
+### Final UI polish verification
+
+Implemented on `feature/v1.2.9` from `cd53928` on 2026-12-07. The Owner's five functional walkthrough checks were already complete. Product Lead review and final Owner visual acceptance remain pending.
+
+| ID | Implementation and verification |
+| --- | --- |
+| OA-129-001 | The primary scenario result shows the actual posterior means and central 90% intervals for Baseline, Proposed and their paired change at the shared four-week budget. The plot retains the unrounded positions, zero reference and hover details. The mean and interval amounts appear once above the plot. Candidate change is separately labeled Candidate minus Baseline. |
+| OA-129-002 | The signed fallback remains a table. Negative means and interval endpoints retain an explicit minus sign and use scoped dark red. Chrome checked the computed color on the negative promotion mean. The dark red has 7.53:1 contrast against white. |
+| OA-129-003 | Revenue Contribution Analysis presents the overall breakdown first, then one paid-media table with spend, modeled revenue, historical modeled iROAS, paid-media share and their applicable intervals. Captions distinguish denominators and preserve the baseline caveat. |
+| OA-129-004 | The native budget field is the single shared total. The redundant Current budget readout is gone. Chrome verified cents, share precision, no-op blur, step sizes and clamping. |
+| OA-129-005 | Budget Optimization groups Allocation Constraints, the visible active limits and Find Best Allocation. Before apply it shows exact channel amounts, rounded shares, paired change and relevant risks. After apply only a compact status is shown. A manual edit recovers the candidate and Apply action, and budget/constraint changes clear stale candidates. Search details retain the search count and rounding explanation. |
+| OA-129-006 | Planning assumptions contains the prior-three-week carryover explanation. Technical details contains the verified historical replay difference. Scenario warnings remain visible in the main flow. |
+| OA-129-007 | Decision Insights has a text-labeled status icon. The positive direction uses an upward trend icon. Chrome verified that unsupported and out-of-limit scenarios still lead with Reallocation on hold, ahead of the modeled comparison. Verification Guidance is unchanged. |
+
+#### Regression and parity
+
+- `python -m unittest discover -s tests -v` passed all 70 tests. `python -m pip check` and `git diff --check` passed.
+- Five sequential real Chrome checks used the README commands for readiness, planning-only smoke, Decision Insights, full smoke and integrated v1.2.9 behavior. The updated assertions cover single-table placement, raw interval geometry, primary plan means and intervals, exact apply, compact applied status, manual override and reapply, hidden technical details, invalidation, reset and risk-first guidance.
+- A same-fit AppTest comparison loaded both renderers and reused one real synthetic fit. Exact outputs matched for nine stages covering the default, both searches, exact apply, manual override, reapply, budget invalidation, reset and joint-support hold. Baseline, Proposed and paired per-channel and combined posterior summaries matched across stages. At a 55.13% Search cap, the exact result remained $3,915.80 Search and $3,187.05 Social, with 55.1% displayed. A second same-fit comparison found exact signed-breakdown values and interval parity for the negative promotion case.
+- A Git comparison confirmed identical model, validation, planning arithmetic, posterior optimizer, decision classifier and dependency files. Application changes are in `budget_view.py` and `channel_view.py`; test and browser changes reflect the approved presentation.
+
+#### Original CSVs and performance
+
+The seven original synthetic files were exercised sequentially with `python tools/browser_owner_csv.py`. The CSV blobs matched the original archive. Cases 01 and 04 supported candidate application. Case 04 retained the signed promotion mean of −$20,151.79 and interval −$21,300.33 to −$18,982.14. Cases 02 and 03 blocked planning and search. Cases 05, 06 and 07 blocked at input validation for short history, a missing spend column and a duplicate week respectively.
+
+| CSV | Fit | Divergences | Max R-hat | Min bulk ESS |
+| --- | --- | --- | --- | --- |
+| 01 | 6.81 s | 0 | 1.0050 | 1,046.81 |
+| 02 | 41.11 s | 101 | 1.0089 | 511.54 |
+| 03 | 8.38 s | 0 | 1.0163 | 488.76 |
+| 04 | 6.92 s | 0 | 1.0028 | 874.75 |
+
+`python -m tools.benchmark_v129` on Apple M2, Python 3.12.6, PyMC-Marketing 1.5.0 and Streamlit 1.68.0 gave a ten-run warm median of **0.335 s** and maximum of **0.342 s**, below the 2 s and 5 s targets. The fit took 8.84 s and cold verification 0.0124 s. The 803-candidate search returned $4,822.84 Search and $2,280.01 Social with a paired change of $841.23 and central 90% interval of $667.77 to $1,016.20. Replay error remained $1.36e-12.
+
+#### Desktop screenshots
+
+- [Revenue Contribution Analysis](screenshots/v1.2.9-final-polish/revenue-contribution.png) and [signed negative promotion](screenshots/v1.2.9-final-polish/signed-promotion.png)
+- [Budget Optimization before apply](screenshots/v1.2.9-final-polish/optimization.png) and [compact applied state](screenshots/v1.2.9-final-polish/applied-status.png)
+- [Scenario means, paired interval and zero reference](screenshots/v1.2.9-final-polish/scenario-result.png) and [exact Proposed cents](screenshots/v1.2.9-final-polish/proposed-cents.png)
+- [Decision Insights hold state](screenshots/v1.2.9-final-polish/decision-hold.png) and [full positive model comparison](screenshots/v1.2.9-final-polish/positive-comparison.png)
+
+Visual review at 1440 px checked readable labels, explicit signs, textual status and card/table overflow. Evidence uses synthetic data in Chrome 158.0.8127.108. Narrow-screen layout, real merchant usability, causal lift and production operation were outside this polish check.

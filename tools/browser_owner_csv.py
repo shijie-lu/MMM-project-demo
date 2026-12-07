@@ -80,11 +80,12 @@ def main():
                     expect(result).to_be_visible()
                     search.click()
                     expect(candidate.get_by_text("Model-best candidate", exact=True)).to_be_visible()
+                    print(file.name, candidate.get_by_text("Mean modeled change", exact=False).inner_text(),
+                          candidate.get_by_text("Central 90% interval", exact=False).inner_text(), flush=True)
                     click("Apply to Proposed")
                     expect(page.get_by_text("Proposed uses the model-best candidate’s exact cents",
                                             exact=False)).to_be_visible()
-                    print(file.name, candidate.get_by_text("Mean modeled change", exact=False).inner_text(),
-                          candidate.get_by_text("Central 90% interval", exact=False).inner_text(), flush=True)
+                    expect(candidate.get_by_text("Candidate applied to Proposed", exact=False)).to_be_visible()
                 else:
                     expect(page.get_by_text("Budget Planning unavailable.", exact=False)).to_be_visible()
                     expect(result).to_have_count(0)

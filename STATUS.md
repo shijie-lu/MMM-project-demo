@@ -35,3 +35,7 @@ M3 engineering acceptance approved at `eaf4b1eeeba6a4cde9f0b439d44a54d597648603`
 ## Owner walkthrough — final UI polish authorized
 
 2026-12-07: Owner completed the UI walkthrough and reported all five functional checks passed (constraints, candidate invalidation, manual override, risk guardrails, reset). AC10 functional walkthrough complete; final visual acceptance pending after polish. D026 authorizes the seven bounded [UI polish items](docs/acceptance.md#frozen-final-ui-polish-scope-d026). Codex may implement on `feature/v1.2.9` only, then provide full regression and browser evidence. Product Lead review and Owner final acceptance are required before any merge. No independent Product Lead runtime rerun. No v1.3 development, no new features or dependencies, and no main changes authorized.
+
+## v1.2.9 final UI polish handoff
+
+Implemented OA-129-001 through OA-129-007 under D026. Release calculations, model and decision logic match the approved baseline. See the [final UI polish verification](docs/acceptance.md#final-ui-polish-verification) for the full regression, Chrome, original CSV, numerical parity and benchmark evidence. Product Lead review and final Owner visual acceptance are pending. Main remains frozen.

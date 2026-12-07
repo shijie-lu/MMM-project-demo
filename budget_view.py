@@ -45,7 +45,6 @@ def allocation_shares(plan):
 def allocation_view(label, plan):
     with st.container(border=True, key=f"allocation_{label.lower()}"):
         st.subheader(label)
-        st.text(f"{dollars(sum(plan))} total")
         shares = allocation_shares(plan)
         segments = "".join(
             f'<span style="flex:{share};background:{color}"></span>'
@@ -90,7 +89,8 @@ def interval_chart(delta):
         strokeDash=[4, 3], color="#273449", strokeWidth=2.5,
     ).encode(x=alt.X("zero:Q", scale=scale), y=alt.value(29), y2=alt.value(84))
     values = alt.Chart(alt.Data(values=[{
-        "mean": mean, "low": low, "high": high, "result": revenue_interval(delta),
+        "mean": mean, "low": low, "high": high,
+        "result": f"{chart_currency(mean)} ({chart_currency(low)} – {chart_currency(high)})",
     }]))
     interval = values.mark_rule(color="#64748b", strokeWidth=4).encode(
         x=alt.X("low:Q", scale=scale, axis=range_axis), x2="high:Q", y=alt.value(57),
@@ -99,20 +99,7 @@ def interval_chart(delta):
         x=alt.X("mean:Q", scale=scale), y=alt.value(57),
         tooltip=alt.Tooltip("result:N", title="Mean and central 90% interval"),
     )
-    # Separate vertical lanes prevent coincident amounts from hiding one another.
-    endpoints = [("Endpoints", low, 95)] if low == high else [("Lower", low, 95), ("Upper", high, 117)]
-    labels = []
-    for name, position, lane in [("Mean", mean, 16), *endpoints]:
-        fraction = (position - domain[0]) / (domain[1] - domain[0])
-        align = "left" if fraction < 0.3 else "right" if fraction > 0.7 else "center"
-        labels.append(alt.Chart(alt.Data(values=[{
-            "position": position, "label": f"{name} · {chart_currency(position)}",
-        }])).mark_text(align=align, color="#334155", fontSize=12).encode(
-            x=alt.X("position:Q", scale=scale), y=alt.value(lane), text="label:N",
-        ))
-    return (regions + zero + interval + point + alt.layer(*labels)).properties(
-        height=155,
-    )
+    return (regions + zero + interval + point).properties(height=90)
 
 
 def rounding_hides_direction(delta):
@@ -129,7 +116,16 @@ def decision_insights(delta=None, *, identical=False, model_caution=False, risks
                       support_risk=support_risk)
     with st.container(border=True, key="decision_insights"):
         st.subheader("Decision Insights")
-        st.markdown(f"**Conclusion** · {plan_labels(decision.summary)}")
+        status = plan_labels(decision.summary)
+        color, icon = {
+            "Reallocation on hold": ("orange", "pause_circle"),
+            "Model caution": ("orange", "warning"),
+            "Proposed favored by model": ("green", "trending_up"),
+            "Baseline favored by model": ("blue", "trending_down"),
+            "No allocation change": ("gray", "remove"),
+            "Inconclusive": ("gray", "help"),
+        }.get(status, ("gray", "info"))
+        st.markdown(f"**Conclusion** · :{color}-badge[:material/{icon}: {status}]")
         if delta is not None and (risks or support_risk):
             reason = (
                 "At least one plan falls outside a historical weekly spend range."
@@ -164,27 +160,27 @@ def scenario_results(rows, baseline_spend, proposed_spend, risks, *, support_iss
             st.warning(f"{warnings}\n\nThis extrapolation has limited support.")
     if support_issues:
         st.warning(" ".join(support_issues))
-    baseline, _, delta = rows[-1]
+    baseline, proposed, delta = rows[-1]
     mean, low, high = delta
     percent = None if baseline[0] == 0 else 100 * mean / baseline[0]
     with st.container(border=True, key="scenario_result"):
         st.subheader("Modeled paid-media revenue change")
-        st.caption("Proposed minus Baseline over four weeks")
-        change, interval = st.columns([1, 2])
-        with change:
-            st.metric("Mean change", dollars(mean))
-            relative = format_value(percent, decimals=1, suffix="%")
-            st.caption(f"Relative to Baseline · {relative}")
-        with interval:
-            st.text(f"Central 90% interval · {dollars(low)} to {dollars(high)}")
-            st.altair_chart(interval_chart(delta), width="stretch",
-                            alt="Mean modeled revenue change and central 90% interval relative to zero")
-            st.markdown(
-                '<span style="background:#fae9e9;padding:.15rem .3rem">Lower modeled paid-media revenue</span> '
-                '<span style="background:#e6f1e9;padding:.15rem .3rem">Higher modeled paid-media revenue</span>',
-                unsafe_allow_html=True,
-            )
-            st.caption("Shading shows direction only. The dashed line marks zero USD.")
+        st.caption("Four-week modeled paid-media revenue at the same total budget")
+        for column, (key, label, values) in zip(st.columns(3), (
+            ("scenario_baseline", "Baseline mean", baseline),
+            ("scenario_proposed", "Proposed mean", proposed),
+            ("scenario_change", "Mean change", delta),
+        ), strict=True):
+            with column.container(key=key):
+                st.metric(label, dollars(values[0]))
+                st.caption(f"Central 90% interval · {table_currency(dollars(values[1]))} to "
+                           f"{table_currency(dollars(values[2]))}")
+                if key == "scenario_change":
+                    relative = format_value(percent, decimals=1, suffix="%")
+                    st.caption(f"Proposed minus Baseline · Relative to Baseline · {relative}")
+        st.altair_chart(interval_chart(delta), width="stretch",
+                        alt="Mean modeled revenue change and central 90% interval relative to zero")
+        st.caption("Shading shows direction only. The dashed line marks zero USD.")
         if rounding_hides_direction(delta):
             st.caption("The interval’s endpoint nearest zero rounds to $0.00. "
                        "Decision Insights uses unrounded endpoints to determine direction.")
@@ -243,17 +239,15 @@ def round_entered_share():
 
 
 def input_steps(key, value, increment, upper, unit, split):
-    down, up, rest = st.columns([1, 1, 2], vertical_alignment="center")
+    down, up = st.columns(2, vertical_alignment="center")
     down.button(f"− {unit}", key=f"{key}_down", on_click=adjust_input, args=(key, -increment, upper, split),
                 disabled=value is None or value <= 0, width="stretch")
     up.button(f"+ {unit}", key=f"{key}_up", on_click=adjust_input, args=(key, increment, upper, split),
               disabled=value is None or value >= upper, width="stretch")
-    if key == "budget":
-        rest.caption(f"Current · {dollars(value)}")
 
 
 def constraint_inputs(split):
-    with st.expander("Search constraints"):
+    with st.expander("Allocation Constraints"):
         st.caption("The search checks both channels’ share limits and observed weekly spend ranges. "
                    "Manual comparisons can show any split. Advice requires both plans to meet the limits.")
         search, social = st.columns(2)
@@ -291,60 +285,64 @@ def apply_candidate(key):
 
 def optimization_view(run, planning, budget, bounds):
     key = budget, bounds
-    with st.container(border=True, key="optimization"):
-        st.subheader("Find the best allocation")
-        st.caption("Maximizes mean modeled paid-media revenue over four weeks on a 0.1 percentage-point grid, "
-                   "including feasible boundaries and Baseline when eligible.")
-        if st.button("Find Best Allocation", type="primary", disabled=budget <= 0):
-            run.pop("candidate", None)
-            try:
-                run["candidate"] = (key, planning.optimize(budget, bounds))
-            except ValueError as exc:
-                if str(exc) == "No whole-cent allocation satisfies both channels' limits.":
-                    st.warning("No allocation meets both channels’ limits at this budget. "
-                               "Adjust the budget or widen the search constraints.")
-                else:
-                    st.warning("The search could not verify a result. Check that minimum shares do not exceed "
-                               "maximum shares and that the budget and fit are valid.")
-            except ArithmeticError:
-                st.warning("The optimizer could not calculate a finite result. Review the budget and fitted model.")
-        if budget <= 0:
-            st.info("Enter a positive budget to search for an allocation.")
-        saved = run.get("candidate")
-        if not saved or saved[0] != key:
-            return
-        result = saved[1]
-        baseline, candidate = (np.asarray(cents) / 100
-                               for cents in (result.baseline_cents, result.candidate_cents))
-        if not result.baseline_feasible:
-            st.warning("Baseline falls outside the search limits for share or historical weekly spend.")
-        joint = support_warnings(result.baseline_support, result.candidate_support, "Model-best candidate")
-        if joint:
-            st.warning(" ".join(joint) + " Joint support checks historical spend pairs.")
-        delta = result.comparison[-1][-1]
-        identical = result.candidate_cents == result.baseline_cents
-        st.markdown("**Model-best candidate**")
-        st.text(f"Search {dollars(candidate[0])} · Social {dollars(candidate[1])} · Total {dollars(sum(candidate))}")
-        st.text(f"Baseline · Search {dollars(baseline[0])} · Social {dollars(baseline[1])}")
-        st.text(f"Mean modeled change · {dollars(delta[0])}")
-        st.text(f"Central 90% interval · {dollars(delta[1])} to {dollars(delta[2])}")
-        (search_min, search_max), (social_min, social_max) = bounds
-        st.caption(f"Search limits {search_min:g}%–{search_max:g}% · Social limits {social_min:g}%–{social_max:g}% "
-                   f"· {result.candidate_count:,} feasible allocations checked.")
-        if joint or not result.baseline_feasible:
-            st.info("Hold off on reallocating. Review the budget and constraints for a comparison with historical support.")
-        elif identical:
-            st.info("The model-best allocation matches Baseline. There is no change to evaluate.")
-        elif result.supports_bounded_evaluation:
-            st.success("Candidate for bounded evaluation. Both plans meet the support checks and the modeled "
-                       "interval is above zero. Review Verification Guidance in Decision Insights.")
-        else:
-            decision = assess(delta)
-            st.info(f"{decision.summary}. {decision.next_step}")
-        st.button("Apply to Proposed", on_click=apply_candidate, args=(key,),
-                  disabled=run.get("applied_candidate") == result)
-        st.caption("Apply copies exact cents into the comparison. The share field rounds for display.")
+    if st.button("Find Best Allocation", type="primary", disabled=budget <= 0):
+        run.pop("candidate", None)
+        try:
+            run["candidate"] = (key, planning.optimize(budget, bounds))
+        except ValueError as exc:
+            if str(exc) == "No whole-cent allocation satisfies both channels' limits.":
+                st.warning("No allocation meets both channels’ limits at this budget. "
+                           "Adjust the budget or widen the search constraints.")
+            else:
+                st.warning("The search could not verify a result. Check that minimum shares do not exceed "
+                           "maximum shares and that the budget and fit are valid.")
+        except ArithmeticError:
+            st.warning("The optimizer could not calculate a finite result. Review the budget and fitted model.")
+    if budget <= 0:
+        st.info("Enter a positive budget to search for an allocation.")
+    saved = run.get("candidate")
+    if not saved or saved[0] != key:
+        return
+    result = saved[1]
+    if run.get("applied_candidate") == result:
+        st.caption("Candidate applied to Proposed. The Scenario Comparison shows its exact allocation.")
+        with st.expander("Search details"):
+            search_details(result)
+        return
+    candidate = np.asarray(result.candidate_cents) / 100
+    if not result.baseline_feasible:
+        st.warning("Baseline falls outside the search limits for share or historical weekly spend.")
+    joint = support_warnings(result.baseline_support, result.candidate_support, "Model-best candidate")
+    if joint:
+        st.warning(" ".join(joint) + " Joint support checks historical spend pairs.")
+    delta = result.comparison[-1][-1]
+    identical = result.candidate_cents == result.baseline_cents
+    st.markdown("**Model-best candidate**")
+    search, social = allocation_shares(candidate)
+    st.text(f"Search {dollars(candidate[0])} ({search:.1%}) · Social {dollars(candidate[1])} ({social:.1%})")
+    st.text(f"Mean modeled change · {dollars(delta[0])}")
+    st.caption("Candidate minus Baseline over four weeks")
+    st.text(f"Central 90% interval · {dollars(delta[1])} to {dollars(delta[2])}")
+    if joint or not result.baseline_feasible:
+        st.info("Hold off on reallocating. Review the budget and constraints for a comparison with historical support.")
+    elif identical:
+        st.info("The model-best allocation matches Baseline. There is no change to evaluate.")
+    elif result.supports_bounded_evaluation:
+        st.success("Candidate for bounded evaluation. Both plans meet the support checks and the modeled "
+                   "interval is above zero. Review Verification Guidance in Decision Insights.")
+    else:
+        decision = assess(delta)
+        st.info(f"{decision.summary}. {decision.next_step}")
+    st.button("Apply to Proposed", on_click=apply_candidate, args=(key,))
+    with st.expander("Search details"):
+        search_details(result)
 
+
+def search_details(result):
+    st.caption("The search maximizes mean modeled paid-media revenue over four weeks using a 0.1 percentage-point "
+               "grid, feasible boundaries and Baseline when eligible.")
+    st.caption(f"{result.candidate_count:,} feasible allocations checked. Apply preserves exact cents. "
+               "The editable share rounds for display.")
 
 
 def budget_view(report, source, navigate):
@@ -378,8 +376,9 @@ def budget_view(report, source, navigate):
         st.session_state.share = split
         st.session_state.budget = default if default <= LIMIT else None
 
-    with st.container(border=True, key="allocation_inputs"):
-        st.subheader("Compare budget scenarios")
+    scenario = st.container(border=True, key="allocation_inputs")
+    with scenario:
+        st.subheader("Scenario Comparison")
         basis = "full history because the last four weeks had zero spend" if fallback else "last four observed weeks"
         st.write(f"Baseline uses the {basis} for its split. Both plans spread the same budget evenly over four weeks.")
         # The native steppers read formatted text and disable rather than clamp near a bound.
@@ -402,7 +401,15 @@ def budget_view(report, source, navigate):
             )
             input_steps("share", share, 5, 100, "5 pp", split)
         st.button("Reset to baseline", on_click=reset)
-    bounds = constraint_inputs(split)
+    with st.container(border=True, key="optimization"):
+        st.subheader("Budget Optimization")
+        bounds = constraint_inputs(split)
+        (search_min, search_max), (social_min, social_max) = bounds
+        def limit_text(value):
+            return "Missing" if value is None else f"{value:g}%"
+        st.caption(f"Active limits · Search {limit_text(search_min)}–{limit_text(search_max)} "
+                   f"· Social {limit_text(social_min)}–{limit_text(social_max)}")
+        search_panel = st.empty()
     if budget is None:
         st.info("Enter a four-week budget within the demo limit.")
         decision_insights()
@@ -442,16 +449,20 @@ def budget_view(report, source, navigate):
         st.error("Unable to verify this comparison. Check the budget and fitted model.")
         decision_insights()
         return
-    optimization_view(run, planning, budget, bounds)
-    origin = ("Proposed uses the model-best candidate’s exact cents. The share field rounds for display."
-              if applied else "Proposed is a manual scenario.")
-    st.caption(origin)
-    for column, (label, plan) in zip(st.columns(2), (
-        ("Baseline", baseline_spend), ("Proposed", proposed_spend),
-    ), strict=True):
-        with column:
-            allocation_view(label, plan)
+    with search_panel.container():
+        optimization_view(run, planning, budget, bounds)
+    with scenario:
+        origin = ("Proposed uses the model-best candidate’s exact cents."
+                  if applied else "Proposed is a manual scenario.")
+        st.caption(origin)
+        for column, (label, plan) in zip(st.columns(2), (
+            ("Baseline", baseline_spend), ("Proposed", proposed_spend),
+        ), strict=True):
+            with column:
+                allocation_view(label, plan)
 
     scenario_results(rows, baseline_spend, proposed_spend, risks, support_issues=support_issues)
-    st.caption("Both plans start with the previous three observed weeks’ carryover.")
-    st.caption(f"Historical replay maximum difference · {planning.replay_error:.3g} USD")
+    with st.expander("Planning assumptions"):
+        st.write("Both plans start with the previous three observed weeks’ carryover.")
+    with st.expander("Technical details"):
+        st.caption(f"Historical replay maximum difference · {planning.replay_error:.3g} USD")
