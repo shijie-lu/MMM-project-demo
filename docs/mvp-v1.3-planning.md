@@ -19,6 +19,9 @@ Owner decision D027, 2026-12-07: accept and freeze v1.2.9. This document is prep
 | V13-004 | Moved to v1.2.9 | Constrained budget optimization (V129-001); delivered. |
 | V13-005 | Priority TBD | Refine Marginal iROAS / saturation and Adstock visualization UX (Owner-requested); existing calculations unchanged. |
 | V13-006 | Priority TBD | Decision Insights UX and actionable guidance refinement (Owner-requested); major redesign deferred. |
+| V13-007 | Priority TBD | Risk–Reward Decision Support: compare expected return, posterior probability of improvement, downside and merchant risk tolerance. |
+| V13-008 | Priority TBD | Multi-Scenario Comparison: compare merchant plans directly with model-best candidates and historical baseline. |
+| V13-009 | Priority TBD | Automatic Diagnostic Recovery: reduce merchant burden through safe, bounded fitting recovery and actionable data guidance. |
 
 Public comparison: [Attribuly MMM](https://attribuly.com/zh-CN/features/mmm/); public claims do not verify internal implementation. Broader cross-model AI, monitoring, experimentation and profit hypotheses are in the long-term strategy section below, not this potential release.
 
@@ -41,6 +44,14 @@ Additional candidate for V13-005: display fitted adstock decay posterior mean an
 ### Decision Insights UX refinement (V13-006)
 
 Owner prefers the proposed clearer conclusion, status icon, next-step and verification-guidance hierarchy. Defer major Decision Insights UX and actionable-guidance redesign to v1.3; exact design and acceptance criteria remain open. v1.2.9 may receive minor visual status indicators and presentation polish only, without changing decision rules, risk-first precedence, support gates or verification content. Icons must not imply causal validation or guaranteed business outcomes. No v1.3 implementation authorized.
+
+### Interview walkthrough additions (V13-007–009, Owner requested 2026-12-08)
+
+All three are inactive discovery candidates, not approved designs, priorities, or implementation commitments.
+
+- **V13-007 — Risk–Reward Decision Support.** Explore expected modeled incremental revenue, posterior probability of improvement, downside quantiles or expected downside and explicit merchant risk tolerance. Distinguish parameter uncertainty from realized business risk; do not imply calibrated real-world loss probabilities or profit without evidence. Preserve existing diagnostic, historical-range, joint-support and constraint gates; risk preference must not bypass them. Define metrics, objective, UX and acceptance criteria before implementation.
+- **V13-008 — Multi-Scenario Comparison.** Preserve a merchant-authored plan separately from the historical baseline and optimizer candidate; enable direct comparison between merchant plan and candidate, not merely separate comparisons against baseline. Reuse the verified paired-draw evaluator, consistent budget/horizon and exact-cent allocations. Show differences and uncertainty, validate support for both plans, preserve manual edits and invalidate stale results when inputs change. No real spend execution.
+- **V13-009 — Automatic Diagnostic Recovery.** Distinguish actionable input-data findings from internal sampling problems. Explore bounded, reproducible retries or safe sampler adjustments with explicit limits, recorded configuration and diagnostic outcomes; do not silently change model assumptions or relax acceptance thresholds. Provide plain-language data correction guidance where supported, and clear unavailable status if recovery fails. Keep Budget Planning blocked for missing or failed diagnostics. No automatic recovery currently implemented.
 
 ## Technical entry points (existing, not new interfaces)
 
