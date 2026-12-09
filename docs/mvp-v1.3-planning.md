@@ -46,7 +46,7 @@ Additional candidate for V13-005: display fitted adstock decay posterior mean an
 
 Owner prefers the proposed clearer conclusion, status icon, next-step and verification-guidance hierarchy. Defer major Decision Insights UX and actionable-guidance redesign to v1.3; exact design and acceptance criteria remain open. v1.2.9 may receive minor visual status indicators and presentation polish only, without changing decision rules, risk-first precedence, support gates or verification content. Icons must not imply causal validation or guaranteed business outcomes. No v1.3 implementation authorized.
 
-### Interview walkthrough additions (V13-007–009, Owner requested 2026-12-08)
+### Decision workflow additions (V13-007–009, Owner requested 2026-12-08)
 
 All three are inactive discovery candidates, not approved designs, priorities, or implementation commitments.
 
@@ -81,6 +81,14 @@ Owner-approved documentation update, 2026-12-09; inactive discovery candidate on
 - Adstock: show normalized exposure weights or labeled relative lag weights, not revenue percentages; four lags (current + previous three), uncertainty and truncation. Earlier spend is assumed zero in historical fit; future planning carries observed prehistory.
 - Respect sampling gates, active fit fingerprint, range policy, reset/invalidation, exact arithmetic and dependency pins. Do not manufacture values or strong action advice from weak evidence. No new dependencies or model refactor assumed; assess if required before approval.
 - On approval, record explicit design/AC and work packages, baseline SHA and risks. Implement on reviewable branch, preserve existing test behaviors, add targeted posterior/replay and edge-case tests, run real synthetic browser flows sequentially, document actual evidence and limitations, Product Lead then Owner acceptance. Do not merge own PR.
+
+## Delivery process improvements (apply at future authorized kickoff)
+
+- User First / Simplicity & Trustworthiness: validate the target merchant, decision problem and information architecture before implementation; complete the end-to-end journey, high-fidelity prototypes, normal/error states, PRD and acceptance criteria. Keep material risks visible.
+- Context, not Control: Owner sets direction, resources, major decisions and final acceptance; Product Lead challenges unnecessary complexity, scope creep and unsupported assumptions; delegate bounded work packages to implementation agents rather than repeatedly intervening in execution.
+- Fast is slow. Slow is fast. Optimize end-to-end delivery rather than coding speed. Track actual design, implementation, rework, human intervention, first-pass acceptance and total elapsed time; distinguish estimates from commitments.
+- Separate technical QA from merchant usability, model validation and commercial evidence. Seek independent non-specialist UX review; AI review is auxiliary, not evidence of real merchant comprehension. Preserve sequential real-fit browser checks; evaluate concurrency separately.
+- At each milestone record problem, options, decision and decision owner, trade-offs, actual verification and unresolved risk. Never label planned work as completed. Product Lead proactively flags departures from these principles.
 
 ## Open decisions before kickoff
 
