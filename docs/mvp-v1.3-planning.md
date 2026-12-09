@@ -22,6 +22,7 @@ Owner decision D027, 2026-12-07: accept and freeze v1.2.9. This document is prep
 | V13-007 | Priority TBD | Risk–Reward Decision Support: compare expected return, posterior probability of improvement, downside and merchant risk tolerance. |
 | V13-008 | Priority TBD | Multi-Scenario Comparison: compare merchant plans directly with model-best candidates and historical baseline. |
 | V13-009 | Priority TBD | Automatic Diagnostic Recovery: reduce merchant burden through safe, bounded fitting recovery and actionable data guidance. |
+| V13-010 | Priority TBD | Merchant-first Diagnosis and Recommendation information architecture; progressive disclosure of technical detail. |
 
 Public comparison: [Attribuly MMM](https://attribuly.com/zh-CN/features/mmm/); public claims do not verify internal implementation. Broader cross-model AI, monitoring, experimentation and profit hypotheses are in the long-term strategy section below, not this potential release.
 
@@ -52,6 +53,15 @@ All three are inactive discovery candidates, not approved designs, priorities, o
 - **V13-007 — Risk–Reward Decision Support.** Explore expected modeled incremental revenue, posterior probability of improvement, downside quantiles or expected downside and explicit merchant risk tolerance. Distinguish parameter uncertainty from realized business risk; do not imply calibrated real-world loss probabilities or profit without evidence. Preserve existing diagnostic, historical-range, joint-support and constraint gates; risk preference must not bypass them. Define metrics, objective, UX and acceptance criteria before implementation.
 - **V13-008 — Multi-Scenario Comparison.** Preserve a merchant-authored plan separately from the historical baseline and optimizer candidate; enable direct comparison between merchant plan and candidate, not merely separate comparisons against baseline. Reuse the verified paired-draw evaluator, consistent budget/horizon and exact-cent allocations. Show differences and uncertainty, validate support for both plans, preserve manual edits and invalidate stale results when inputs change. No real spend execution.
 - **V13-009 — Automatic Diagnostic Recovery.** Distinguish actionable input-data findings from internal sampling problems. Explore bounded, reproducible retries or safe sampler adjustments with explicit limits, recorded configuration and diagnostic outcomes; do not silently change model assumptions or relax acceptance thresholds. Provide plain-language data correction guidance where supported, and clear unavailable status if recovery fails. Keep Budget Planning blocked for missing or failed diagnostics. No automatic recovery currently implemented.
+
+### Merchant-first information architecture (V13-010)
+
+Owner-approved documentation update, 2026-12-09; inactive discovery candidate only. Evaluate a two-page default post-ingestion journey:
+
+- **Diagnosis:** explain overall historical marketing performance and per-channel performance in plain language; distinguish observed metrics from model-estimated contribution. Surface data readiness and material model limitations where relevant.
+- **Recommendation:** present a concrete budget proposal, comparison with the baseline, reasons, uncertainty, constraints, downside and next steps in merchant-friendly language. Abstain or request corrective action when existing gates fail.
+- Use progressive disclosure for saturation, adstock, technical diagnostics, model settings and detailed credible intervals. Keep material uncertainty and risk visible in the default decision flow; simplification must not hide them or imply certainty.
+- Retain ingestion, readiness, fit invalidation and risk gates; assess how the existing three-page workflow maps to the proposed two-page post-ingestion experience. Establish merchant journey, design states, usability evidence and acceptance criteria before implementation. No model or runtime change authorized.
 
 ## Technical entry points (existing, not new interfaces)
 
@@ -108,6 +118,10 @@ North star: independently validated incremental contribution profit from assiste
 Potential data moat: authorized pooled evidence and independently measured outcomes improve decisions and adoption, contingent on data rights, confidentiality, privacy, consent and validated generalization. No raw merchant data sharing.
 
 Conceptual architecture: ingestion/readiness + authorized peer evidence → MMM/attribution/other models → AI decision agent and constrained decision engine → explainable recommendation → approval/execution → measurement and model feedback. Risk controls throughout. Historical priorities: readiness/explainability first; cross-model decision and monitoring next; learning/profit optimization later; cross-merchant feasibility in parallel. **All inactive beyond delivered v1.2; priorities require customer discovery.**
+
+### Cross-platform modeling — separate research hypothesis
+
+Investigate unified modeling of marketing activity across advertising platforms using aligned spend, outcome, time, currency and measurement definitions; assess data completeness, overlap, deduplication, confounding, identifiability and independent calibration. Distinguish this from cross-model decision support (reconciling MMM, attribution and other evidence) and cross-merchant learning (authorized pooling or transfer across merchants). Compare candidate model families, assumptions, temporal validation, sensitivity and experimental evidence before choosing a technical approach. No implementation, data integration, production execution or release commitment; research feasibility and merchant value first.
 
 ## Product discovery questions
 
